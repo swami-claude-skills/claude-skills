@@ -114,9 +114,9 @@
  "vibe-dashboard": {
   "title": "Vibe Dashboard",
   "page": "dashboards/vibe-dashboard/",
-  "fingerprint": "sha256:e710934d912f13a5",
-  "skill_updated": "Wed Nov 25, 2026",
-  "published": "2026-11-25",
+  "fingerprint": "sha256:1af4297d3f090507",
+  "skill_updated": "Sat Nov 28, 2026",
+  "published": "2026-11-28",
   "draft_url": "https://claude.ai/artifact/XC324D6b5qkE8qUE4veTNx"
  },
  "vibe-promptmaker": {

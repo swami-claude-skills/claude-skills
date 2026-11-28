@@ -50,7 +50,7 @@
   },
   {
    "topic": "Helper scripts",
-   "text": "Every patch and helper is a script in the skill's `scripts/` folder (table-fit, Search, Mind Map, comment sections, audio, stress audit, and browser-voice fallback), run in place and safe to re-run. Five newer patches (toolbar, source colour, source view, tooltips, and visuals) are code blocks in its SKILL.md, saved and run the same way."
+   "text": "Every patch and helper is a script in the skill's `scripts/` folder, run in place and safe to re-run: Search, Mind Map, visuals, names, comment sections, audio, stress audit, browser-voice fallback, and the upgraders that bring old pages up to date. Since v2.0.0 (Nov 28) no patch code lives in SKILL.md, which is small enough to save as a skill card."
   },
   {
    "topic": "Visuals",
@@ -62,7 +62,7 @@
   },
   {
    "topic": "Toolbar",
-   "text": "Since Nov 25, a show/hide TOC button, a top button, and separate expand all (▲) and collapse all (▼) buttons sit left of the search box, whose clear × is at the start of the field. Every section header also has its own expand/collapse button, and Alt/Option-click on a header does the same."
+   "text": "A show/hide TOC button, a top button, and separate expand all (▲) and collapse all (▼) buttons sit left of the search box, whose clear × is at the start of the field. Every section header also has its own expand/collapse button, and Alt/Option-click on a header does the same. Since Nov 28 these are built into the template."
   },
   {
    "topic": "Source view",
@@ -71,6 +71,10 @@
   {
    "topic": "House tooltips",
    "text": "Every hover hint uses the house tooltip card, never the browser's own tooltip."
+  },
+  {
+   "topic": "Names",
+   "text": "People and AIs named on a page are colour-coded, each in a colour of their own, with a Colour key, by the names patch."
   },
   {
    "topic": "Audio overview",
@@ -85,12 +89,24 @@
    "text": "Days, dates, and times bold and bright; cyan ● bullets; topic IDs on list items; the Oxford comma; the Glossary, References, and Source Document badges in bright silver `#f2f2f2`; the footer \"Vibe Coding: Swami · AI: Claude\" with a mail link built at runtime; no © anywhere."
   },
   {
+   "topic": "Page checker",
+   "text": "Before every publish, `check_page.py` tests the finished page for every required piece, however it was built, and lists each miss with the script that fixes it. It warns and does not block."
+  },
+  {
+   "topic": "Tool pages",
+   "text": "Setup pages, trackers, forms, and finders start from the same template and keep the full chrome; only Search, Mind Map, and Glossary may be left out, and the checker's light mode checks the rest."
+  },
+  {
    "topic": "Publish as artifact",
    "text": "Pages are written in the working directory and published as private artifacts, with no runtime capabilities unless a feature needs one. This rule also overrides other skills' older save locations."
   },
   {
    "topic": "Version history",
    "text": "A nightly scheduled task backs up every published page to Swami's private GitHub repo, and script-built pages commit their sources too."
+  },
+  {
+   "topic": "Versions",
+   "text": "SKILL.md carries a version number (v2.0.1, Nov 28, 2026) and a changelog at its end, and each release's sources are committed to the private vibe-dashboards repo."
   }
  ],
  "triggers": [
@@ -111,7 +127,7 @@
   },
   {
    "topic": "Build",
-   "step": "Claude fills the locked template, adds diagrams, trees, and other visuals where they help, then runs the patches: table-fit, toolbar, visuals, Search, Mind Map, source colour, source view, and tooltips. Pages built from comments or reviews also get their four comment sections from a script.",
+   "step": "Claude fills the locked template, which already carries the toolbar, tooltips, table-fit, silver source colour, and Source Document switch, adds diagrams and trees where they help, then runs the visuals, Search, Mind Map, and names patches. Pages built from comments or reviews also get their four comment sections from a script.",
    "who": "Claude"
   },
   {
@@ -121,7 +137,7 @@
   },
   {
    "topic": "Check",
-   "step": "Claude runs the privacy check for people under NDA and tests the page in a browser.",
+   "step": "Claude runs the privacy check for people under NDA, then the page checker in a browser, and lists anything still missing.",
    "who": "Claude"
   },
   {
@@ -228,8 +244,8 @@
    "name": "Playwright and Chromium",
    "need": "Optional",
    "where": "Claude's workspace",
-   "why": "Opens the finished page headlessly to check tables, links, search, and the console before publishing.",
-   "install": "Claude installs or skips it on its own.",
+   "why": "The page checker's `--browser` run opens the finished page headlessly to test tooltips, collapsed sections, toolbar buttons, search, the console, and sideways scroll before publishing. Without it the checker runs its static checks only.",
+   "install": "Preinstalled in most Claude workspaces; otherwise `pip install playwright`.",
    "install_windows": "Same: nothing to install on the PC."
   },
   {
@@ -368,7 +384,7 @@
  "gotchas": [
   {
    "topic": "Patch order",
-   "text": "After the content is final: table-fit and toolbar, then visuals (pages with a diagram or tree), Search, and Mind Map, then source colour, source view, and tooltips last before the audio. Comment pages run the comment sections script before Search. All are safe to re-run. Builders written before Nov 13 that pulled the patches out of SKILL.md code blocks no longer work."
+   "text": "After the content is final: comment sections (comment pages), visuals (pages with a diagram or tree), Search, Mind Map, and names, then the audio and the page checker. All are safe to re-run. Don't run the toolbar, tooltip, source colour, or source view upgraders on a new page: the template already has them. Builders that pulled patch code out of SKILL.md no longer work; they run the scripts instead."
   },
   {
    "topic": "Double-escaped titles",
@@ -420,7 +436,11 @@
   },
   {
    "topic": "Title attributes",
-   "text": "A `title` attribute shows the browser's own tooltip; the tooltip patch converts them all, so a finished page has none after load."
+   "text": "A `title` attribute shows the browser's own tooltip; the template converts them all, so a finished page has none after load. The page checker tests this."
+  },
+  {
+   "topic": "Own template",
+   "text": "A page built from another skill's or its own template misses the required features (Client Desk setup page, Nov 28). Start from this skill's template, and run the checker on every page however it was built."
   }
  ],
  "requirements": [
@@ -602,6 +622,34 @@
    "match": "colou?r keys?",
    "code": "",
    "def": "The one-line legend under a diagram naming what each colour and line style means in that diagram."
+  },
+  {
+   "term": "Page checker",
+   "topic": "Checks",
+   "match": "(?:[Pp]age checker|check_page\\.py)",
+   "code": "exact",
+   "def": "`scripts/check_page.py`: a read-only script that tests a finished page for every required piece and lists each miss with the script that fixes it."
+  },
+  {
+   "term": "Tool page",
+   "topic": "Pages",
+   "match": "[Tt]ool pages?",
+   "code": "exact",
+   "def": "A page made to be used rather than read, such as a setup page, tracker, form, or finder. It keeps the full chrome except Search, Mind Map, and Glossary."
+  },
+  {
+   "term": "Upgrader",
+   "topic": "Patches",
+   "match": "[Uu]pgraders?",
+   "code": "exact",
+   "def": "A patch script that brings an old page up to date with a feature the template now ships, such as the toolbar or house tooltips."
+  },
+  {
+   "term": "Names patch",
+   "topic": "Patches",
+   "match": "[Nn]ames patch",
+   "code": "exact",
+   "def": "`scripts/names_patch.py`: colour-codes the people and AIs a page names and adds the Colour key."
   }
  ],
  "confirm": [],
@@ -609,51 +657,67 @@
   "_intro": "This page is the skill sheet for the vibe dashboard skill. It builds Swami's signature Vibe Coding dashboards: one dark page with numbered sections, search, a mind map, a glossary, diagrams, and a spoken overview, all in one locked design.",
   "Dashboard Summary": "A short intro and a table of every section",
   "What It Is": "What the skill is, and why it exists: one locked design means every page looks and works the same, and every improvement reaches every new page",
-  "What It Does": "Twenty-one house rules it enforces, from the locked look and the single file, through search, the mind map, the glossary, diagrams and collapsible trees, the toolbar, and the standard comment sections, to the audio overview, the privacy check, and nightly backups. A workflow diagram, with a colour key, shows every step and who does it",
+  "What It Does": "Twenty-five house rules it enforces, from the locked look and the single file, through search, the mind map, the glossary, diagrams and collapsible trees, the toolbar, colour-coded names, and the standard comment sections, to the audio overview, the privacy check, the page checker, tool pages, and version numbers. A workflow diagram, with a colour key, shows every step and who does it",
   "How to Use It": "Seven steps, from giving Claude the content to sharing the finished page. On Windows the steps are the same, because everything runs in Claude's workspace",
   "Skills It Depends On": "The skills that build their pages on this one or share its design",
-  "Programs It Depends On": "Python, the Kokoro voice, and ffmpeg in Claude's workspace, a web browser to view the page, and optionally Playwright, the Claude Code Remote connector, and GitHub",
+  "Programs It Depends On": "Python, the Kokoro voice, and ffmpeg in Claude's workspace, a web browser to view the page, and optionally Playwright for the page checker, the Claude Code Remote connector, and GitHub",
   "Capabilities and Limitations": "It turns any kind of content into the same kind of page, with owner only parts and self updating pages. But recording needs network access, owner only parts are not private, and a page is not a lyve view",
   "Scheduled Tasks": "Three of Swami's scheduled tasks use it: the on demand audio refresh, the nightly GitHub backup, and the nightly Skill Library refresh",
   "Where It Runs": "It works in any Claude app session, since everything runs in Claude's workspace. Windows, mobile, Claude Code, and other assistants are untested",
-  "Gotchas": "Fourteen traps, from patch order and double escaped titles to self links, acronyms, the stress check, blocked recordings, labels for every bullet list, inline diagrams, tree markup, and title attributes",
+  "Gotchas": "Fifteen traps, from patch order and double escaped titles to self links, acronyms, the stress check, blocked recordings, labels for every bullet list, inline diagrams, tree markup, title attributes, and pages built from their own template",
   "Other Requirements": "Code execution with network access, artifacts, the privacy list in memory, and the connector for the audio button",
-  "Card and Freshness": "Which version of the skill this page describes, and its fingerprint",
+  "Card and Freshness": "Which version of the skill this page describes, version two point oh, and its fingerprint",
   "Source Document (Verbatim)": "The skill's own instructions, word for word. It opens formatted, and a switch shows it as plain text"
  },
  "meta": {
-  "card_version": 3,
-  "fingerprint": "sha256:e710934d912f13a5",
+  "card_version": 4,
+  "fingerprint": "sha256:1af4297d3f090507",
   "files": [
    "SKILL.md",
    "assets/audio-player.html",
    "assets/fallback.html",
    "assets/template.html",
+   "references/advanced.md",
    "references/audio-refresh-task.md",
+   "references/audio.md",
+   "references/building-blocks.md",
+   "references/comment-dashboards.md",
+   "references/patches.md",
    "references/patterns.md",
    "references/search-scroll.md",
+   "references/template-behaviours.md",
+   "references/visuals.md",
    "scripts/add_fallback.py",
    "scripts/audio_overview.py",
+   "scripts/build_template.py",
+   "scripts/check_page.py",
+   "scripts/chrome_fixes_patch.py",
    "scripts/comments_sections.py",
    "scripts/fit_patch.py",
    "scripts/mindmap_patch.py",
+   "scripts/names_patch.py",
    "scripts/search_patch.py",
-   "scripts/stress_audio.py"
+   "scripts/source_colour_patch.py",
+   "scripts/source_view_patch.py",
+   "scripts/stress_audio.py",
+   "scripts/toolbar_patch.py",
+   "scripts/tooltip_patch.py",
+   "scripts/visuals_patch.py"
   ],
-  "skill_updated": "Wed Nov 25, 2026",
-  "carded": "Wed Nov 25, 2026",
+  "skill_updated": "Sat Nov 28, 2026",
+  "carded": "Sat Nov 28, 2026",
   "status": "published",
   "zip": "https://github.com/swami-claude-skills/claude-skills/raw/main/zips/vibe-dashboard.zip",
   "draft_url": "https://claude.ai/artifact/XC324D6b5qkE8qUE4veTNx",
   "public_url": "https://swami-claude-skills.github.io/claude-skills/dashboards/vibe-dashboard/",
-  "vibe_fingerprint": "sha256:e710934d912f13a5",
-  "vibe_updated": "Wed Nov 25, 2026"
+  "vibe_fingerprint": "sha256:1af4297d3f090507",
+  "vibe_updated": "Sat Nov 28, 2026"
  },
  "flow": {
   "heading": "VIBE DASHBOARD · FROM CONTENT TO A PUBLISHED PAGE",
   "desc": "Workflow diagram of a build",
-  "tip": "The ten steps from handing Claude the content to sharing the finished page, with other skills feeding in and the nightly backup after publishing.",
-  "alt": "Workflow diagram: 1 Swami gives the content, 2 Claude structures it into sections, categories and glossary terms, 3 fills the locked template and runs the table-fit and toolbar patches, 4 adds diagrams and trees with the visuals patch, 5 runs the Search and Mind Map patches, 6 runs the source colour, source view and tooltip patches, 7 writes and records the audio overview, 8 runs the privacy check and browser tests, 9 publishes a private artifact, 10 Swami shares it. Other skills can hand their results in at step 1, and a nightly task backs the page up to GitHub after step 9.",
+  "tip": "The ten steps from handing Claude the content to sharing the finished page, with other skills feeding in, the page checker before publishing, and the nightly backup after.",
+  "alt": "Workflow diagram: 1 Swami gives the content, 2 Claude structures it into sections, categories and glossary terms, 3 fills the locked template, which already has the toolbar, tooltips and table-fit, 4 adds diagrams and trees with the visuals patch, 5 runs the Search and Mind Map patches, 6 colour-codes people and AIs with the names patch, 7 writes and records the audio overview, 8 runs the privacy scan and the page checker in a browser, 9 publishes a private artifact, 10 Swami shares it. Other skills can hand their results in at step 1, and a nightly task backs the page up to GitHub after step 9.",
   "caption": "Read left to right along the top row, right to left along the middle row, then left to right along the bottom. Swami starts it and decides when to share; everything else is Claude's work in its workspace.",
   "kinds": {
    "repo": [
@@ -685,8 +749,8 @@
     "kind": "claude",
     "lines": [
      "Fill the locked template;",
-     "table-fit and toolbar",
-     "patches"
+     "toolbar, tooltips and",
+     "table-fit are built in"
     ]
    },
    {
@@ -708,11 +772,11 @@
     ]
    },
    {
-    "title": "Finish patches",
+    "title": "Names",
     "kind": "claude",
     "lines": [
-     "Source colour, source view",
-     "switch, and house tooltips"
+     "Colour-code people and",
+     "AIs, with a Colour key"
     ]
    },
    {
@@ -728,9 +792,9 @@
     "title": "Check",
     "kind": "claude",
     "lines": [
-     "Privacy scan for NDA",
-     "names; browser tests at",
-     "three widths"
+     "Privacy scan, then the",
+     "page checker in a",
+     "browser; list any misses"
     ]
    },
    {
