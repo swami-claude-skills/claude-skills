@@ -6,6 +6,7 @@ Claude skills built by Swami (Vibe Coding: Swami · AI: Claude). Each skill is o
 
 | Skill | What it does | Download |
 |---|---|---|
+| `3d-visualizer` | Embeds Swami's reusable three.js 3D viewer, from his relief generator, into any page with the same controls and look. | [3d-visualizer.zip](https://github.com/swami-claude-skills/claude-skills/raw/main/zips/3d-visualizer.zip) |
 | `ai-rule-review` | Reviews a batch of proposed Fusion AI rules against the existing set, flagging conflicts and gaps and recommending fixes. | [ai-rule-review.zip](https://github.com/swami-claude-skills/claude-skills/raw/main/zips/ai-rule-review.zip) |
 | `ai-rules-manager` | Maintains Swami's Fusion AI Rules repo: adds, changes or deprecates rules, bumps the version, opens a PR and republishes. | [ai-rules-manager.zip](https://github.com/swami-claude-skills/claude-skills/raw/main/zips/ai-rules-manager.zip) |
 | `client-desk` | Sets up and runs Swami's client system: intake, Drive folders, repo, hub, tracker, status, update-all, close and reopen. | [client-desk.zip](https://github.com/swami-claude-skills/claude-skills/raw/main/zips/client-desk.zip) |
