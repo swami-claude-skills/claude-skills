@@ -1,0 +1,31 @@
+This is the skill sheet for Decision Dashboard, the skill that builds a decision page where one person compares options and picks with radio buttons, saved where Claude can read them back
+
+Section one, Dashboard Summary. A short intro and a table of every section.
+
+Section two, Search. Type a few words to find anything on this page, in any order and with small typos forgiven. Narrow the results with filters, and click a result to jump to it.
+
+Section three, What It Is. A decision page lays out each decision as a row with options A to D, their pros and cons, and option A recommended. Picks save to the page itself.
+
+Section four, What It Does. Claude fills one config file, builds the page from the vibe-dashboard template, checks it, publishes it privately, and later reads the picks back. A workflow diagram, with a colour key, shows every step and who does it.
+
+Section five, How to Use It. Ask for a decision page, answer one round of questions, open each row and pick, then say read my picks. The steps are the same on Windows.
+
+Section six, Skills It Depends On. Other skills it calls or hands off to.
+
+Section seven, Programs It Depends On. Software outside Claude and where it runs.
+
+Section eight, Capabilities and Limitations. What it can and cannot do.
+
+Section nine, Scheduled Tasks. Whether it needs or sets up scheduled tasks.
+
+Section ten, Where It Runs. Which Claude it runs in, plus notes for other AIs.
+
+Section eleven, Gotchas. Traps that cost time, and how to avoid them.
+
+Section twelve, Other Requirements. Accounts, settings, hardware and access it needs.
+
+Section thirteen, Card and Freshness. The card [records](/ɹᵻkˈɔːɹdz/) the skill's fingerprint, so a later check can tell when this sheet is out of date.
+
+Section fourteen, Glossary. The terms used on this page, each linked to where it appears.
+
+Section fifteen, Source Document, Verbatim. The skill's own instructions, word for word.

@@ -1,0 +1,500 @@
+{
+  "skill": "decision-dashboard",
+  "title": "Decision Dashboard",
+  "summary": "Builds a private vibe-dashboard decision page where one person compares options A to D for each decision and picks with radio buttons, saved to the page so Claude can read the picks back and act on them.",
+  "what_it_is": [
+    "A decision page is a vibe-dashboard tool page for settling a set of choices. Each decision is a collapsed row with a code (D1, D2 …), a title, and a line showing the recommended option and the current pick. Opening a row shows two to four options, A to D, each with what it means, its pros and its cons. A is always the recommended option and carries a green Recommended badge.",
+    "Choosing a radio button saves the pick to the page's own database, one record per decision code. Claude reads those records back with the artifact database tool, so nobody has to retype the choices. The skill holds the layout, the behaviour and the rules; each use supplies its specifics in one config file."
+  ],
+  "why": "Decisions made in chat get lost and retyped. A decision page lays every choice out side by side with a recommendation, keeps each pick where Claude can read it, and lets other skills (client setup, add-in trackers, project plans) add a decision step without building one from scratch.",
+  "what_it_does": [
+    {
+      "topic": "Config",
+      "text": "Takes one `cfg.json`: title, who decides, a summary line, the decisions with their options and reasons, and optional open questions, plan steps, background facts, glossary terms and references."
+    },
+    {
+      "topic": "Checks",
+      "text": "The builder refuses a config with a badly formed or duplicate code, fewer than 2 or more than 4 options, letters out of order, or a decision with no reason for its recommendation."
+    },
+    {
+      "topic": "Builds",
+      "text": "Fills the vibe-dashboard template with Dashboard Summary, The Plan (with a flow diagram), Background, Decisions and Options, Open Questions, How to Decide and Glossary, then runs vibe-dashboard's visuals, Search and names patches and records the audio overview."
+    },
+    {
+      "topic": "Picks",
+      "text": "Each radio pick saves `{choice, at}` (plus an optional note) to `picks/<code>` and updates the row's line live. A status line says whether the pick reached the page or stayed in this browser only."
+    },
+    {
+      "topic": "Who Writes",
+      "text": "`writer` is `owner` (only the page owner saves picks) or `contributor` (a client the page is shared with as Contributor can save picks too)."
+    },
+    {
+      "topic": "Read Back",
+      "text": "On \"read my picks\", lists every code with its choice and note, flags rows with no pick, and treats \"defaults\" as A for everything not picked. A missing pick is never taken as A."
+    },
+    {
+      "topic": "Update",
+      "text": "Edits the config and republishes to the same link without capabilities, so saved picks survive; warns when an option letter changes meaning under a saved pick."
+    }
+  ],
+  "flow": {
+    "heading": "DECISION DASHBOARD",
+    "desc": "Workflow diagram of a decision page, from config to read-back",
+    "tip": "Config, build, check, publish, the person picks, Claude reads the picks back and carries on.",
+    "alt": "Workflow diagram in two rows. Top row, left to right: 1 Gather, Claude fills the config from the chat and asks once for anything missing; 2 Build, the builder script and vibe-dashboard patches make the page; 3 Check, the page checker and a stubbed browser test; 4 Publish, a private artifact with the picks database. Bottom row, right to left: 5 Pick, the person opens rows and chooses radio buttons; 6 Read back, Claude lists the saved picks; 7 Act, Claude carries on with the picks. An input box above step 2 shows the builder kit from the vibe-dashboards repo; an optional box below step 7 shows Update, which edits the config and republishes without losing picks.",
+    "caption": "Read left to right along the top row, then right to left along the bottom. The person deciding makes the picks; Claude does everything else. Update is optional and keeps saved picks.",
+    "steps": [
+      {
+        "title": "Gather",
+        "kind": "claude",
+        "lines": [
+          "Fill cfg.json from the chat",
+          "ask once for what's missing"
+        ]
+      },
+      {
+        "title": "Build",
+        "kind": "handoff",
+        "lines": [
+          "builder script plus",
+          "vibe-dashboard patches",
+          "and the audio overview"
+        ]
+      },
+      {
+        "title": "Check",
+        "kind": "claude",
+        "lines": [
+          "page checker, a stubbed",
+          "browser test, privacy scan"
+        ]
+      },
+      {
+        "title": "Publish",
+        "kind": "claude",
+        "lines": [
+          "private artifact with the",
+          "picks database; one list",
+          "to verify it"
+        ]
+      },
+      {
+        "title": "Pick",
+        "kind": "swami",
+        "lines": [
+          "open each row and choose",
+          "a radio button, or reply",
+          "\"defaults\""
+        ]
+      },
+      {
+        "title": "Read back",
+        "kind": "claude",
+        "lines": [
+          "list picks, flag rows",
+          "with no pick yet"
+        ]
+      },
+      {
+        "title": "Act",
+        "kind": "claude",
+        "lines": [
+          "carry on with the picks",
+          "the person made"
+        ]
+      }
+    ],
+    "extras": [
+      {
+        "title": "Builder kit",
+        "kind": "repo",
+        "lines": [
+          "vibe-dashboards repo,",
+          "decision-dashboard folder"
+        ],
+        "step": 2,
+        "place": "above",
+        "to_step": true
+      },
+      {
+        "title": "Optional · Update",
+        "kind": "claude",
+        "lines": [
+          "edit cfg.json, republish",
+          "without capabilities"
+        ],
+        "step": 7,
+        "place": "below",
+        "to_step": false,
+        "optional": true
+      }
+    ],
+    "kinds": {
+      "swami": [
+        "#fa9938",
+        "the person deciding"
+      ]
+    },
+    "dashed_label": "optional, or only sometimes"
+  },
+  "triggers": [
+    "\"Make a decision page for the workshop move\"",
+    "\"Give me the options as a decision dashboard\"",
+    "\"Read my picks\"",
+    "Another skill needing a decision step (client-desk, fusion-addin-github-tracker)"
+  ],
+  "how_to_use": [
+    {
+      "topic": "Ask",
+      "step": "Ask for a decision page and describe the choices, or let another skill call it.",
+      "who": "Swami"
+    },
+    {
+      "topic": "Answer",
+      "step": "Answer the one round of questions about anything the config is missing (who decides, writer mode, options).",
+      "who": "Swami"
+    },
+    {
+      "topic": "Build",
+      "step": "Claude builds, checks and publishes the page privately, then sends the link with one line on how to pick.",
+      "who": "Claude"
+    },
+    {
+      "topic": "Share",
+      "step": "If a client decides, share the page with them as Contributor from the Share menu (by email invitation for a client under NDA).",
+      "who": "Swami"
+    },
+    {
+      "topic": "Pick",
+      "step": "Open Decisions and Options, open each row and choose a radio button. Leave a row open to decide later.",
+      "who": "Swami or the client"
+    },
+    {
+      "topic": "Read Back",
+      "step": "Say \"read my picks\" (or reply \"defaults\", or send codes such as D1-B). Claude lists the picks and carries on.",
+      "who": "Swami"
+    }
+  ],
+  "how_to_use_windows": [
+    {
+      "topic": "Same Steps",
+      "step": "Everything happens in Claude's workspace and on claude.ai, so the steps are the same as on macOS.",
+      "who": "Swami"
+    },
+    {
+      "topic": "Browser",
+      "step": "Open the page and pick in Edge or Chrome.",
+      "who": "Swami or the client"
+    }
+  ],
+  "skills": [
+    {
+      "name": "vibe-dashboard",
+      "need": "Required",
+      "why": "Template, design system, Search, names and visuals patches, audio overview, page checker and privacy rules."
+    },
+    {
+      "name": "artifact-capabilities",
+      "need": "Required",
+      "why": "The current `db` and `user` capability calls the page's picks script follows."
+    },
+    {
+      "name": "fusion-addin-github-tracker",
+      "need": "Related",
+      "why": "Source of the owner-only database pattern; a caller for its Decisions section."
+    },
+    {
+      "name": "client-desk",
+      "need": "Related",
+      "why": "A caller for client setup decisions."
+    },
+    {
+      "name": "ai-rule-review",
+      "need": "Related",
+      "why": "Source of the option habits: two or three options, recommend the one that changes the least."
+    }
+  ],
+  "programs": [
+    {
+      "name": "Python 3",
+      "need": "Required",
+      "where": "Claude's workspace",
+      "why": "Runs `build_decisions.py` and the vibe-dashboard patches.",
+      "install": "Already in Claude's workspace.",
+      "install_windows": "Already in Claude's workspace; nothing to install on Windows."
+    },
+    {
+      "name": "git",
+      "need": "Required",
+      "where": "Claude's workspace",
+      "why": "Clones the builder kit from the vibe-dashboards repo.",
+      "install": "Already in Claude's workspace.",
+      "install_windows": "Already in Claude's workspace."
+    },
+    {
+      "name": "Playwright and Chromium",
+      "need": "Required",
+      "where": "Claude's workspace",
+      "why": "The page checker's browser run and the stubbed picks test.",
+      "install": "`pip install playwright`; the cloud workspace has Chromium.",
+      "install_windows": "Same, in Claude's workspace."
+    },
+    {
+      "name": "Kokoro voice and ffmpeg",
+      "need": "Required",
+      "where": "Claude's workspace",
+      "why": "Records the audio overview (vibe-dashboard).",
+      "install": "Installed on first run by vibe-dashboard; needs network access to GitHub's file servers.",
+      "install_windows": "Same, in Claude's workspace."
+    },
+    {
+      "name": "A web browser",
+      "need": "Required",
+      "where": "Swami's or the client's computer or phone",
+      "why": "Opening the page and picking.",
+      "install": "Safari or Chrome.",
+      "install_windows": "Edge or Chrome."
+    },
+    {
+      "name": "Terminal / PowerShell",
+      "need": "Not needed",
+      "where": "—",
+      "why": "Nothing runs on Swami's computer.",
+      "install": "—",
+      "install_windows": "—"
+    }
+  ],
+  "capabilities": [
+    {
+      "topic": "Live Picks",
+      "text": "Picks save as they are made and show on every open copy of the page; Claude reads them with one database list."
+    },
+    {
+      "topic": "Two Write Modes",
+      "text": "Owner-only picks by default, or Contributor picks so a client can decide on a shared page."
+    },
+    {
+      "topic": "Notes",
+      "text": "An optional note per pick tells Claude anything the option alone doesn't say."
+    },
+    {
+      "topic": "Phones",
+      "text": "Below 640 px wide each option turns into a small card with its radio button."
+    },
+    {
+      "topic": "Search",
+      "text": "A search hit inside a closed decision opens that decision."
+    },
+    {
+      "topic": "Reusable",
+      "text": "Other skills write a config and follow the same build, publish and read-back steps."
+    }
+  ],
+  "limitations": [
+    {
+      "topic": "No History",
+      "text": "Only the latest pick per decision is kept; changing a pick overwrites it."
+    },
+    {
+      "topic": "One Decider",
+      "text": "Picks are shared per page, not per person: two people picking on one page overwrite each other."
+    },
+    {
+      "topic": "Recommended Is A",
+      "text": "The recommendation is always option A; the builder doesn't support recommending another letter."
+    },
+    {
+      "topic": "Claude Only",
+      "text": "Saving picks needs a claude.ai artifact database; anywhere else the page keeps picks in the browser only and asks for codes in a reply."
+    },
+    {
+      "topic": "Viewers",
+      "text": "People shared as Viewer or Commenter can read the page but not pick."
+    }
+  ],
+  "scheduled_tasks": {
+    "summary": "None. The skill doesn't need, create or get run by a scheduled task.",
+    "tasks": []
+  },
+  "runs_in": [
+    {
+      "where": "Claude app, cloud session (web, desktop, mobile)",
+      "status": "Yes",
+      "notes": "Built, published and read back here on Dec 2, 2026."
+    },
+    {
+      "where": "Claude desktop app linked to the Mac",
+      "status": "Untested",
+      "notes": "Should work the same: every step runs in Claude's workspace, not on the Mac."
+    },
+    {
+      "where": "Claude desktop app linked to a Windows PC",
+      "status": "Untested",
+      "notes": "As above; nothing runs on the PC."
+    },
+    {
+      "where": "Claude mobile app",
+      "status": "Partial",
+      "notes": "Starting a build works through a cloud session; picking on a phone uses the card layout, checked in a 390 px browser, not on a real phone."
+    },
+    {
+      "where": "Claude Code on the Mac",
+      "status": "Untested",
+      "notes": "Needs the Artifact and artifact database tools and the vibe-dashboards repo."
+    }
+  ],
+  "other_ais": [
+    {
+      "ai": "ChatGPT",
+      "status": "No",
+      "notes": "The page can be built, but picks need a claude.ai artifact database; elsewhere they stay in the browser."
+    },
+    {
+      "ai": "Gemini",
+      "status": "No",
+      "notes": "Same as ChatGPT."
+    },
+    {
+      "ai": "Grok",
+      "status": "No",
+      "notes": "Same as ChatGPT."
+    }
+  ],
+  "gotchas": [
+    {
+      "topic": "Wrong Page",
+      "text": "\"Read my picks\" reads the page named in the thread. A client's page lives in that client's project; read it there."
+    },
+    {
+      "topic": "Browser Only",
+      "text": "If the status line says a pick was kept in this browser only, it never reached the page: use \"copy my codes\" and paste them into the chat."
+    },
+    {
+      "topic": "Republishing",
+      "text": "Republish without `capabilities`, or the rules are replaced; saved picks survive either way, but the rules may not."
+    },
+    {
+      "topic": "Glossary Regex",
+      "text": "Glossary `match` patterns are joined into one regex on the page, so the builder turns every group into a non-capturing one."
+    },
+    {
+      "topic": "mcp Warning",
+      "text": "The publish warns that the page mentions `mcp`: it's the audio player's unused refresh button. Don't declare it."
+    }
+  ],
+  "requirements": [
+    {
+      "topic": "Repo Access",
+      "text": "The Claude GitHub app needs access to the private `swami-claude-skills/vibe-dashboards` repo, which holds the builder kit."
+    },
+    {
+      "topic": "Code Execution",
+      "text": "Code execution with network access for the audio overview; without it the page gets the browser-voice player."
+    },
+    {
+      "topic": "Windows",
+      "text": "Windows 10 or 11 with Edge or Chrome to pick; nothing else."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Decision code",
+      "topic": "Deciding",
+      "match": "decision codes?|codes?",
+      "def": "The short name of a decision (D1 …) or open question (Q1 …); with a letter it names one option, as in D1-B."
+    },
+    {
+      "term": "Recommended option",
+      "topic": "Deciding",
+      "match": "recommended(?: options?)?|recommendations?",
+      "def": "Option A of every decision: the one Claude suggests, with the reason shown under the options."
+    },
+    {
+      "term": "Pick",
+      "topic": "Deciding",
+      "match": "picks?|picked|picking",
+      "def": "The option chosen for a decision, saved to the page with the time it was chosen."
+    },
+    {
+      "term": "Defaults",
+      "topic": "Deciding",
+      "match": "defaults",
+      "def": "Replying \"defaults\" takes option A for every decision not yet picked."
+    },
+    {
+      "term": "Open question",
+      "topic": "Deciding",
+      "match": "open questions?",
+      "def": "A question the person may not have asked, laid out like a decision with options and a pick."
+    },
+    {
+      "term": "Config",
+      "topic": "Build",
+      "match": "config",
+      "code": "cfg.json",
+      "def": "The one JSON file a use supplies: title, decider, summary, decisions and the optional parts."
+    },
+    {
+      "term": "Builder kit",
+      "topic": "Build",
+      "match": "builder(?: kit| script)?",
+      "code": "build_decisions.py",
+      "def": "`build_decisions.py` and a made-up sample config, kept in the vibe-dashboards repo."
+    },
+    {
+      "term": "Writer mode",
+      "topic": "Build",
+      "match": "writer(?: mode)?",
+      "code": "writer|owner|contributor",
+      "def": "Who may save picks: the page owner only, or anyone shared as Contributor or above."
+    },
+    {
+      "term": "Artifact database",
+      "topic": "Platform",
+      "match": "artifact database|database",
+      "def": "A small store kept with a published claude.ai page; this page keeps one record per decision code in it."
+    },
+    {
+      "term": "Contributor",
+      "topic": "Platform",
+      "match": "contributors?",
+      "def": "A sharing level on claude.ai that lets a person use the page and change its shared data."
+    },
+    {
+      "term": "Capabilities",
+      "topic": "Platform",
+      "match": "capabilit(?:y|ies)",
+      "code": "capabilities",
+      "def": "What a published page is allowed to do at runtime; here, the database with its access rules and the viewer check."
+    },
+    {
+      "term": "Read back",
+      "topic": "Deciding",
+      "match": "read(?:s|ing)? back|read-back",
+      "def": "Claude listing the saved picks and reporting each code's choice, with rows left open flagged."
+    }
+  ],
+  "confirm": [],
+  "spoken": {
+    "_intro": "This is the skill sheet for Decision Dashboard, the skill that builds a decision page where one person compares options and picks with radio buttons, saved where Claude can read them back",
+    "What It Is": "A decision page lays out each decision as a row with options A to D, their pros and cons, and option A recommended. Picks save to the page itself",
+    "What It Does": "Claude fills one config file, builds the page from the vibe-dashboard template, checks it, publishes it privately, and later reads the picks back",
+    "How to Use It": "Ask for a decision page, answer one round of questions, open each row and pick, then say read my picks. The steps are the same on Windows",
+    "Card and Freshness": "The card [records](/ɹᵻkˈɔːɹdz/) the skill's fingerprint, so a later check can tell when this sheet is out of date"
+  },
+  "meta": {
+    "card_version": 1,
+    "fingerprint": "sha256:c24171bbc89eadec",
+    "files": [
+      "SKILL.md"
+    ],
+    "skill_updated": "Wed Dec 2, 2026",
+    "carded": "Wed Dec 2, 2026",
+    "status": "published",
+    "zip": "https://github.com/swami-claude-skills/claude-skills/raw/main/zips/decision-dashboard.zip",
+    "draft_url": "https://claude.ai/artifact/NMsJfgx2NKLvGwccYUawVF",
+    "public_url": "https://swami-claude-skills.github.io/claude-skills/dashboards/decision-dashboard/",
+    "vibe_fingerprint": "sha256:f9fd2656e8fe3bdb",
+    "vibe_updated": "Sun Nov 29, 2026"
+  }
+}

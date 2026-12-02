@@ -31,6 +31,14 @@
   "published": "2026-11-27",
   "draft_url": "https://claude.ai/artifact/QjYytG1b37KiB9Dh9C5qda"
  },
+ "decision-dashboard": {
+  "title": "Decision Dashboard",
+  "page": "dashboards/decision-dashboard/",
+  "fingerprint": "sha256:c24171bbc89eadec",
+  "skill_updated": "Wed Dec 2, 2026",
+  "published": "2026-12-02",
+  "draft_url": "https://claude.ai/artifact/NMsJfgx2NKLvGwccYUawVF"
+ },
  "facebook-comments": {
   "title": "Facebook Comments",
   "page": "dashboards/facebook-comments/",
