@@ -26,8 +26,6 @@ Section twelve, Other Requirements. Accounts, settings, hardware and access it n
 
 Section thirteen, Card and Freshness. Which version of the skill this page describes.
 
-Section fourteen, Mind Map. The whole page as bubbles you can open, hover for a summary, and click to jump to that spot.
+Section fourteen, Glossary. The terms used on this page, each linked to where it appears.
 
-Section fifteen, Glossary. The terms used on this page, each linked to where it appears.
-
-Section sixteen, Source Document, Verbatim. The skill's own instructions, word for word. It opens formatted, and you can switch it to plain text.
+Section fifteen, Source Document, Verbatim. The skill's own instructions, word for word. It opens formatted, and you can switch it to plain text.

@@ -6,7 +6,7 @@ Section two, Search. Type a few words to find anything on this page, in any orde
 
 Section three, What It Is. What the skill is, and why it exists: makers need a clean vector or a sharp bitmap, and the finder turns a plain description into ranked sources.
 
-Section four, What It Does. Ten things, from opening the finder with no rebuild, through the lyve finder, its filters, and its hand off buttons, to three D relief height maps, the reference sections, three D printing tips, and the script that rebuilds the page.
+Section four, What It Does. Ten things, from opening the finder with no rebuild, through the lyve finder, its filters, and its hand off buttons, to three D relief height maps, the reference sections, three D printing tips, and the script that rebuilds the page. A workflow diagram, with a colour key, shows every step and who does it.
 
 Section five, How to Use It. Nine steps, from opening the finder or asking for a change to using it. On Windows the steps are the same, with notes on uploads and downloads.
 
@@ -26,8 +26,6 @@ Section twelve, Other Requirements. Edit access to the page, code execution, vie
 
 Section thirteen, Card and Freshness. Which version of the skill this page describes, and its fingerprint.
 
-Section fourteen, Mind Map. The whole page as bubbles you can open, hover for a summary, and click to jump to that spot.
+Section fourteen, Glossary. The terms used on this page, each linked to where it appears.
 
-Section fifteen, Glossary. The terms used on this page, each linked to where it appears.
-
-Section sixteen, Source Document, Verbatim. The skill's own instructions, word for word.
+Section fifteen, Source Document, Verbatim. The skill's own instructions, word for word. It opens formatted, and a switch shows it as plain text.

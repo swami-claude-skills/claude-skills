@@ -38,7 +38,7 @@
   },
   {
    "topic": "Page and Audio",
-   "text": "Updates the Rule Set page text and its spoken overview when the rule count or meaning changes, re-recording with the vibe-dashboard skill."
+   "text": "Updates the Rule Set page text and its spoken overview when the rule count or meaning changes, re-recording with the vibe-dashboard skill. Then runs vibe-dashboard's page checker before republishing and lists anything it still flags."
   },
   {
    "topic": "Pull Request",
@@ -50,7 +50,7 @@
   },
   {
    "topic": "Admin Page",
-   "text": "Refreshes Swami's private Rules Admin page after rules or results change, running vibe-dashboard's current patches on it (table-fit, Search and Mind Map, then visuals, toolbar, source colour, source view and tooltips) so it keeps the house style."
+   "text": "Refreshes Swami's private Rules Admin page after rules or results change, running vibe-dashboard's current patches on it (table-fit, Search and Mind Map, then visuals, toolbar, source colour, source view and tooltips) so it keeps the house style. It checks for the expand all and collapse all buttons and no browser tooltips, then runs the page checker before republishing."
   }
  ],
  "flow": {
@@ -507,17 +507,17 @@
  },
  "meta": {
   "card_version": 1,
-  "fingerprint": "sha256:18319066e3913ede",
+  "fingerprint": "sha256:31d5286cd936f984",
   "files": [
    "SKILL.md"
   ],
-  "skill_updated": "Wed Nov 25, 2026",
-  "carded": "Wed Nov 25, 2026",
+  "skill_updated": "Sat Nov 28, 2026",
+  "carded": "Sat Dec 12, 2026",
   "status": "published",
   "zip": "https://github.com/swami-claude-skills/claude-skills/raw/main/zips/ai-rules-manager.zip",
   "draft_url": "https://claude.ai/artifact/KGpiLJVkZM3nvbAB5Sb36s",
   "public_url": "https://swami-claude-skills.github.io/claude-skills/dashboards/ai-rules-manager/",
-  "vibe_fingerprint": "sha256:e710934d912f13a5",
-  "vibe_updated": "Wed Nov 25, 2026"
+  "vibe_fingerprint": "sha256:e7740bfe3e4018b0",
+  "vibe_updated": "Sat Dec 12, 2026"
  }
 }

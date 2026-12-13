@@ -6,7 +6,7 @@ Section two, Search. Type a few words to find anything on this page, in any orde
 
 Section three, What It Is. What the skill is, and why it exists: Facebook hides replies, defaults to most relevant, and needs a signed in member for groups, so the comments have to come from a real browser.
 
-Section four, What It Does. Eight things it handles: switching to all comments, expanding every reply, a count check, exact reply links, the threaded file, clean permalinks, approximate dates, and the dashboard, which now puts every comment in one table sorted by topic.
+Section four, What It Does. Ten things it handles: switching to all comments, expanding every reply, a count check, exact reply links, images and reactions, the threaded file, clean permalinks, exact times, the dashboard, and the Update Console that keeps a dashboard current. A workflow diagram, with a colour key, shows every step and who does it.
 
 Section five, How to Use It. What to ask for, then eight steps on the Mac, from opening the desktop app and signing in to Facebook, to picking yes on the dashboard button. A second table gives the Windows steps, which have not been tried yet.
 
@@ -14,20 +14,18 @@ Section six, Skills It Depends On. The built in browser skill, or the Chrome bro
 
 Section seven, Programs It Depends On. The Claude desktop app, or Google Chrome with the Claude in Chrome extension, plus Python in Claude's workspace, with Beautiful Soup and Playwright as helpers. Comet and Edge are not supported.
 
-Section eight, Capabilities and Limitations. It gets every reply with exact threading, on groups, pages, and profiles, and reads only. But it needs Swami signed in, a real browser, and group membership for group links, its dates are approximate, and Windows is untested.
+Section eight, Capabilities and Limitations. It gets every reply with exact threading, on groups, pages, and profiles, reads only, and keeps a dashboard current. But it needs Swami signed in, a real browser, and group membership for group links, updates go back through the chat that built the page, and Windows is untested.
 
-Section nine, Scheduled Tasks. None. The skill runs only when asked.
+Section nine, Scheduled Tasks. Each dashboard gets an on demand trigger that its Update now button fires, handing the request back to the chat that built it.
 
 Section ten, Where It Runs. It runs in the desktop app linked to the Mac, where a full extraction has run end to end. Plain web and mobile sessions can only build a dashboard from an existing file or a saved page, and Windows, Claude Code, and other assistants are untested.
 
-Section eleven, Gotchas. Twelve traps, from mistaking Comet for the desktop app and a hidden app window, to the most relevant sort, the saved page fallback, and personal details in comments.
+Section eleven, Gotchas. Sixteen traps, from mistaking Comet for the desktop app and a hidden app window, to the most relevant sort, the order of the search and comment scripts, public pages, and personal details in comments.
 
-Section twelve, Other Requirements. A Mac or a Windows ten or eleven PC with the desktop app or Chrome, a signed in Facebook account, code execution, access to the site, and the vibe dashboard skill for dashboards.
+Section twelve, Other Requirements. A Mac or a Windows ten or eleven PC with the desktop app or Chrome, a signed in Facebook account, code execution, access to the site, the vibe dashboard skill for dashboards, and the Claude Code Remote connector for the update button.
 
 Section thirteen, Card and Freshness. Which version of the skill this page describes, and its fingerprint.
 
-Section fourteen, Mind Map. The whole page as bubbles you can open, hover for a summary, and click to jump to that spot.
+Section fourteen, Glossary. The terms used on this page, each linked to where it appears.
 
-Section fifteen, Glossary. The terms used on this page, each linked to where it appears.
-
-Section sixteen, Source Document, Verbatim. The skill's own instructions, word for word.
+Section fifteen, Source Document, Verbatim. The skill's own instructions, word for word. It opens formatted, and a switch shows it as plain text.

@@ -6,7 +6,7 @@ Section two, Search. Type a few words to find anything on this page, in any orde
 
 Section three, What It Is. What the skill is: one tool page, with input and output, a JSON format table, search, a mind map, a glossary and audio, that converts entirely in your browser.
 
-Section four, What It Does. Ten jobs, from building the page and reading the zip to parsing tabs, sections and settings, guessing control types, handling images, the output buttons, and the page's search, mind map, glossary and audio.
+Section four, What It Does. Ten jobs, from building the page and reading the zip to parsing tabs, sections and settings, guessing control types, handling images, the output buttons, and the page's search, mind map, glossary and audio. A workflow diagram, with a colour key, shows every step and who does it.
 
 Section five, How to Use It. Seven steps on the Mac, from saving the help page as webpage complete in a browser such as Comet and zipping it, to converting, checking the preview, and taking the JSON. Then three Windows steps.
 
@@ -26,8 +26,6 @@ Section twelve, Other Requirements. A zip of one help page, code execution and a
 
 Section thirteen, Card and Freshness. Which version of the skill this page describes, and its fingerprint. There are no open questions.
 
-Section fourteen, Mind Map. The whole page as bubbles you can open, hover for a summary, and click to jump to that spot.
+Section fourteen, Glossary. The terms used on this page, each linked to where it appears.
 
-Section fifteen, Glossary. The terms used on this page, each linked to where it appears.
-
-Section sixteen, Source Document, Verbatim. The skill's own instructions, word for word.
+Section fifteen, Source Document, Verbatim. The skill's own instructions, word for word. It opens formatted, and a switch shows it as plain text.

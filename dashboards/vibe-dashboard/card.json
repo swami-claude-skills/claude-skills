@@ -1,7 +1,7 @@
 {
  "skill": "vibe-dashboard",
  "title": "Vibe Dashboard",
- "summary": "Builds Swami's signature Vibe Coding dashboard: one self-contained dark-theme page with collapsible numbered sections, search, a mind map, a cross-linked glossary, and a spoken audio overview.",
+ "summary": "Builds Swami's signature Vibe Coding dashboard: one self-contained dark-theme page with collapsible numbered sections, search, a cross-linked glossary, diagrams, photos and videos, and a spoken audio overview.",
  "what_it_is": [
   "The design system behind every page Swami publishes in his Vibe Coding style, and the skill that builds them. It turns a post, a video, a session, files, or notes into one browsable page whose look is locked: the same dark palette, fonts, and layout every time, so every page feels like part of one library.",
   "Other skills hand their results to it: the web-conversation skills, the Fusion documentation skills, and the skill sheets (including this one) are all built on its template, patches, audio, and privacy rules. When this skill changes, all of them change with it."
@@ -26,15 +26,19 @@
   },
   {
    "topic": "Search",
-   "text": "Section 02 is always Search: words in any order, start of a word, small typos forgiven, \"phrases\" and -exclusions, filters, and a jump to every result."
+   "text": "Section 02 is always Search: words in any order, start of a word, small typos forgiven, \"phrases\" and -exclusions, filters, and a jump to every result. Since Dec 5 a set of pages can share one search on its hub, which shows each match by page and section, and every page opens deep links such as `#s-05` (a section) or `#search-…` (runs a search)."
   },
   {
    "topic": "Mind Map",
-   "text": "Every page carries a Mind Map, built from the page itself, with zoom, pan, and hover cards on every bubble."
+   "text": "Optional since Nov 29: a page gets a Mind Map only when Swami asks for one, or when it already has one. It is built from the page itself, with zoom, pan, and hover cards on every bubble."
   },
   {
    "topic": "Glossary",
    "text": "Terms get a dotted underline that jumps to a Glossary with color-coded topics, and each term links back to every section that uses it."
+  },
+  {
+   "topic": "Citations",
+   "text": "Since Dec 7, hovering or tabbing to a `[n]` citation shows that source's References details in the house tooltip card, in the source's Topic colour; plain `[n]` text with a matching References row is linked automatically."
   },
   {
    "topic": "Collapsed start",
@@ -43,6 +47,10 @@
   {
    "topic": "Tables",
    "text": "Every table sorts, resizes, wraps words without breaking them, and keeps its header pinned under the section and item headers while you scroll."
+  },
+  {
+   "topic": "Resource tables",
+   "text": "Since Dec 12, a list of links or resources (folders, repos, pages) is one sortable table (#, Resource, Kind, What it is, Link) instead of a stack of cards; cards stay for one or two stand-alone items."
   },
   {
    "topic": "Comment dashboards",
@@ -54,7 +62,7 @@
   },
   {
    "topic": "Visuals",
-   "text": "Since Nov 24, every section gets the picture that explains it best: system, workflow, state, or decision diagrams drawn as SVG images, annotated schematics, illustrations, or screenshots, each with a colour key naming what every colour and line style means. Hovering a box or arrow in a diagram shows what its colour or line style means in that key."
+   "text": "Since Nov 24, every section gets the picture that explains it best: system, workflow, state, or decision diagrams drawn as SVG images, annotated schematics, illustrations, or screenshots, each with a colour key naming what every colour and line style means. Hovering a box or arrow in a diagram shows what its colour or line style means in that key. Since Dec 10 every page about a real subject also gets related photos and a YouTube Videos table with thumbnails, unasked, all embedded as base64; since Dec 11 the Image Gallery is a table whose thumbnails open a full-size viewer with arrows, keys and swipe."
   },
   {
    "topic": "Hierarchy trees",
@@ -63,6 +71,10 @@
   {
    "topic": "Toolbar",
    "text": "A show/hide TOC button, a top button, and separate expand all (▲) and collapse all (▼) buttons sit left of the search box, whose clear × is at the start of the field. Every section header also has its own expand/collapse button, and Alt/Option-click on a header does the same. Since Nov 28 these are built into the template."
+  },
+  {
+   "topic": "Section links",
+   "text": "Body text that names a section links to it with a `[NN]` coloured like that section's category badge. Keyboard shortcuts show as keycaps in Windows and Mac columns, and axis diagrams label X, Y and Z."
   },
   {
    "topic": "Source view",
@@ -78,7 +90,7 @@
   },
   {
    "topic": "Audio overview",
-   "text": "A spoken overview (one female voice) sits under the title. Its narration follows Swami's pronunciation rules and a noun/verb stress check; if recording fails, a browser-voice player takes its place."
+   "text": "A spoken overview (one female voice) sits under the title. Its narration follows Swami's pronunciation rules and a noun/verb stress check; if recording fails, a browser-voice player takes its place. Swami's pronunciation list is kept in one table (for example NDA as one word, PLA spelled out, PETG as \"PET-gee\")."
   },
   {
    "topic": "Privacy check",
@@ -89,12 +101,16 @@
    "text": "Days, dates, and times bold and bright; cyan ● bullets; topic IDs on list items; the Oxford comma; the Glossary, References, and Source Document badges in bright silver `#f2f2f2`; the footer \"Vibe Coding: Swami · AI: Claude\" with a mail link built at runtime; no © anywhere."
   },
   {
+   "topic": "Editing rule",
+   "text": "Since Nov 29, an edit isn't done until every view that shows the changed fact agrees: diagrams (whose labels hide inside images), trees, tables, the summary, the glossary and the narration. Claude then reruns the patches and lists every place it changed."
+  },
+  {
    "topic": "Page checker",
    "text": "Before every publish, `check_page.py` tests the finished page for every required piece, however it was built, and lists each miss with the script that fixes it. It warns and does not block."
   },
   {
    "topic": "Tool pages",
-   "text": "Setup pages, trackers, forms, and finders start from the same template and keep the full chrome; only Search, Mind Map, and Glossary may be left out, and the checker's light mode checks the rest."
+   "text": "A tool page (a setup page, tracker, form, or finder) starts from the same template and keeps the full chrome; only Search, Mind Map, and Glossary may be left out, and the checker's light mode checks the rest."
   },
   {
    "topic": "Publish as artifact",
@@ -106,7 +122,7 @@
   },
   {
    "topic": "Versions",
-   "text": "SKILL.md carries a version number (v2.0.1, Nov 28, 2026) and a changelog at its end, and each release's sources are committed to the private vibe-dashboards repo."
+   "text": "SKILL.md carries a version number (v2.9.2, Dec 12, 2026) and a changelog at its end, and each release's sources are committed to the private vibe-dashboards repo."
   }
  ],
  "triggers": [
@@ -284,7 +300,7 @@
   },
   {
    "topic": "Large pages",
-   "text": "Index dashboards can search inside every dashboard they link to, with nightly refreshed data."
+   "text": "A set of dashboards can share one search on its hub, which finds matches on every page and opens each at the exact spot; a private page's entries stay in the hub's owner-only database."
   },
   {
    "topic": "Owner-only parts",
@@ -441,6 +457,18 @@
   {
    "topic": "Own template",
    "text": "A page built from another skill's or its own template misses the required features (Client Desk setup page, Nov 28). Start from this skill's template, and run the checker on every page however it was built."
+  },
+  {
+   "topic": "Search row",
+   "text": "Don't write a Search row in the summary table; the Search patch adds it and removes a hand-written one."
+  },
+  {
+   "topic": "Remote images",
+   "text": "Artifacts block remote images and iframes, so every photo and video thumbnail is embedded as base64. If none can be fetched, the sections still go in with plain links, and the reply says what is missing."
+  },
+  {
+   "topic": "Unasked Mind Map",
+   "text": "The page checker still prints a Mind Map MISSING line on a page without one. That is expected; don't add a Mind Map unless Swami asks."
   }
  ],
  "requirements": [
@@ -654,24 +682,24 @@
  ],
  "confirm": [],
  "spoken": {
-  "_intro": "This page is the skill sheet for the vibe dashboard skill. It builds Swami's signature Vibe Coding dashboards: one dark page with numbered sections, search, a mind map, a glossary, diagrams, and a spoken overview, all in one locked design.",
+  "_intro": "This page is the skill sheet for the vibe dashboard skill. It builds Swami's signature Vibe Coding dashboards: one dark page with numbered sections, search, a glossary, diagrams, photos and videos, and a spoken overview",
   "Dashboard Summary": "A short intro and a table of every section",
   "What It Is": "What the skill is, and why it exists: one locked design means every page looks and works the same, and every improvement reaches every new page",
-  "What It Does": "Twenty-five house rules it enforces, from the locked look and the single file, through search, the mind map, the glossary, diagrams and collapsible trees, the toolbar, colour-coded names, and the standard comment sections, to the audio overview, the privacy check, the page checker, tool pages, and version numbers. A workflow diagram, with a colour key, shows every step and who does it",
+  "What It Does": "Twenty-nine house rules it enforces, from the locked look and the single file, through search, the optional mind map, the glossary and citations, diagrams, photos and collapsible trees, the toolbar, colour-coded names, and the editing rule, to the page checker and versions",
   "How to Use It": "Seven steps, from giving Claude the content to sharing the finished page. On Windows the steps are the same, because everything runs in Claude's workspace",
   "Skills It Depends On": "The skills that build their pages on this one or share its design",
   "Programs It Depends On": "Python, the Kokoro voice, and ffmpeg in Claude's workspace, a web browser to view the page, and optionally Playwright for the page checker, the Claude Code Remote connector, and GitHub",
   "Capabilities and Limitations": "It turns any kind of content into the same kind of page, with owner only parts and self updating pages. But recording needs network access, owner only parts are not private, and a page is not a lyve view",
   "Scheduled Tasks": "Three of Swami's scheduled tasks use it: the on demand audio refresh, the nightly GitHub backup, and the nightly Skill Library refresh",
   "Where It Runs": "It works in any Claude app session, since everything runs in Claude's workspace. Windows, mobile, Claude Code, and other assistants are untested",
-  "Gotchas": "Fifteen traps, from patch order and double escaped titles to self links, acronyms, the stress check, blocked recordings, labels for every bullet list, inline diagrams, tree markup, title attributes, and pages built from their own template",
+  "Gotchas": "Eighteen traps, from patch order and double escaped titles to self links, acronyms, the stress check, blocked recordings, labels for every bullet list, inline diagrams, tree markup, title attributes, and pages built from their own template",
   "Other Requirements": "Code execution with network access, artifacts, the privacy list in memory, and the connector for the audio button",
-  "Card and Freshness": "Which version of the skill this page describes, version two point oh, and its fingerprint",
+  "Card and Freshness": "Which version of the skill this page describes, version two point nine point two, and its fingerprint",
   "Source Document (Verbatim)": "The skill's own instructions, word for word. It opens formatted, and a switch shows it as plain text"
  },
  "meta": {
   "card_version": 4,
-  "fingerprint": "sha256:1af4297d3f090507",
+  "fingerprint": "sha256:e7740bfe3e4018b0",
   "files": [
    "SKILL.md",
    "assets/audio-player.html",
@@ -694,6 +722,7 @@
    "scripts/chrome_fixes_patch.py",
    "scripts/comments_sections.py",
    "scripts/fit_patch.py",
+   "scripts/gallery_patch.py",
    "scripts/mindmap_patch.py",
    "scripts/names_patch.py",
    "scripts/search_patch.py",
@@ -702,22 +731,23 @@
    "scripts/stress_audio.py",
    "scripts/toolbar_patch.py",
    "scripts/tooltip_patch.py",
-   "scripts/visuals_patch.py"
+   "scripts/visuals_patch.py",
+   "scripts/xsearch_db_ops.py"
   ],
-  "skill_updated": "Sat Nov 28, 2026",
-  "carded": "Sat Nov 28, 2026",
+  "skill_updated": "Sat Dec 12, 2026",
+  "carded": "Sat Dec 12, 2026",
   "status": "published",
   "zip": "https://github.com/swami-claude-skills/claude-skills/raw/main/zips/vibe-dashboard.zip",
   "draft_url": "https://claude.ai/artifact/XC324D6b5qkE8qUE4veTNx",
   "public_url": "https://swami-claude-skills.github.io/claude-skills/dashboards/vibe-dashboard/",
-  "vibe_fingerprint": "sha256:1af4297d3f090507",
-  "vibe_updated": "Sat Nov 28, 2026"
+  "vibe_fingerprint": "sha256:e7740bfe3e4018b0",
+  "vibe_updated": "Sat Dec 12, 2026"
  },
  "flow": {
   "heading": "VIBE DASHBOARD · FROM CONTENT TO A PUBLISHED PAGE",
   "desc": "Workflow diagram of a build",
   "tip": "The ten steps from handing Claude the content to sharing the finished page, with other skills feeding in, the page checker before publishing, and the nightly backup after.",
-  "alt": "Workflow diagram: 1 Swami gives the content, 2 Claude structures it into sections, categories and glossary terms, 3 fills the locked template, which already has the toolbar, tooltips and table-fit, 4 adds diagrams and trees with the visuals patch, 5 runs the Search and Mind Map patches, 6 colour-codes people and AIs with the names patch, 7 writes and records the audio overview, 8 runs the privacy scan and the page checker in a browser, 9 publishes a private artifact, 10 Swami shares it. Other skills can hand their results in at step 1, and a nightly task backs the page up to GitHub after step 9.",
+  "alt": "Workflow diagram: 1 Swami gives the content, 2 Claude structures it into sections, categories and glossary terms, 3 fills the locked template, which already has the toolbar, tooltips and table-fit, 4 adds diagrams, trees, photos and YouTube videos with the visuals and gallery patches, 5 runs the Search patch, adding a Mind Map only when Swami asks, 6 colour-codes people and AIs with the names patch, 7 writes and records the audio overview, 8 runs the privacy scan and the page checker in a browser, 9 publishes a private artifact, 10 Swami shares it. Other skills can hand their results in at step 1, and a nightly task backs the page up to GitHub after step 9.",
   "caption": "Read left to right along the top row, right to left along the middle row, then left to right along the bottom. Swami starts it and decides when to share; everything else is Claude's work in its workspace.",
   "kinds": {
    "repo": [
@@ -757,9 +787,9 @@
     "title": "Visuals",
     "kind": "claude",
     "lines": [
-     "Diagrams with colour keys",
-     "and trees, built by the",
-     "visuals patch"
+     "Diagrams, trees, photos",
+     "and YouTube videos;",
+     "visuals and gallery patches"
     ]
    },
    {
@@ -767,8 +797,8 @@
     "kind": "claude",
     "lines": [
      "Search becomes section 02;",
-     "the Mind Map goes in",
-     "before the Glossary"
+     "a Mind Map only when",
+     "Swami asks for one"
     ]
    },
    {

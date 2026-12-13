@@ -6,7 +6,7 @@ Section two, Search. Type a few words to find anything on this page, in any orde
 
 Section three, What It Is. What the skill is: Claude writes a description and a tip for every parameter, and the page draws itself in your browser, so its input section can load another command. It also has search, a mind map, a glossary and audio.
 
-Section four, What It Does. Ten jobs, from asking for inputs and writing notes to the parameter map, the hierarchy tree, tab sections, the input section, references, search and audio, and checks.
+Section four, What It Does. Ten jobs, from asking for inputs and writing notes to the parameter map, the hierarchy tree, tab sections, the input section, references, search and audio, and checks. A workflow diagram, with a colour key, shows every step and who does it.
 
 Section five, How to Use It. Seven steps, from getting the JSON from Autodesk Assistant and the help page link to [research](/ɹˈiːsɜːtʃ/), building, using the input section, and edits. On Windows the steps are the same.
 
@@ -26,8 +26,6 @@ Section twelve, Other Requirements. The parameter JSON and ideally the help page
 
 Section thirteen, Card and Freshness. Which version of the skill this page describes, and its fingerprint. There are no open questions.
 
-Section fourteen, Mind Map. The whole page as bubbles you can open, hover for a summary, and click to jump to that spot.
+Section fourteen, Glossary. The terms used on this page, each linked to where it appears.
 
-Section fifteen, Glossary. The terms used on this page, each linked to where it appears.
-
-Section sixteen, Source Document, Verbatim. The skill's own instructions, word for word.
+Section fifteen, Source Document, Verbatim. The skill's own instructions, word for word. It opens formatted, and a switch shows it as plain text.

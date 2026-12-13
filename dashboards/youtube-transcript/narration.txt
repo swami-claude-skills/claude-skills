@@ -6,7 +6,7 @@ Section two, Search. Type a few words to find anything on this page, in any orde
 
 Section three, What It Is. What the skill is, and why it exists: Claude's cloud workspace can't reach YouTube, and YouTube refused transcripts in the Claude app's browser, so YTX runs on Swami's own computer. Since version one point two, both versions of YTX come inside the skill.
 
-Section four, What It Does. Nine things it handles: the linked transcript, asking YouTube for just one caption track, a plain text copy, the chapter list, comments, a chapter by chapter summary, a dashboard in the current vibe dashboard format, care with other people's videos, and a Windows version.
+Section four, What It Does. Nine things it handles: the linked transcript, asking YouTube for just one caption track, a plain text copy, the chapter list, comments, a chapter by chapter summary, a dashboard in the current vibe dashboard format, care with other people's videos, and a Windows version. A workflow diagram, with a colour key, shows every step and who does it.
 
 Section five, How to Use It. What to ask for, then seven steps on the Mac: ask, run YTX from the Desktop icon, [upload](/ʌplˈoʊd/) the files, or let Claude read them from a linked computer, and get the summary and dashboard. A second table gives six steps on Windows, starting with a one time install.
 
@@ -26,8 +26,6 @@ Section twelve, Other Requirements. A Mac or a Windows ten or eleven PC with YTX
 
 Section thirteen, Card and Freshness. Which version of the skill this page describes, and its fingerprint.
 
-Section fourteen, Mind Map. The whole page as bubbles you can open, hover for a summary, and click to jump to that spot.
+Section fourteen, Glossary. The terms used on this page, each linked to where it appears.
 
-Section fifteen, Glossary. The terms used on this page, each linked to where it appears.
-
-Section sixteen, Source Document, Verbatim. The skill's own instructions, word for word.
+Section fifteen, Source Document, Verbatim. The skill's own instructions, word for word. It opens formatted, and a switch shows it as plain text.

@@ -1,0 +1,31 @@
+This page is the skill sheet for the YouTube video launch kit skill. It turns one YouTube link into three published dashboards: the transcript, the comments, and a launch page that links to both, one project thread each
+
+Section one, Dashboard Summary. A short intro and a table of every section.
+
+Section two, Search. Type a few words to find anything on this page, in any order and with small typos forgiven. Narrow the results with filters, and click a result to jump to it.
+
+Section three, What It Is. A small coordinating skill. YouTube can't be reached from Claude's workspace, so Swami runs YTX once on his Mac, and the threads read the files from his yt folder.
+
+Section four, What It Does. Nine jobs: the one YTX run, starting right away, the transcript page, the comments page, the launch page, the owner only update comments section, refreshing comments, handing back, and the rules learned. A workflow diagram, with a colour key, shows every step and who does it.
+
+Section five, How to Use It. Seven steps: ask, run YTX, approve the folder once, then Claude builds the two pages and the launch page, Swami shares them, and later says refresh comments. On Windows, YTX runs in PowerShell.
+
+Section six, Skills It Depends On. YouTube transcript, YouTube comments and vibe dashboard, all required.
+
+Section seven, Programs It Depends On. YTX and why-tee-dee-ell-pee in Terminal on the Mac, the Claude desktop app for folder access, and Python in Claude's workspace.
+
+Section eight, Capabilities and Limitations. Three pages at once, no uploads, linked pages and an easy refresh. But YouTube can't be reached from the cloud, folder access needs the linked Mac, and the pages stay private until Swami shares them.
+
+Section nine, Scheduled Tasks. None. Refreshing comments happens when Swami asks.
+
+Section ten, Where It Runs. Best in the Claude desktop app linked to the Mac. Other AIs are untested.
+
+Section eleven, Gotchas. Start right away, declare the user capability, renumber for viewers, attribute viewer claims, and mind the pronunciations.
+
+Section twelve, Other Requirements. YTX on the Mac, folder access, a Claude project, and the three sibling skills.
+
+Section thirteen, Card and Freshness. The card's fingerprint shows when this page falls behind the skill.
+
+Section fourteen, Glossary. The terms used on this page, each linked to where it appears.
+
+Section fifteen, Source Document, Verbatim. The skill's own instructions, word for word. It opens formatted, and a switch shows it as plain text.

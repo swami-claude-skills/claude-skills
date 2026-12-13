@@ -1,0 +1,523 @@
+{
+ "skill": "youtube-video-launch-kit",
+ "title": "YouTube Video Launch Kit",
+ "summary": "Turns one YouTube link into three published vibe dashboards (transcript, comments and a launch page that links to both), one project thread each.",
+ "what_it_is": [
+  "A small coordinating skill. It doesn't fetch or analyse anything itself: it tells Claude how to split one video into three threads, which of Swami's YouTube skills each thread uses, and how the three pages fit together.",
+  "YouTube can't be reached from Claude's cloud workspace, so the data comes from one `ytx -c` run on Swami's Mac. The threads then read that output from his `~/yt` folder through folder access, with no upload."
+ ],
+ "why": "Every video Swami launches needs the same three pages. Writing the split down once means each launch starts the same way, the launch page always links to the other two, and refreshing comments later updates every page that shows them.",
+ "what_it_does": [
+  {
+   "topic": "One Run",
+   "text": "Asks Swami to run `ytx -c \"<VIDEO_URL>\"` once in Terminal. That fetches the transcript, chapters and comments (with the `.info.json`) into `~/yt/<VIDEO_ID>/`."
+  },
+  {
+   "topic": "Starts Right Away",
+   "text": "As soon as Swami says the run finished (a screenshot counts), it starts Threads A and B in `~/yt` without asking for paths or uploads. A folder-approval card, if one appears, is a one-time approval for the project."
+  },
+  {
+   "topic": "Transcript Page",
+   "text": "Thread A uses the youtube-transcript skill, then vibe-dashboard: chapters with timestamp links, summary, key results (a chart if numeric), glossary, search and audio overview, published as an artifact."
+  },
+  {
+   "topic": "Comments Page",
+   "text": "Thread B uses the youtube-comments skill to flatten the `.info.json` into threads, then vibe-dashboard: every comment threaded, tagged and translated, theme analysis and charts of figures viewers report. Viewer claims stay attributed (\"viewers say…\"). It keeps the comments in one JSON data block with a last-updated date, so a refresh is easy."
+  },
+  {
+   "topic": "Launch Page",
+   "text": "Thread C, after A and B are published, builds a new page from both: an overall summary, a results chart, combined takeaways, an audio overview, and brief Transcript and Comments sections that link to the full pages (under the title and in a Companion pages box)."
+  },
+  {
+   "topic": "Update Comments",
+   "text": "The launch page gets an owner-only **Update comments** section right after Comments, shown only to Swami through the viewer's identity (the `user` capability must be declared). It shows the last-updated date, comment and thread counts, the `ytx -c` command with a copy button, the phrase \"refresh comments\", and what a refresh updates. Everyone else sees the sections numbered with no gap."
+  },
+  {
+   "topic": "Refresh Comments",
+   "text": "When Swami reruns `ytx -c` and says \"refresh comments\", it republishes the Comments page (NEW tags, counts, themes, charts) and the launch page to the same artifacts, re-records changed audio, and touches the transcript page only when a comment verifiably corrects it."
+  },
+  {
+   "topic": "Hand Back",
+   "text": "Posts the three artifact cards together, with a reminder that they are private until Swami shares each one; links between them only work for viewers once all three are shared."
+  },
+  {
+   "topic": "Rules Learned",
+   "text": "Every deliverable is a published page, never only files. Technical facts from comments are verified or attributed. Pronunciations it carries: V-Twin is \"vee twin\", CAD rhymes with \"fad\", MiniCAD is \"MIN-ee-cad\". A correction is fixed on every page that carries the claim."
+  }
+ ],
+ "flow": {
+  "heading": "YOUTUBE VIDEO LAUNCH KIT · ONE LINK, THREE PAGES",
+  "desc": "Workflow diagram of a video launch",
+  "tip": "From one ytx run on the Mac to three linked dashboards, plus the refresh loop for new comments.",
+  "alt": "Workflow diagram: 1 Swami shares a YouTube link and asks for the launch kit, 2 Swami runs ytx -c on the Mac, which saves the transcript, chapters and comments in ~/yt, 3 Claude reads them through folder access, 4 Thread A builds the transcript dashboard with the youtube-transcript skill, 5 Thread B builds the comments dashboard with the youtube-comments skill, 6 Thread C builds the launch page linking to both, with an owner-only Update comments section, 7 Claude posts the three artifact cards, 8 Swami shares each page. Later, rerunning ytx -c and saying refresh comments republishes the comments and launch pages.",
+  "caption": "Read left to right along the top row, then right to left along the bottom. Swami runs ytx and decides sharing; the three threads each hand their page to another skill and vibe-dashboard. The dashed box is the later comment refresh.",
+  "dashed_label": "later, on request",
+  "steps": [
+   {
+    "title": "Ask",
+    "kind": "swami",
+    "lines": [
+     "Share the YouTube link",
+     "and ask for the launch kit"
+    ]
+   },
+   {
+    "title": "Run ytx",
+    "kind": "computer",
+    "lines": [
+     "ytx -c \"<VIDEO_URL>\"",
+     "saves transcript, chapters",
+     "and comments in ~/yt"
+    ]
+   },
+   {
+    "title": "Read",
+    "kind": "claude",
+    "lines": [
+     "Threads read ~/yt through",
+     "folder access; no upload"
+    ]
+   },
+   {
+    "title": "Transcript",
+    "kind": "handoff",
+    "lines": [
+     "Thread A: youtube-transcript",
+     "then vibe-dashboard"
+    ]
+   },
+   {
+    "title": "Comments",
+    "kind": "handoff",
+    "lines": [
+     "Thread B: youtube-comments",
+     "then vibe-dashboard"
+    ]
+   },
+   {
+    "title": "Launch page",
+    "kind": "handoff",
+    "lines": [
+     "Thread C: summary, chart,",
+     "links to both, owner-only",
+     "Update comments"
+    ]
+   },
+   {
+    "title": "Hand back",
+    "kind": "claude",
+    "lines": [
+     "Three artifact cards,",
+     "all private"
+    ]
+   },
+   {
+    "title": "Share",
+    "kind": "swami",
+    "lines": [
+     "Share button on each page;",
+     "links work once all three",
+     "are shared"
+    ]
+   }
+  ],
+  "extras": [
+   {
+    "title": "Refresh comments",
+    "kind": "computer",
+    "lines": [
+     "Rerun ytx -c, say",
+     "\"refresh comments\": both",
+     "pages republished"
+    ],
+    "step": 5,
+    "place": "below",
+    "to_step": true,
+    "optional": true
+   }
+  ]
+ },
+ "triggers": [
+  "\"Make the launch kit for <YouTube link>\"",
+  "\"Start the three threads for this video\"",
+  "\"Refresh comments\" (after rerunning `ytx -c`)"
+ ],
+ "how_to_use": [
+  {
+   "topic": "Ask",
+   "step": "In the project chat, share the YouTube link and ask for the launch kit.",
+   "who": "Swami"
+  },
+  {
+   "topic": "Run ytx",
+   "step": "In Terminal on the Mac: `ytx -c \"<VIDEO_URL>\"`. Say when it finished, or send a screenshot.",
+   "who": "Swami"
+  },
+  {
+   "topic": "Approve once",
+   "step": "If a folder-approval card appears for `~/yt`, approve it. It's one time for the project.",
+   "who": "Swami"
+  },
+  {
+   "topic": "Two Pages",
+   "step": "Threads A and B build the transcript and comments dashboards from `~/yt/<VIDEO_ID>/` and publish them.",
+   "who": "Claude"
+  },
+  {
+   "topic": "Launch Page",
+   "step": "Thread C builds the launch page from both, with the owner-only Update comments section, and publishes it.",
+   "who": "Claude"
+  },
+  {
+   "topic": "Share",
+   "step": "Open each of the three cards and share it from its Share button when you're ready.",
+   "who": "Swami"
+  },
+  {
+   "topic": "Refresh",
+   "step": "Later, rerun `ytx -c` and say \"refresh comments\"; Claude republishes the comments and launch pages to the same links.",
+   "who": "Swami, then Claude"
+  }
+ ],
+ "how_to_use_windows": [
+  {
+   "topic": "Ask",
+   "step": "The same: share the link and ask for the launch kit.",
+   "who": "You"
+  },
+  {
+   "topic": "Run ytx",
+   "step": "In PowerShell: `ytx -c \"<VIDEO_URL>\"` (the `ytx.ps1` port). Output goes to `C:\\Users\\<name>\\yt\\<VIDEO_ID>\\`.",
+   "who": "You"
+  },
+  {
+   "topic": "Approve once",
+   "step": "Approve folder access to your `yt` folder when asked.",
+   "who": "You"
+  },
+  {
+   "topic": "Pages",
+   "step": "The three threads run the same way. The skill's On Windows section marks ytx on Windows as untested, so confirm it writes to that folder first.",
+   "who": "Claude"
+  },
+  {
+   "topic": "Share",
+   "step": "Share each page from its Share button.",
+   "who": "You"
+  }
+ ],
+ "skills": [
+  {
+   "name": "youtube-transcript",
+   "need": "Required",
+   "why": "Thread A: turns the ytx output into the transcript, chapters and summary for the transcript dashboard."
+  },
+  {
+   "name": "youtube-comments",
+   "need": "Required",
+   "why": "Thread B: flattens the `.info.json` into comment threads for the comments dashboard."
+  },
+  {
+   "name": "vibe-dashboard",
+   "need": "Required",
+   "why": "Builds and publishes all three pages in the house design, with search, glossary and audio overviews."
+  }
+ ],
+ "programs": [
+  {
+   "name": "ytx",
+   "need": "Required",
+   "where": "Swami's Mac",
+   "why": "One `ytx -c` run fetches the transcript, chapters and comments into `~/yt/<VIDEO_ID>/`.",
+   "install": "Swami's Bash script at `/usr/local/bin/ytx`; setup steps are in the youtube-transcript skill. Needs yt-dlp.",
+   "install_windows": "`ytx.ps1`, the PowerShell port, installed as the youtube-transcript skill describes."
+  },
+  {
+   "name": "yt-dlp",
+   "need": "Required",
+   "where": "Swami's Mac",
+   "why": "What ytx runs underneath to reach YouTube.",
+   "install": "The standalone `yt-dlp_macos` binary; update with `sudo yt-dlp -U` when fetching breaks.",
+   "install_windows": "`winget install yt-dlp.yt-dlp`."
+  },
+  {
+   "name": "Terminal / PowerShell",
+   "need": "Required",
+   "where": "Mac / Windows PC",
+   "why": "Runs `ytx -c`.",
+   "install": "Built into macOS.",
+   "install_windows": "Built into Windows 10 and 11."
+  },
+  {
+   "name": "Claude desktop app",
+   "need": "Required",
+   "where": "Swami's Mac",
+   "why": "Gives the threads folder access to `~/yt`, so no upload is needed.",
+   "install": "From claude.ai/download.",
+   "install_windows": "From claude.ai/download."
+  },
+  {
+   "name": "Python",
+   "need": "Required",
+   "where": "Claude's workspace",
+   "why": "The sibling skills' scripts and the audio recording run here.",
+   "install": "Already there.",
+   "install_windows": "Already there; nothing to install on the PC."
+  }
+ ],
+ "capabilities": [
+  {
+   "topic": "Three at Once",
+   "text": "Splits the work into three threads, two of which start together, so a launch is quick."
+  },
+  {
+   "topic": "No Uploads",
+   "text": "Reads the ytx output straight from `~/yt` through folder access."
+  },
+  {
+   "topic": "Linked Pages",
+   "text": "The launch page summarizes and links to the transcript and comments pages."
+  },
+  {
+   "topic": "Easy Refresh",
+   "text": "One phrase, \"refresh comments\", updates every page that shows comments, at the same links."
+  }
+ ],
+ "limitations": [
+  {
+   "topic": "No YouTube in Cloud",
+   "text": "YouTube can't be reached from Claude's workspace, so Swami always runs `ytx -c` himself."
+  },
+  {
+   "topic": "Needs Folder Access",
+   "text": "Reading `~/yt` needs the desktop app linked to the Mac; without it the files must be uploaded, which the skill doesn't describe."
+  },
+  {
+   "topic": "Owner Check",
+   "text": "The Update comments section relies on the artifact viewer's identity, so it must be tested in the real viewer, not a faked runtime."
+  },
+  {
+   "topic": "Private Until Shared",
+   "text": "Claude can't share pages; links between them work for others only once Swami shares all three."
+  }
+ ],
+ "scheduled_tasks": {
+  "summary": "None. Refreshing comments is on request: Swami reruns `ytx -c` and says \"refresh comments\".",
+  "tasks": []
+ },
+ "runs_in": [
+  {
+   "where": "Claude app, cloud session (web, desktop, mobile)",
+   "status": "Partial",
+   "notes": "The threads can build and publish, but without a linked Mac they can't read `~/yt`; the files would have to be uploaded, which the skill doesn't cover."
+  },
+  {
+   "where": "Claude desktop app linked to the Mac",
+   "status": "Yes",
+   "notes": "The intended setup: Swami runs ytx, and the threads read `~/yt` through folder access."
+  },
+  {
+   "where": "Claude desktop app linked to a Windows PC",
+   "status": "Untested",
+   "notes": "Should work the same with `ytx.ps1` and a connected `yt` folder. Not tried."
+  },
+  {
+   "where": "Claude mobile app",
+   "status": "Partial",
+   "notes": "Swami can start it and view the pages, but the ytx run needs a computer."
+  },
+  {
+   "where": "Claude Code on the Mac",
+   "status": "Untested",
+   "notes": "Could run ytx itself, but project threads are a claude.ai feature."
+  }
+ ],
+ "other_ais": [
+  {
+   "ai": "ChatGPT",
+   "status": "Untested",
+   "notes": "Skills need a Business, Enterprise, Edu or Healthcare plan, and it has no project threads or artifacts in this form. Swami tests in Claude only."
+  },
+  {
+   "ai": "Gemini",
+   "status": "Untested",
+   "notes": "Upload the unzipped skill folder; it also needs the youtube-transcript, youtube-comments and vibe-dashboard skills installed there. Swami tests in Claude only."
+  },
+  {
+   "ai": "Grok",
+   "status": "Untested",
+   "notes": "Import the .zip (or the SKILL.md if refused). Installing by chat tends to drift from the original. Swami tests in Claude only."
+  }
+ ],
+ "gotchas": [
+  {
+   "topic": "Don't Wait",
+   "text": "Once Swami says ytx finished, start Threads A and B right away: don't ask for paths or uploads, and don't confirm the files first."
+  },
+  {
+   "topic": "Declare User",
+   "text": "Publish the launch page with the `user` capability declared, or the owner check comes back empty and Update comments stays hidden even from Swami."
+  },
+  {
+   "topic": "Numbering",
+   "text": "For everyone but Swami, the sections after the hidden one are renumbered with no gap: headers, TOC chips, summary table, cross-links, glossary Appears in and search filters."
+  },
+  {
+   "topic": "Viewer Claims",
+   "text": "Don't state technical facts from comments alone; verify or attribute them."
+  },
+  {
+   "topic": "Pronunciation",
+   "text": "Write V-Twin as \"vee twin\"; CAD rhymes with \"fad\" and is never spelled out; MiniCAD is \"MIN-ee-cad\". Check project memory for others before recording."
+  }
+ ],
+ "requirements": [
+  {
+   "topic": "A Mac with ytx",
+   "text": "ytx and yt-dlp installed on Swami's Mac (or `ytx.ps1` on Windows 10 or 11)."
+  },
+  {
+   "topic": "Folder Access",
+   "text": "The Claude desktop app linked to the computer, with access to `~/yt`."
+  },
+  {
+   "topic": "A Project",
+   "text": "A Claude project, so the coordinator can start one thread per page."
+  },
+  {
+   "topic": "Sibling Skills",
+   "text": "youtube-transcript, youtube-comments and vibe-dashboard installed."
+  }
+ ],
+ "glossary": [
+  {
+   "term": "ytx",
+   "topic": "Tool",
+   "match": "\\bytx\\b",
+   "code": "ytx",
+   "def": "Swami's one-step wrapper around yt-dlp that saves a video's transcript, chapters and comments into `~/yt/<VIDEO_ID>/`."
+  },
+  {
+   "term": "yt-dlp",
+   "topic": "Tool",
+   "match": "yt-dlp",
+   "code": "yt-dlp",
+   "def": "The open-source YouTube downloader that ytx runs underneath."
+  },
+  {
+   "term": ".info.json",
+   "topic": "File",
+   "match": "info\\.json",
+   "code": ".info.json",
+   "def": "The video's metadata file from yt-dlp, which holds every comment and reply."
+  },
+  {
+   "term": "~/yt",
+   "topic": "File",
+   "match": "~/yt\\b",
+   "code": "~/yt",
+   "def": "The folder on Swami's Mac where ytx saves each video's files, one folder per video ID."
+  },
+  {
+   "term": "Folder access",
+   "topic": "Claude App",
+   "match": "[Ff]older access",
+   "code": "",
+   "def": "The desktop app's way of letting a thread read and write a folder on the linked computer."
+  },
+  {
+   "term": "Thread",
+   "topic": "Claude App",
+   "match": "\\b[Tt]hreads?\\b",
+   "code": "",
+   "def": "One piece of work inside a Claude project. The kit uses three: transcript, comments and launch page."
+  },
+  {
+   "term": "Launch page",
+   "topic": "Page",
+   "match": "[Ll]aunch page",
+   "code": "",
+   "def": "The third dashboard, which summarizes the video and links to the transcript and comments pages."
+  },
+  {
+   "term": "Companion pages",
+   "topic": "Page",
+   "match": "Companion pages",
+   "code": "",
+   "def": "The box on the launch page's summary that links to the other two dashboards."
+  },
+  {
+   "term": "Update comments",
+   "topic": "Page",
+   "match": "Update comments",
+   "code": "",
+   "def": "The owner-only section of the launch page with the ytx command and the refresh phrase."
+  },
+  {
+   "term": "Refresh comments",
+   "topic": "Command",
+   "match": "[Rr]efresh comments",
+   "code": "",
+   "def": "What Swami says after rerunning ytx, so Claude republishes every page that shows comments."
+  },
+  {
+   "term": "Owner-only",
+   "topic": "Page",
+   "match": "[Oo]wner-only",
+   "code": "",
+   "def": "Shown only to Swami, checked through the artifact viewer's identity."
+  },
+  {
+   "term": "Owner check",
+   "topic": "Claude App",
+   "match": "[Oo]wner check",
+   "code": "",
+   "def": "The launch page asks the artifact runtime who is viewing it; this needs the `user` capability declared when publishing."
+  },
+  {
+   "term": "Artifact",
+   "topic": "Claude App",
+   "match": "\\b[Aa]rtifacts?\\b",
+   "code": "",
+   "def": "A published claude.ai page; each of the three dashboards is one."
+  },
+  {
+   "term": "Timestamp links",
+   "topic": "Page",
+   "match": "[Tt]imestamp links",
+   "code": "",
+   "def": "Links that open the video at a given moment, used for chapters."
+  }
+ ],
+ "confirm": [],
+ "spoken": {
+  "_intro": "This page is the skill sheet for the YouTube video launch kit skill. It turns one YouTube link into three published dashboards: the transcript, the comments, and a launch page that links to both, one project thread each",
+  "What It Is": "A small coordinating skill. YouTube can't be reached from Claude's workspace, so Swami runs YTX once on his Mac, and the threads read the files from his yt folder",
+  "What It Does": "Nine jobs: the one YTX run, starting right away, the transcript page, the comments page, the launch page, the owner only update comments section, refreshing comments, handing back, and the rules learned",
+  "How to Use It": "Seven steps: ask, run YTX, approve the folder once, then Claude builds the two pages and the launch page, Swami shares them, and later says refresh comments. On Windows, YTX runs in PowerShell",
+  "Skills It Depends On": "YouTube transcript, YouTube comments and vibe dashboard, all required",
+  "Programs It Depends On": "YTX and why-tee-dee-ell-pee in Terminal on the Mac, the Claude desktop app for folder access, and Python in Claude's workspace",
+  "Capabilities and Limitations": "Three pages at once, no uploads, linked pages and an easy refresh. But YouTube can't be reached from the cloud, folder access needs the linked Mac, and the pages stay private until Swami shares them",
+  "Scheduled Tasks": "None. Refreshing comments happens when Swami asks",
+  "Where It Runs": "Best in the Claude desktop app linked to the Mac. Other AIs are untested",
+  "Gotchas": "Start right away, declare the user capability, renumber for viewers, attribute viewer claims, and mind the pronunciations",
+  "Other Requirements": "YTX on the Mac, folder access, a Claude project, and the three sibling skills",
+  "Card and Freshness": "The card's fingerprint shows when this page falls behind the skill",
+  "Source Document (Verbatim)": "The skill's own instructions, word for word. It opens formatted, and a switch shows it as plain text"
+ },
+ "meta": {
+  "card_version": 1,
+  "fingerprint": "sha256:8d6e658477655951",
+  "files": [
+   "SKILL.md"
+  ],
+  "status": "published",
+  "zip": "https://github.com/swami-claude-skills/claude-skills/raw/main/zips/youtube-video-launch-kit.zip",
+  "draft_url": "https://claude.ai/artifact/3buekfJNE1KCjm1YrCr74U",
+  "public_url": "https://swami-claude-skills.github.io/claude-skills/dashboards/youtube-video-launch-kit/",
+  "skill_updated": "Sun Dec 13, 2026",
+  "carded": "Sun Dec 13, 2026",
+  "vibe_fingerprint": "sha256:e7740bfe3e4018b0",
+  "vibe_updated": "Sat Dec 12, 2026"
+ }
+}

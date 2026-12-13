@@ -1,573 +1,705 @@
 {
-  "skill": "youtube-comments",
-  "title": "YouTube Comments",
-  "summary": "Gets every comment and reply on a YouTube video with yt-dlp, then turns them into threads for analysis or a vibe-dashboard.",
-  "what_it_is": [
-    "A Claude skill for pulling the **complete** comment tree of a YouTube video, every top-level comment and every reply, with the thread structure intact.",
-    "The download runs on Swami's Mac with the free yt-dlp tool, either directly or through Swami's ytx shortcut, or on a Windows PC with yt-dlp in PowerShell (no API key, no video download). The resulting `.info.json` file is uploaded, and Claude does all of the processing: counts, a threaded text file, and the hand-off to a dashboard, table, or export."
-  ],
-  "why": "YouTube lazy-loads comments and hides replies behind \"show more replies\". Copying by hand on the FORTH video captured 75 of 474 comments (about 16%), with whole reply chains missing and no way to tell. yt-dlp gets everything in one pass.",
-  "what_it_does": [
-    {
-      "topic": "Ready commands",
-      "text": "Gives Swami the ytx one-liner, or the yt-dlp commands with the real video URL and a short folder name already filled in, ready to paste."
-    },
-    {
-      "topic": "Full extraction",
-      "text": "Pulls every comment and reply, sorted the way the YouTube page shows them (`comment_sort=top`), with no reply-depth limit."
-    },
-    {
-      "topic": "Stats",
-      "text": "Reports title, channel, views, upload date, the page's comment count versus the number extracted, top-level comments, replies, unique authors, and uploader replies."
-    },
-    {
-      "topic": "Threaded text",
-      "text": "Writes `comments-threaded.txt`: threads ranked by total likes, replies in time order, uploader replies marked. A reply to a reply stays in its thread and is marked \"(reply to @handle)\", so no reply is dropped."
-    },
-    {
-      "topic": "Dashboard",
-      "text": "Hands off to the vibe-dashboard skill's comment-dashboard layout: Claude writes the standard comment JSON (6 to 9 topics, always with Chatter, plus themes credited to specific @handles), and vibe-dashboard's `comments_sections.py` builds The Video, Comments at a Glance, Themes & Takeaways, and one Comment Threads table of every comment and reply, opening sorted by Topic. A Method section adds the command, counts, and date pulled."
-    },
-    {
-      "topic": "Table view",
-      "text": "One row per comment with the @handle linked to the comment's permalink, text, likes, and a sentiment tag."
-    },
-    {
-      "topic": "Raw export",
-      "text": "Sends the threaded text file, or a CSV or Excel file built with the xlsx skill."
-    },
-    {
-      "topic": "Fallback",
-      "text": "Only with Swami's OK, and only when yt-dlp and ytx can't run: a browser-console script loads and expands the comments for copying (partial: reply nesting is flattened)."
-    }
-  ],
-  "triggers": [
-    "\"Get the comments from this video: <YouTube URL>\"",
-    "\"Make a dashboard of the comments on <YouTube URL>\""
-  ],
-  "how_to_use": [
-    {
-      "topic": "Ask",
-      "step": "Give Claude the YouTube link and say what you want: a dashboard, a table, or the raw comments.",
-      "who": "Swami"
-    },
-    {
-      "topic": "Install once",
-      "step": "If yt-dlp is not on the Mac yet, install the standalone `yt-dlp_macos` binary to `/usr/local/bin/yt-dlp` (Claude gives the four commands), then ytx (see the youtube-transcript skill). Check with `yt-dlp --version` and `ytx -v`.",
-      "who": "Swami, one time"
-    },
-    {
-      "topic": "Extract",
-      "step": "Quickest: `ytx -c \"VIDEO_URL\"`, or copy the link, double-click **YouTube Transcript** on the Desktop, and answer y for comments. Or paste Claude's yt-dlp commands (folder `~/yt/SHORTNAME`, `--skip-download --write-comments --write-info-json`). It may sit quiet for a minute or more. Claude never runs the extraction itself, even in a linked chat.",
-      "who": "Swami"
-    },
-    {
-      "topic": "Upload",
-      "step": "Upload the `TITLE [VIDEOID].info.json` file from that folder to the chat (it is often over 1 MB). In a chat linked to your computer, Claude can read it from your `~/yt` folder instead, once you grant access.",
-      "who": "Swami"
-    },
-    {
-      "topic": "Process",
-      "step": "Claude loads the file, prints the stats, and writes `comments-threaded.txt`.",
-      "who": "Claude"
-    },
-    {
-      "topic": "Hand off",
-      "step": "Claude builds the dashboard (vibe-dashboard skill), the table, or the export.",
-      "who": "Claude"
-    }
-  ],
-  "skills": [
-    {
-      "name": "vibe-dashboard",
-      "need": "Optional",
-      "why": "Builds the comments dashboard, the usual goal, with its comment-dashboard layout and `comments_sections.py`. Needed only for dashboards."
-    },
-    {
-      "name": "xlsx",
-      "need": "Optional",
-      "why": "Builds a CSV or Excel export when asked. Anthropic's built-in skill."
-    },
-    {
-      "name": "youtube-transcript",
-      "need": "Related",
-      "why": "A sibling skill for a video's transcript and chapters; it documents installing ytx, which this skill uses as its shortcut. Not called by this skill."
-    }
-  ],
-  "programs": [
-    {
-      "name": "yt-dlp",
-      "need": "Required",
-      "where": "Mac or Windows PC",
-      "why": "Downloads the comments and video metadata into the `.info.json` file.",
-      "install": "Use the standalone `yt-dlp_macos` binary (bundles its own Python). Needs macOS 10.15 or newer. Update with `sudo yt-dlp -U` when extraction breaks.",
-      "install_windows": "`winget install yt-dlp.yt-dlp` (also installs Deno and FFmpeg), or `yt-dlp.exe` from the releases page on the PATH. Update with `winget upgrade yt-dlp.yt-dlp` or `yt-dlp -U`."
-    },
-    {
-      "name": "ytx",
-      "need": "Required",
-      "where": "Mac or Windows PC",
-      "why": "Swami's one-step wrapper around yt-dlp: `ytx -c URL` (or the Desktop **YouTube Transcript** icon) pulls the comments and writes `comments-threaded.txt`.",
-      "install": "A custom Bash script installed to `/usr/local/bin/ytx`; setup steps are in the youtube-transcript skill. Needs yt-dlp and `python3`.",
-      "install_windows": "`ytx.ps1`, the PowerShell port (same commands and output, no Python). Save it to Downloads, then run `powershell -NoProfile -ExecutionPolicy Bypass -File \"$HOME\\Downloads\\ytx.ps1\" -Install`, reopen PowerShell, and run `ytx -SelfTest`."
-    },
-    {
-      "name": "Deno",
-      "need": "Optional",
-      "where": "Mac or Windows PC",
-      "why": "The JavaScript runtime yt-dlp uses to solve YouTube's challenges. Comments-only pulls have worked without it on the Mac (the warning is safe to ignore); install it if extraction fails.",
-      "install": "Not installed on the Mac today. If needed, install from docs.deno.com (version 2.3 or newer).",
-      "install_windows": "Comes with `winget install yt-dlp.yt-dlp`. With a manual `yt-dlp.exe`, put `deno.exe` (2.3 or newer) on the PATH or next to `yt-dlp.exe`."
-    },
-    {
-      "name": "Terminal / PowerShell",
-      "need": "Required",
-      "where": "Mac / Windows PC",
-      "why": "Runs the install and extraction commands.",
-      "install": "Built into macOS. Installing uses `sudo`, so an admin password is needed once.",
-      "install_windows": "Use PowerShell, built into Windows 10 and 11. Commands go one per line, with no `sudo`."
-    },
-    {
-      "name": "Python 3",
-      "need": "Required",
-      "where": "Claude's workspace",
-      "why": "Processes the uploaded JSON into stats and threads.",
-      "install": "Already there when Claude's code execution is on.",
-      "install_windows": "Same: runs in Claude's workspace."
-    },
-    {
-      "name": "Web browser",
-      "need": "Optional",
-      "where": "Swami's Mac",
-      "why": "Only for the fallback console script.",
-      "install": "Any desktop browser with developer tools (F12).",
-      "install_windows": "Same: any desktop browser with developer tools (F12)."
-    }
-  ],
-  "capabilities": [
-    {
-      "topic": "Complete tree",
-      "text": "Every top-level comment and every reply, with parent links, in one pass. Replies to replies are walked up to their top-level comment, so they land in the right thread."
-    },
-    {
-      "topic": "No API key",
-      "text": "No YouTube API key, no Google account, and no video download."
-    },
-    {
-      "topic": "Rich fields",
-      "text": "Each comment carries author, text, likes, timestamp, uploader flag, and pinned flag."
-    },
-    {
-      "topic": "Permalinks",
-      "text": "Any comment can be linked directly: `https://www.youtube.com/watch?v=VIDEOID&lc=COMMENTID`."
-    },
-    {
-      "topic": "One threads table",
-      "text": "On a dashboard, every comment and reply sits in one Comment Threads table (Topic / From / QTY / QTY-TOT / Likes / Comment / Link) with a ↗ link to the exact comment on YouTube."
-    }
-  ],
-  "limitations": [
-    {
-      "topic": "Cloud can't reach YouTube",
-      "text": "Claude's cloud workspace usually cannot reach youtube.com, and neither can a linked computer's sandboxed shell, so the download always runs on your Mac or PC, by you."
-    },
-    {
-      "topic": "Counts drift",
-      "text": "The comment count YouTube shows rarely matches the number extracted, because its counter drifts as comments are held or removed. Both numbers are reported."
-    },
-    {
-      "topic": "Breaks with YouTube changes",
-      "text": "YouTube changes often break older yt-dlp versions; updating usually fixes it."
-    },
-    {
-      "topic": "Fallback is partial",
-      "text": "The browser-console fallback flattens reply nesting and may miss comments, so Claude offers it only with your OK, when yt-dlp and ytx can't run."
-    },
-    {
-      "topic": "One video at a time",
-      "text": "Each run covers one video."
-    },
-    {
-      "topic": "New Windows port",
-      "text": "ytx.ps1 1.2.0 was rebuilt from the Mac script and has never been run on a real Windows PC. Its built-in `ytx -SelfTest` checks its results against the Mac ytx."
-    },
-    {
-      "topic": "ytx threaded file",
-      "text": "The `comments-threaded.txt` that ytx 1.2.0 writes still groups replies by parent only, so it can miss replies to replies. Claude re-threads from the `.info.json`, which is complete, so dashboards are not affected. A ytx fix is pending."
-    }
-  ],
-  "scheduled_tasks": {
-    "summary": "None. The skill runs on request and does not need or create any scheduled tasks.",
-    "tasks": []
+ "skill": "youtube-comments",
+ "title": "YouTube Comments",
+ "summary": "Gets every comment and reply from a YouTube video with yt-dlp, then turns them into threads for analysis or a vibe-dashboard that Swami keeps up to date with an Update now button.",
+ "what_it_is": [
+  "A Claude skill for pulling the **complete** comment tree of a YouTube video, every top-level comment and every reply, with the thread structure intact.",
+  "The download runs on Swami's Mac with the free yt-dlp tool, either directly or through Swami's ytx shortcut, or on a Windows PC with yt-dlp in PowerShell (no API key, no video download). The resulting `.info.json` file is uploaded, and Claude does all of the processing: counts, a threaded text file, and the hand-off to a dashboard, table, or export.",
+  "This page describes version 1.3.0, saved on Sat Dec 12, 2026. Every comments dashboard it builds now carries an owner-only Update Console, like the facebook-comments skill's: Swami presses Update now, runs one ytx command on his Mac, and Claude merges the new comments and republishes the page."
+ ],
+ "why": "YouTube lazy-loads comments and hides replies behind \"show more replies\". Copying by hand on the FORTH video captured 75 of 474 comments (about 16%), with whole reply chains missing and no way to tell. yt-dlp gets everything in one pass.",
+ "what_it_does": [
+  {
+   "topic": "Ready commands",
+   "text": "Gives Swami the ytx one-liner, or the yt-dlp commands with the real video URL and a short folder name already filled in, ready to paste."
   },
-  "runs_in": [
-    {
-      "where": "Claude app, cloud session (web, desktop, mobile)",
-      "status": "Yes",
-      "notes": "Swami runs yt-dlp on the Mac and uploads the `.info.json`; Claude does the rest. Needs code execution on."
-    },
-    {
-      "where": "Claude desktop app linked to the Mac",
-      "status": "Partial",
-      "notes": "Claude can read the files from your `~/yt` folder once you grant it access, so there's no upload step. It can't run ytx or yt-dlp there: the linked computer's shell is a sandboxed workspace that sees only connected folders, not your Mac's Terminal. You still run the extraction."
-    },
-    {
-      "where": "Claude desktop app linked to a Windows PC",
-      "status": "Untested",
-      "notes": "Claude could read the `.info.json` from your connected `yt` folder, but can't run the PowerShell commands through the linked PC's sandboxed shell; you run them. Not tried yet."
-    },
-    {
-      "where": "Claude mobile app",
-      "status": "Partial",
-      "notes": "Processing works if the `.info.json` is already on the phone; the extraction itself needs a computer."
-    },
-    {
-      "where": "Claude Code on the Mac",
-      "status": "Untested",
-      "notes": "Should run yt-dlp directly in the terminal, since Claude Code runs on the Mac itself."
-    }
-  ],
-  "other_ais": [
-    {
-      "ai": "ChatGPT",
-      "status": "Untested",
-      "notes": "Skills need a Business, Enterprise, Edu, or Healthcare plan. Extraction still runs on the Mac; processing needs ChatGPT's code tool. Swami tests in Claude only."
-    },
-    {
-      "ai": "Gemini",
-      "status": "Untested",
-      "notes": "Upload the unzipped skill folder. Processing needs code execution; the dashboard hand-off also needs the vibe-dashboard skill installed there. Swami tests in Claude only."
-    },
-    {
-      "ai": "Grok",
-      "status": "Untested",
-      "notes": "Import the .zip (or the SKILL.md if refused). Installing by chat tends to drift from the original; add the skill directly. Swami tests in Claude only."
-    }
-  ],
-  "gotchas": [
-    {
-      "topic": "Reply depth",
-      "text": "`max_comments` takes five values: total, parents, replies, replies per thread, and depth. A depth of 1 silently discards every reply, so always pass `all,all,all,all,all`."
-    },
-    {
-      "topic": "Replies to replies",
-      "text": "A reply to a reply names the earlier reply as its parent, not the thread. Grouping by parent alone drops it silently (ytx 1.2.0 did this on a real video in Nov 2026). The skill's own processing code walks each reply up to its thread; check that the replies printed equal the replies counted."
-    },
-    {
-      "topic": "Wrong yt-dlp file",
-      "text": "The plain `yt-dlp` download needs Python 3.10 or newer, and the Mac has 3.9. Use the standalone `yt-dlp_macos` binary."
-    },
-    {
-      "topic": "Gatekeeper block",
-      "text": "If macOS blocks it as from an unidentified developer, run `sudo xattr -d com.apple.quarantine /usr/local/bin/yt-dlp`."
-    },
-    {
-      "topic": "Sort order",
-      "text": "yt-dlp's default sort is newest first; the skill sets `comment_sort=top` to match the YouTube page."
-    },
-    {
-      "topic": "Quiet run",
-      "text": "The extraction can print nothing for a minute or more while it pages through comments. That is normal."
-    },
-    {
-      "topic": "JavaScript warning",
-      "text": "A warning about a missing JavaScript runtime is safe to ignore for a comments-only pull."
-    },
-    {
-      "topic": "No cloud retries",
-      "text": "Don't retry the download from Claude's workspace with curl or another route; the network allowlist blocks it."
-    },
-    {
-      "topic": "Linked shell",
-      "text": "A chat linked to your computer gets a sandboxed workspace there, not your Mac's Terminal. It has no ytx and usually can't reach YouTube, so you run the extraction yourself."
-    },
-    {
-      "topic": "Transcript folder",
-      "text": "A `~/yt/<video-id>/` folder left by a transcript run without `-c` has no comments in its `.info.json`. Run `ytx -c \"VIDEO_URL\"` to download it again with comments."
-    },
-    {
-      "topic": "Browser only if asked",
-      "text": "In Nov 2026 a chat switched to the app's browser on its own when it found no comments. The skill now forbids that: Claude must ask first, since the browser route is partial."
-    },
-    {
-      "topic": "Renamed uploads",
-      "text": "Uploads may have spaces and brackets replaced with underscores; the processing script's file match handles that."
-    },
-    {
-      "topic": "ytx says yt-dlp failed",
-      "text": "YouTube changed again: run `sudo yt-dlp -U`, then retry the `ytx -c` command."
-    },
-    {
-      "topic": "SmartScreen",
-      "text": "Windows SmartScreen may block a downloaded `yt-dlp.exe` with \"Windows protected your PC\". Choose **More info › Run anyway**."
-    },
-    {
-      "topic": "PowerShell line breaks",
-      "text": "The Mac commands use a backslash to continue a line; PowerShell doesn't. On Windows, paste each command as one line."
-    },
-    {
-      "topic": "Reopen PowerShell",
-      "text": "After `winget install`, close and reopen PowerShell before `yt-dlp` is found."
-    },
-    {
-      "topic": "Missing Deno",
-      "text": "If extraction starts failing with a JavaScript-runtime error, install Deno (winget installs already include it)."
-    },
-    {
-      "topic": "Links with &",
-      "text": "On Windows the `ytx` command runs through a `.cmd` file, which may cut a link at `&` (for example `watch?v=…&t=30s`). ytx still gets the video, but a stray error line may follow; use the Desktop icon, `ytx -p`, or the youtu.be share link."
-    }
-  ],
-  "requirements": [
-    {
-      "topic": "A Mac or Windows PC",
-      "text": "macOS 10.15 or newer with an admin password for the one-time install, or Windows 10 or 11 with PowerShell."
-    },
-    {
-      "topic": "Code execution",
-      "text": "Claude's code execution (\"Create and edit files\") must be on to process the JSON."
-    },
-    {
-      "topic": "File upload",
-      "text": "Upload the `.info.json` file to the chat, unless the chat is linked and Claude reads it from your `~/yt` folder."
-    },
-    {
-      "topic": "Internet on the computer",
-      "text": "The Mac or PC needs to reach YouTube, and GitHub for the first download of yt-dlp."
-    },
-    {
-      "topic": "Dashboards",
-      "text": "The vibe-dashboard skill must be installed to build a comments dashboard."
-    }
-  ],
-  "glossary": [
-    {
-      "term": "yt-dlp",
-      "topic": "Tools",
-      "match": "yt-dlp(?:_macos)?",
-      "code": "yt-dlp|yt-dlp_macos|yt-dlp -U|sudo yt-dlp -U|sudo yt-dlp -U|yt-dlp.exe|yt-dlp --version",
-      "def": "A free command-line tool that downloads videos and their metadata, including comments, from YouTube and many other sites."
-    },
-    {
-      "term": "Terminal",
-      "topic": "Tools",
-      "match": "Terminal",
-      "code": "",
-      "def": "The macOS app for typing commands; used for the install and extraction on a Mac (PowerShell on Windows)."
-    },
-    {
-      "term": "ytx",
-      "topic": "Tools",
-      "match": "ytx",
-      "code": "ytx -c \"VIDEO_URL\"|ytx -v|ytx -v|ytx -SelfTest|ytx -p|ytx.ps1",
-      "def": "Swami's command-line tool that wraps yt-dlp: a Bash script on the Mac and ytx.ps1, a PowerShell port, on Windows. `ytx -c` pulls a video's comments into a yt folder along with a threaded text file."
-    },
-    {
-      "term": "Gatekeeper",
-      "topic": "macOS",
-      "match": "Gatekeeper|unidentified developer",
-      "code": "",
-      "def": "The macOS security check that blocks downloaded apps from unidentified developers until approved."
-    },
-    {
-      "term": "Quarantine flag",
-      "topic": "macOS",
-      "match": "quarantine",
-      "code": "sudo xattr -d com.apple.quarantine /usr/local/bin/yt-dlp",
-      "def": "A file attribute macOS adds to downloads; removing it lets Gatekeeper run the file."
-    },
-    {
-      "term": "sudo",
-      "topic": "macOS",
-      "match": "sudo|admin password",
-      "code": "sudo",
-      "def": "Runs a Terminal command with administrator rights; it asks for the Mac's admin password."
-    },
-    {
-      "term": ".info.json",
-      "topic": "Data",
-      "match": "info\\.json",
-      "code": ".info.json|TITLE [VIDEOID].info.json",
-      "def": "The JSON file yt-dlp writes with the video's metadata and, with --write-comments, its full comments array."
-    },
-    {
-      "term": "Thread",
-      "topic": "Data",
-      "match": "threads?|threaded",
-      "code": "comments-threaded.txt",
-      "def": "A top-level comment together with all of its replies."
-    },
-    {
-      "term": "Permalink",
-      "topic": "Data",
-      "match": "permalinks?",
-      "code": "",
-      "def": "A direct link to one comment, built from the video ID and the comment ID."
-    },
-    {
-      "term": "Uploader reply",
-      "topic": "Data",
-      "match": "uploader",
-      "code": "",
-      "def": "A reply written by the video's own channel, flagged author_is_uploader in the data."
-    },
-    {
-      "term": "max_comments",
-      "topic": "Settings",
-      "match": "max_comments",
-      "code": "max_comments",
-      "def": "yt-dlp's five-part limit on comments: total, parents, replies, replies per thread, and depth."
-    },
-    {
-      "term": "comment_sort",
-      "topic": "Settings",
-      "match": "comment_sort",
-      "code": "comment_sort=top",
-      "def": "yt-dlp's comment order setting; top matches what the YouTube page shows, new is yt-dlp's default."
-    },
-    {
-      "term": "Code execution",
-      "topic": "Claude",
-      "match": "code execution|code tool",
-      "code": "",
-      "def": "Claude's ability to run code and create files, which this skill needs for processing."
-    },
-    {
-      "term": "Linked computer",
-      "topic": "Claude",
-      "match": "linked computer|linked to (?:the|your) (?:Mac|computer)|linked (?:Mac|Windows PC|chat)",
-      "code": "",
-      "def": "The shell Claude gets when a chat is linked to Swami's Mac through the desktop app. It is a sandboxed workspace that sees only connected folders, not the Mac's Terminal, so it can read the files but can't run ytx or yt-dlp."
-    },
-    {
-      "term": "Cloud workspace",
-      "topic": "Claude",
-      "match": "cloud workspace|workspace",
-      "code": "",
-      "def": "The private Linux machine Claude works in; its network is allowlisted, so it usually cannot reach youtube.com."
-    },
-    {
-      "term": "vibe-dashboard",
-      "topic": "Claude",
-      "match": "vibe-dashboard",
-      "code": "",
-      "def": "Swami's skill that builds dark-theme, single-file HTML dashboards; this skill hands its data to it."
-    },
-    {
-      "term": "Fingerprint",
-      "topic": "Claude",
-      "match": "fingerprint",
-      "code": "",
-      "def": "A short code computed from the skill's files; it changes whenever the skill changes, flagging this page as out of date."
-    },
-    {
-      "term": "PowerShell",
-      "topic": "Windows",
-      "match": "PowerShell",
-      "code": "",
-      "def": "The command-line shell built into Windows 10 and 11; it runs the Windows install and extraction commands."
-    },
-    {
-      "term": "winget",
-      "topic": "Windows",
-      "match": "winget",
-      "code": "winget install yt-dlp.yt-dlp|winget upgrade yt-dlp.yt-dlp",
-      "def": "Windows' built-in package manager; installs and updates yt-dlp with one command."
-    },
-    {
-      "term": "SmartScreen",
-      "topic": "Windows",
-      "match": "SmartScreen",
-      "code": "",
-      "def": "The Windows security check that warns before running downloaded programs from unrecognized publishers."
-    },
-    {
-      "term": "Deno",
-      "topic": "Tools",
-      "match": "Deno",
-      "code": "deno.exe",
-      "def": "A JavaScript runtime that yt-dlp uses to solve YouTube's JavaScript challenges."
-    },
-    {
-      "term": "Standard comment JSON",
-      "topic": "Data",
-      "match": "standard comment JSON",
-      "code": "comments.json",
-      "def": "vibe-dashboard's shared format for comment and review data: source, labels, topics, themes, and one item per comment or reply."
-    },
-    {
-      "term": "comments_sections.py",
-      "topic": "Claude",
-      "match": "comments_sections",
-      "code": "comments_sections.py",
-      "def": "vibe-dashboard's script that turns the standard comment JSON into The Video, Comments at a Glance, Themes & Takeaways, and Comment Threads sections."
-    },
-    {
-      "term": "QTY-TOT",
-      "topic": "Data",
-      "match": "QTY-TOT",
-      "code": "",
-      "def": "In the Comment Threads table, the number of messages in the whole thread; QTY counts only those in the thread with the same topic."
-    }
-  ],
-  "confirm": [],
-  "spoken": {
-    "_intro": "This page is the skill sheet for the YouTube comments skill. It gets every comment and reply on a YouTube video with the free tool why-tee-dee-ell-pee, or Swami's YTX shortcut on a Mac or Windows PC, then turns them into threads for analysis or a vibe dashboard.",
-    "What It Is": "What the skill is, and why it exists: copying comments by hand once caught only seventy five of four hundred and seventy four",
-    "What It Does": "Eight things it handles, from ready to paste commands and full extraction, to stats, a threaded text file that keeps replies to replies in their thread, a dashboard with one table of every comment sorted by topic, a table, an export, and a browser fallback",
-    "How to Use It": "What to ask for, then six steps on the Mac: ask, install once, [extract](/ɪkstɹˈækt/) with YTX or why-tee-dee-ell-pee yourself, [upload](/ʌplˈoʊd/) the file or let Claude read it from a linked Mac, let Claude process it, and choose the hand off. A second table gives the same steps on Windows, with the PowerShell version of YTX",
-    "Skills It Depends On": "None are required. The vibe dashboard skill is used for dashboards, the XLSX skill for spreadsheet exports, and the YouTube transcript skill is a related sibling that explains how to install YTX",
-    "Programs It Depends On": "Why-tee-dee-ell-pee and Swami's YTX shortcut, which now has a PowerShell version for Windows, plus Terminal or PowerShell, Python in Claude's workspace, and optionally [Deno](/dˈiːnoʊ/) and a web browser. Each program has macOS and Windows install notes",
-    "Capabilities and Limitations": "It gets the complete comment tree with no API key, keeps replies to replies in their threads, and on a dashboard puts every comment in one table. But neither Claude's cloud workspace nor a linked computer's shell can reach YouTube, comment counts drift, YouTube changes can break older versions, the browser fallback is partial and needs Swami's OK, and the Windows YTX has never been run",
-    "Scheduled Tasks": "None. The skill runs only when asked",
-    "Where It Runs": "It works in any Claude app session with code execution on. In a chat linked to the Mac, Claude can read the file but can't run the extraction, so that's partial. A linked Windows PC, Claude Code, and other AI assistants are not tested; Swami tests in Claude only",
-    "Gotchas": "Eighteen traps, the biggest being that a reply depth of one silently drops every reply, and that grouping replies by parent alone drops replies to replies. Three cover linked computers, folders without comments, and never switching to the browser on its own; four are for Windows, and one covers a missing [Deno](/dˈiːnoʊ/)",
-    "Other Requirements": "A Mac running macOS ten fifteen or newer, or a Windows ten or eleven PC, plus code execution, a way to [upload](/ʌplˈoʊd/) the file, and internet on the computer",
-    "Card and Freshness": "Which version of the skill this page describes and its fingerprint"
+  {
+   "topic": "Full extraction",
+   "text": "Pulls every comment and reply, sorted the way the YouTube page shows them (`comment_sort=top`), with no reply-depth limit."
   },
-  "meta": {
-    "card_version": 7,
-    "fingerprint": "sha256:31d355b526549f18",
-    "files": [
-      "SKILL.md"
-    ],
-    "skill_updated": "Fri Nov 13, 2026",
-    "carded": "Sat Nov 14, 2026",
-    "status": "published",
-    "zip": "https://github.com/swami-claude-skills/claude-skills/raw/main/zips/youtube-comments.zip",
-    "draft_url": "https://claude.ai/artifact/D9nX5ELyD12Qvd52DAY89p",
-    "public_url": "https://swami-claude-skills.github.io/claude-skills/dashboards/youtube-comments/"
+  {
+   "topic": "Stats",
+   "text": "Reports title, channel, views, upload date, the page's comment count versus the number extracted, top-level comments, replies, unique authors, and uploader replies."
   },
-  "how_to_use_windows": [
-    {
-      "topic": "Ask",
-      "step": "Give Claude the YouTube link, say you're on Windows, and say what you want.",
-      "who": "You"
-    },
-    {
-      "topic": "Install once",
-      "step": "In PowerShell: `winget install yt-dlp.yt-dlp` (also installs Deno and FFmpeg). Then install ytx: save `ytx.ps1` to Downloads and run `powershell -NoProfile -ExecutionPolicy Bypass -File \"$HOME\\Downloads\\ytx.ps1\" -Install`. Reopen PowerShell and check `ytx -v` and `ytx -SelfTest`.",
-      "who": "You, one time"
-    },
-    {
-      "topic": "Extract",
-      "step": "Quickest: `ytx -c \"VIDEO_URL\"`, or copy the link, double-click **YouTube Transcript** on the Desktop, and answer y for comments. Without ytx, paste Claude's two PowerShell yt-dlp lines (folder `$HOME\\yt\\SHORTNAME`).",
-      "who": "You"
-    },
-    {
-      "topic": "Upload",
-      "step": "Upload the `TITLE [VIDEOID].info.json` from `C:\\Users\\<name>\\yt\\<video-id>` (ytx) or `C:\\Users\\<name>\\yt\\SHORTNAME` (yt-dlp commands).",
-      "who": "You"
-    },
-    {
-      "topic": "Process",
-      "step": "Claude loads the file, prints the stats, and writes `comments-threaded.txt`, the same as on the Mac.",
-      "who": "Claude"
-    },
-    {
-      "topic": "Hand off",
-      "step": "Dashboard, table, or export, the same as on the Mac.",
-      "who": "Claude"
-    }
+  {
+   "topic": "Threaded text",
+   "text": "Writes `comments-threaded.txt`: threads ranked by total likes, replies in time order, uploader replies marked. A reply to a reply stays in its thread and is marked \"(reply to @handle)\", so no reply is dropped."
+  },
+  {
+   "topic": "Dashboard",
+   "text": "Hands off to the vibe-dashboard skill's comment-dashboard layout: Claude writes the standard comment JSON (6 to 9 topics kept by comment id, always with Chatter, plus themes credited to specific @handles), and vibe-dashboard's `comments_sections.py` builds The Video (with a Links table), Comments at a Glance, Themes & Takeaways and one Comment Threads table. The page shows when the comments were first captured and last updated, from the `.info.json`'s own extraction time, and is built from a work folder so it can be rebuilt."
+  },
+  {
+   "topic": "Update Console",
+   "text": "Every new dashboard gets an owner-only Update Console as its last section: an Update now button with live status and timers, and a log of every run. Pressing it fires a scheduled task that hands the request back to the chat that built the page; that chat asks Swami to run `ytx -c` on his Mac, then merges new and edited comments, rebuilds and republishes. Readers never see the console."
+  },
+  {
+   "topic": "Table view",
+   "text": "One row per comment with the @handle linked to the comment's permalink, text, likes, and a sentiment tag."
+  },
+  {
+   "topic": "Raw export",
+   "text": "Sends the threaded text file, or a CSV or Excel file built with the xlsx skill."
+  },
+  {
+   "topic": "Fallback",
+   "text": "Only with Swami's OK, and only when yt-dlp and ytx can't run: a browser-console script loads and expands the comments for copying (partial: reply nesting is flattened)."
+  }
+ ],
+ "triggers": [
+  "\"Get the comments from this video: <YouTube URL>\"",
+  "\"Make a dashboard of the comments on <YouTube URL>\"",
+  "\"Update the dashboard\" or \"refresh the comments\", or Update now on the page",
+  "\"Add an update button\" on an older comments dashboard that lacks one"
+ ],
+ "how_to_use": [
+  {
+   "topic": "Ask",
+   "step": "Give Claude the YouTube link and say what you want: a dashboard, a table, or the raw comments.",
+   "who": "Swami"
+  },
+  {
+   "topic": "Install once",
+   "step": "If yt-dlp is not on the Mac yet, install the standalone `yt-dlp_macos` binary to `/usr/local/bin/yt-dlp` (Claude gives the four commands), then ytx (see the youtube-transcript skill). Check with `yt-dlp --version` and `ytx -v`.",
+   "who": "Swami, one time"
+  },
+  {
+   "topic": "Extract",
+   "step": "Quickest: `ytx -c \"VIDEO_URL\"`, or copy the link, double-click **YouTube Transcript** on the Desktop, and answer y for comments. Or paste Claude's yt-dlp commands (folder `~/yt/SHORTNAME`, `--skip-download --write-comments --write-info-json`). It may sit quiet for a minute or more. Claude never runs the extraction itself, even in a linked chat.",
+   "who": "Swami"
+  },
+  {
+   "topic": "Upload",
+   "step": "Upload the `TITLE [VIDEOID].info.json` file from that folder to the chat (it is often over 1 MB). In a chat linked to your computer, Claude can read it from your `~/yt` folder instead, once you grant access.",
+   "who": "Swami"
+  },
+  {
+   "topic": "Process",
+   "step": "Claude loads the file, prints the stats, and writes `comments-threaded.txt`.",
+   "who": "Claude"
+  },
+  {
+   "topic": "Hand off",
+   "step": "Claude builds the dashboard (vibe-dashboard skill), the table, or the export.",
+   "who": "Claude"
+  }
+ ],
+ "skills": [
+  {
+   "name": "vibe-dashboard",
+   "need": "Optional",
+   "why": "Builds the comments dashboard, the usual goal, with its comment-dashboard layout and `comments_sections.py`. Needed only for dashboards."
+  },
+  {
+   "name": "xlsx",
+   "need": "Optional",
+   "why": "Builds a CSV or Excel export when asked. Anthropic's built-in skill."
+  },
+  {
+   "name": "youtube-transcript",
+   "need": "Related",
+   "why": "A sibling skill for a video's transcript and chapters; it documents installing ytx, which this skill uses as its shortcut. Not called by this skill."
+  }
+ ],
+ "programs": [
+  {
+   "name": "yt-dlp",
+   "need": "Required",
+   "where": "Mac or Windows PC",
+   "why": "Downloads the comments and video metadata into the `.info.json` file.",
+   "install": "Use the standalone `yt-dlp_macos` binary (bundles its own Python). Needs macOS 10.15 or newer. Update with `sudo yt-dlp -U` when extraction breaks.",
+   "install_windows": "`winget install yt-dlp.yt-dlp` (also installs Deno and FFmpeg), or `yt-dlp.exe` from the releases page on the PATH. Update with `winget upgrade yt-dlp.yt-dlp` or `yt-dlp -U`."
+  },
+  {
+   "name": "ytx",
+   "need": "Required",
+   "where": "Mac or Windows PC",
+   "why": "Swami's one-step wrapper around yt-dlp: `ytx -c URL` (or the Desktop **YouTube Transcript** icon) pulls the comments and writes `comments-threaded.txt`.",
+   "install": "A custom Bash script installed to `/usr/local/bin/ytx`; setup steps are in the youtube-transcript skill. Needs yt-dlp and `python3`.",
+   "install_windows": "`ytx.ps1`, the PowerShell port (same commands and output, no Python). Save it to Downloads, then run `powershell -NoProfile -ExecutionPolicy Bypass -File \"$HOME\\Downloads\\ytx.ps1\" -Install`, reopen PowerShell, and run `ytx -SelfTest`."
+  },
+  {
+   "name": "Deno",
+   "need": "Optional",
+   "where": "Mac or Windows PC",
+   "why": "The JavaScript runtime yt-dlp uses to solve YouTube's challenges. Comments-only pulls have worked without it on the Mac (the warning is safe to ignore); install it if extraction fails.",
+   "install": "Not installed on the Mac today. If needed, install from docs.deno.com (version 2.3 or newer).",
+   "install_windows": "Comes with `winget install yt-dlp.yt-dlp`. With a manual `yt-dlp.exe`, put `deno.exe` (2.3 or newer) on the PATH or next to `yt-dlp.exe`."
+  },
+  {
+   "name": "Terminal / PowerShell",
+   "need": "Required",
+   "where": "Mac / Windows PC",
+   "why": "Runs the install and extraction commands.",
+   "install": "Built into macOS. Installing uses `sudo`, so an admin password is needed once.",
+   "install_windows": "Use PowerShell, built into Windows 10 and 11. Commands go one per line, with no `sudo`."
+  },
+  {
+   "name": "Python 3",
+   "need": "Required",
+   "where": "Claude's workspace",
+   "why": "Processes the uploaded JSON into stats and threads.",
+   "install": "Already there when Claude's code execution is on.",
+   "install_windows": "Same: runs in Claude's workspace."
+  },
+  {
+   "name": "Web browser",
+   "need": "Optional",
+   "where": "Swami's Mac",
+   "why": "Only for the fallback console script.",
+   "install": "Any desktop browser with developer tools (F12).",
+   "install_windows": "Same: any desktop browser with developer tools (F12)."
+  }
+ ],
+ "capabilities": [
+  {
+   "topic": "Complete tree",
+   "text": "Every top-level comment and every reply, with parent links, in one pass. Replies to replies are walked up to their top-level comment, so they land in the right thread."
+  },
+  {
+   "topic": "No API key",
+   "text": "No YouTube API key, no Google account, and no video download."
+  },
+  {
+   "topic": "Rich fields",
+   "text": "Each comment carries author, text, likes, timestamp, uploader flag, and pinned flag."
+  },
+  {
+   "topic": "Permalinks",
+   "text": "Any comment can be linked directly: `https://www.youtube.com/watch?v=VIDEOID&lc=COMMENTID`."
+  },
+  {
+   "topic": "One threads table",
+   "text": "On a dashboard, every comment and reply sits in one Comment Threads table (Topic / From / QTY / QTY-TOT / Likes / Comment / Link) with a ↗ link to the exact comment on YouTube."
+  },
+  {
+   "topic": "Kept current",
+   "text": "An update compares comments by id and a text hash, keeps every existing topic, and logs view or like changes even when no comment changed."
+  }
+ ],
+ "limitations": [
+  {
+   "topic": "Cloud can't reach YouTube",
+   "text": "Claude's cloud workspace usually cannot reach youtube.com, and neither can a linked computer's sandboxed shell, so the download always runs on your Mac or PC, by you."
+  },
+  {
+   "topic": "Counts drift",
+   "text": "The comment count YouTube shows rarely matches the number extracted, because its counter drifts as comments are held or removed. Both numbers are reported."
+  },
+  {
+   "topic": "Breaks with YouTube changes",
+   "text": "YouTube changes often break older yt-dlp versions; updating usually fixes it."
+  },
+  {
+   "topic": "Fallback is partial",
+   "text": "The browser-console fallback flattens reply nesting and may miss comments, so Claude offers it only with your OK, when yt-dlp and ytx can't run."
+  },
+  {
+   "topic": "One video at a time",
+   "text": "Each run covers one video."
+  },
+  {
+   "topic": "New Windows port",
+   "text": "ytx.ps1 1.2.0 was rebuilt from the Mac script and has never been run on a real Windows PC. Its built-in `ytx -SelfTest` checks its results against the Mac ytx."
+  },
+  {
+   "topic": "ytx threaded file",
+   "text": "The `comments-threaded.txt` that ytx 1.2.0 writes still groups replies by parent only, so it can miss replies to replies. Claude re-threads from the `.info.json`, which is complete, so dashboards are not affected. A ytx fix is pending."
+  },
+  {
+   "topic": "Updates need the Mac",
+   "text": "Each update pauses until Swami runs one ytx command on his Mac (or PC) and uploads the file or lets Claude read his `~/yt` folder; Claude never pulls from the workspace or the browser instead."
+  }
+ ],
+ "scheduled_tasks": {
+  "summary": "Each dashboard gets one. Its Update Console creates a scheduled-task trigger with `create_trigger` that the Update now button fires; in a project it is a routine that starts a short relay thread, which passes the request to the build thread.",
+  "tasks": [
+   {
+    "name": "Update trigger (one per dashboard)",
+    "schedule": "On demand, when Swami presses Update now",
+    "what": "Passes the update request to the chat or thread that built the page, which asks Swami for a fresh ytx run and republishes."
+   }
   ]
+ },
+ "runs_in": [
+  {
+   "where": "Claude app, cloud session (web, desktop, mobile)",
+   "status": "Yes",
+   "notes": "Swami runs yt-dlp on the Mac and uploads the `.info.json`; Claude does the rest. Needs code execution on."
+  },
+  {
+   "where": "Claude desktop app linked to the Mac",
+   "status": "Partial",
+   "notes": "Claude can read the files from your `~/yt` folder once you grant it access, so there's no upload step. It can't run ytx or yt-dlp there: the linked computer's shell is a sandboxed workspace that sees only connected folders, not your Mac's Terminal. You still run the extraction."
+  },
+  {
+   "where": "Claude desktop app linked to a Windows PC",
+   "status": "Untested",
+   "notes": "Claude could read the `.info.json` from your connected `yt` folder, but can't run the PowerShell commands through the linked PC's sandboxed shell; you run them. Not tried yet."
+  },
+  {
+   "where": "Claude mobile app",
+   "status": "Partial",
+   "notes": "Processing works if the `.info.json` is already on the phone; the extraction itself needs a computer."
+  },
+  {
+   "where": "Claude Code on the Mac",
+   "status": "Untested",
+   "notes": "Should run yt-dlp directly in the terminal, since Claude Code runs on the Mac itself."
+  }
+ ],
+ "other_ais": [
+  {
+   "ai": "ChatGPT",
+   "status": "Untested",
+   "notes": "Skills need a Business, Enterprise, Edu, or Healthcare plan. Extraction still runs on the Mac; processing needs ChatGPT's code tool. Swami tests in Claude only."
+  },
+  {
+   "ai": "Gemini",
+   "status": "Untested",
+   "notes": "Upload the unzipped skill folder. Processing needs code execution; the dashboard hand-off also needs the vibe-dashboard skill installed there. Swami tests in Claude only."
+  },
+  {
+   "ai": "Grok",
+   "status": "Untested",
+   "notes": "Import the .zip (or the SKILL.md if refused). Installing by chat tends to drift from the original; add the skill directly. Swami tests in Claude only."
+  }
+ ],
+ "gotchas": [
+  {
+   "topic": "Reply depth",
+   "text": "`max_comments` takes five values: total, parents, replies, replies per thread, and depth. A depth of 1 silently discards every reply, so always pass `all,all,all,all,all`."
+  },
+  {
+   "topic": "Replies to replies",
+   "text": "A reply to a reply names the earlier reply as its parent, not the thread. Grouping by parent alone drops it silently (ytx 1.2.0 did this on a real video in Nov 2026). The skill's own processing code walks each reply up to its thread; check that the replies printed equal the replies counted."
+  },
+  {
+   "topic": "Wrong yt-dlp file",
+   "text": "The plain `yt-dlp` download needs Python 3.10 or newer, and the Mac has 3.9. Use the standalone `yt-dlp_macos` binary."
+  },
+  {
+   "topic": "Gatekeeper block",
+   "text": "If macOS blocks it as from an unidentified developer, run `sudo xattr -d com.apple.quarantine /usr/local/bin/yt-dlp`."
+  },
+  {
+   "topic": "Sort order",
+   "text": "yt-dlp's default sort is newest first; the skill sets `comment_sort=top` to match the YouTube page."
+  },
+  {
+   "topic": "Quiet run",
+   "text": "The extraction can print nothing for a minute or more while it pages through comments. That is normal."
+  },
+  {
+   "topic": "JavaScript warning",
+   "text": "A warning about a missing JavaScript runtime is safe to ignore for a comments-only pull."
+  },
+  {
+   "topic": "No cloud retries",
+   "text": "Don't retry the download from Claude's workspace with curl or another route; the network allowlist blocks it."
+  },
+  {
+   "topic": "Linked shell",
+   "text": "A chat linked to your computer gets a sandboxed workspace there, not your Mac's Terminal. It has no ytx and usually can't reach YouTube, so you run the extraction yourself."
+  },
+  {
+   "topic": "Transcript folder",
+   "text": "A `~/yt/<video-id>/` folder left by a transcript run without `-c` has no comments in its `.info.json`. Run `ytx -c \"VIDEO_URL\"` to download it again with comments."
+  },
+  {
+   "topic": "Browser only if asked",
+   "text": "In Nov 2026 a chat switched to the app's browser on its own when it found no comments. The skill now forbids that: Claude must ask first, since the browser route is partial."
+  },
+  {
+   "topic": "Renamed uploads",
+   "text": "Uploads may have spaces and brackets replaced with underscores; the processing script's file match handles that."
+  },
+  {
+   "topic": "ytx says yt-dlp failed",
+   "text": "YouTube changed again: run `sudo yt-dlp -U`, then retry the `ytx -c` command."
+  },
+  {
+   "topic": "SmartScreen",
+   "text": "Windows SmartScreen may block a downloaded `yt-dlp.exe` with \"Windows protected your PC\". Choose **More info › Run anyway**."
+  },
+  {
+   "topic": "PowerShell line breaks",
+   "text": "The Mac commands use a backslash to continue a line; PowerShell doesn't. On Windows, paste each command as one line."
+  },
+  {
+   "topic": "Reopen PowerShell",
+   "text": "After `winget install`, close and reopen PowerShell before `yt-dlp` is found."
+  },
+  {
+   "topic": "Missing Deno",
+   "text": "If extraction starts failing with a JavaScript-runtime error, install Deno (winget installs already include it)."
+  },
+  {
+   "topic": "Links with &",
+   "text": "On Windows the `ytx` command runs through a `.cmd` file, which may cut a link at `&` (for example `watch?v=…&t=30s`). ytx still gets the video, but a stray error line may follow; use the Desktop icon, `ytx -p`, or the youtu.be share link."
+  },
+  {
+   "topic": "Capture time",
+   "text": "The capture time comes from the `.info.json`'s `epoch`, never the upload date or the time the file reached the chat. The build stops if it is more than 3 hours older than the last check; ask Swami to run `ytx -c` again rather than bypass it."
+  },
+  {
+   "topic": "Public pages",
+   "text": "A public dashboard needs `shared_live` and `artifact_title` on every publish and database write; check sharing with `get_artifact` before each publish."
+  },
+  {
+   "topic": "Capabilities",
+   "text": "The Update Console is the exception to vibe-dashboard's no-capabilities rule: it declares `user`, an owner-only page database and the Claude Code Remote `fire_trigger` grant, and nothing else."
+  }
+ ],
+ "requirements": [
+  {
+   "topic": "A Mac or Windows PC",
+   "text": "macOS 10.15 or newer with an admin password for the one-time install, or Windows 10 or 11 with PowerShell."
+  },
+  {
+   "topic": "Code execution",
+   "text": "Claude's code execution (\"Create and edit files\") must be on to process the JSON."
+  },
+  {
+   "topic": "File upload",
+   "text": "Upload the `.info.json` file to the chat, unless the chat is linked and Claude reads it from your `~/yt` folder."
+  },
+  {
+   "topic": "Internet on the computer",
+   "text": "The Mac or PC needs to reach YouTube, and GitHub for the first download of yt-dlp."
+  },
+  {
+   "topic": "Dashboards",
+   "text": "The vibe-dashboard skill must be installed to build a comments dashboard."
+  },
+  {
+   "topic": "Update button",
+   "text": "The Claude Code Remote connector, for the Update now button to fire its scheduled task."
+  }
+ ],
+ "glossary": [
+  {
+   "term": "yt-dlp",
+   "topic": "Tools",
+   "match": "yt-dlp(?:_macos)?",
+   "code": "yt-dlp|yt-dlp_macos|yt-dlp -U|sudo yt-dlp -U|sudo yt-dlp -U|yt-dlp.exe|yt-dlp --version",
+   "def": "A free command-line tool that downloads videos and their metadata, including comments, from YouTube and many other sites."
+  },
+  {
+   "term": "Terminal",
+   "topic": "Tools",
+   "match": "Terminal",
+   "code": "",
+   "def": "The macOS app for typing commands; used for the install and extraction on a Mac (PowerShell on Windows)."
+  },
+  {
+   "term": "ytx",
+   "topic": "Tools",
+   "match": "ytx",
+   "code": "ytx -c \"VIDEO_URL\"|ytx -v|ytx -v|ytx -SelfTest|ytx -p|ytx.ps1",
+   "def": "Swami's command-line tool that wraps yt-dlp: a Bash script on the Mac and ytx.ps1, a PowerShell port, on Windows. `ytx -c` pulls a video's comments into a yt folder along with a threaded text file."
+  },
+  {
+   "term": "Gatekeeper",
+   "topic": "macOS",
+   "match": "Gatekeeper|unidentified developer",
+   "code": "",
+   "def": "The macOS security check that blocks downloaded apps from unidentified developers until approved."
+  },
+  {
+   "term": "Quarantine flag",
+   "topic": "macOS",
+   "match": "quarantine",
+   "code": "sudo xattr -d com.apple.quarantine /usr/local/bin/yt-dlp",
+   "def": "A file attribute macOS adds to downloads; removing it lets Gatekeeper run the file."
+  },
+  {
+   "term": "sudo",
+   "topic": "macOS",
+   "match": "sudo|admin password",
+   "code": "sudo",
+   "def": "Runs a Terminal command with administrator rights; it asks for the Mac's admin password."
+  },
+  {
+   "term": ".info.json",
+   "topic": "Data",
+   "match": "info\\.json",
+   "code": ".info.json|TITLE [VIDEOID].info.json",
+   "def": "The JSON file yt-dlp writes with the video's metadata and, with --write-comments, its full comments array."
+  },
+  {
+   "term": "Thread",
+   "topic": "Data",
+   "match": "threads?|threaded",
+   "code": "comments-threaded.txt",
+   "def": "A top-level comment together with all of its replies."
+  },
+  {
+   "term": "Permalink",
+   "topic": "Data",
+   "match": "permalinks?",
+   "code": "",
+   "def": "A direct link to one comment, built from the video ID and the comment ID."
+  },
+  {
+   "term": "Uploader reply",
+   "topic": "Data",
+   "match": "uploader",
+   "code": "",
+   "def": "A reply written by the video's own channel, flagged author_is_uploader in the data."
+  },
+  {
+   "term": "max_comments",
+   "topic": "Settings",
+   "match": "max_comments",
+   "code": "max_comments",
+   "def": "yt-dlp's five-part limit on comments: total, parents, replies, replies per thread, and depth."
+  },
+  {
+   "term": "comment_sort",
+   "topic": "Settings",
+   "match": "comment_sort",
+   "code": "comment_sort=top",
+   "def": "yt-dlp's comment order setting; top matches what the YouTube page shows, new is yt-dlp's default."
+  },
+  {
+   "term": "Code execution",
+   "topic": "Claude",
+   "match": "code execution|code tool",
+   "code": "",
+   "def": "Claude's ability to run code and create files, which this skill needs for processing."
+  },
+  {
+   "term": "Linked computer",
+   "topic": "Claude",
+   "match": "linked computer|linked to (?:the|your) (?:Mac|computer)|linked (?:Mac|Windows PC|chat)",
+   "code": "",
+   "def": "The shell Claude gets when a chat is linked to Swami's Mac through the desktop app. It is a sandboxed workspace that sees only connected folders, not the Mac's Terminal, so it can read the files but can't run ytx or yt-dlp."
+  },
+  {
+   "term": "Cloud workspace",
+   "topic": "Claude",
+   "match": "cloud workspace|workspace",
+   "code": "",
+   "def": "The private Linux machine Claude works in; its network is allowlisted, so it usually cannot reach youtube.com."
+  },
+  {
+   "term": "vibe-dashboard",
+   "topic": "Claude",
+   "match": "vibe-dashboard",
+   "code": "",
+   "def": "Swami's skill that builds dark-theme, single-file HTML dashboards; this skill hands its data to it."
+  },
+  {
+   "term": "Fingerprint",
+   "topic": "Claude",
+   "match": "fingerprint",
+   "code": "",
+   "def": "A short code computed from the skill's files; it changes whenever the skill changes, flagging this page as out of date."
+  },
+  {
+   "term": "PowerShell",
+   "topic": "Windows",
+   "match": "PowerShell",
+   "code": "",
+   "def": "The command-line shell built into Windows 10 and 11; it runs the Windows install and extraction commands."
+  },
+  {
+   "term": "winget",
+   "topic": "Windows",
+   "match": "winget",
+   "code": "winget install yt-dlp.yt-dlp|winget upgrade yt-dlp.yt-dlp",
+   "def": "Windows' built-in package manager; installs and updates yt-dlp with one command."
+  },
+  {
+   "term": "SmartScreen",
+   "topic": "Windows",
+   "match": "SmartScreen",
+   "code": "",
+   "def": "The Windows security check that warns before running downloaded programs from unrecognized publishers."
+  },
+  {
+   "term": "Deno",
+   "topic": "Tools",
+   "match": "Deno",
+   "code": "deno.exe",
+   "def": "A JavaScript runtime that yt-dlp uses to solve YouTube's JavaScript challenges."
+  },
+  {
+   "term": "Standard comment JSON",
+   "topic": "Data",
+   "match": "standard comment JSON",
+   "code": "comments.json",
+   "def": "vibe-dashboard's shared format for comment and review data: source, labels, topics, themes, and one item per comment or reply."
+  },
+  {
+   "term": "comments_sections.py",
+   "topic": "Claude",
+   "match": "comments_sections",
+   "code": "comments_sections.py",
+   "def": "vibe-dashboard's script that turns the standard comment JSON into The Video, Comments at a Glance, Themes & Takeaways, and Comment Threads sections."
+  },
+  {
+   "term": "QTY-TOT",
+   "topic": "Data",
+   "match": "QTY-TOT",
+   "code": "",
+   "def": "In the Comment Threads table, the number of messages in the whole thread; QTY counts only those in the thread with the same topic."
+  }
+ ],
+ "confirm": [],
+ "spoken": {
+  "_intro": "This page is the skill sheet for the YouTube comments skill. It gets every comment and reply on a YouTube video with the free tool why-tee-dee-ell-pee, or Swami's YTX shortcut on a Mac or Windows PC, then turns them into threads for analysis or a vibe dashboard.",
+  "What It Is": "What the skill is, and why it exists: copying comments by hand once caught only seventy five of four hundred and seventy four",
+  "What It Does": "Nine things it handles, from ready to paste commands and full extraction, to stats, a threaded text file that keeps replies to replies in their thread, a dashboard with one table of every comment sorted by topic, a table, an export, and a browser fallback",
+  "How to Use It": "What to ask for, then six steps on the Mac: ask, install once, [extract](/ɪkstɹˈækt/) with YTX or why-tee-dee-ell-pee yourself, [upload](/ʌplˈoʊd/) the file or let Claude read it from a linked Mac, let Claude process it, and choose the hand off. A second table gives the same steps on Windows, with the PowerShell version of YTX",
+  "Skills It Depends On": "None are required. The vibe dashboard skill is used for dashboards, the XLSX skill for spreadsheet exports, and the YouTube transcript skill is a related sibling that explains how to install YTX",
+  "Programs It Depends On": "Why-tee-dee-ell-pee and Swami's YTX shortcut, which now has a PowerShell version for Windows, plus Terminal or PowerShell, Python in Claude's workspace, and optionally [Deno](/dˈiːnoʊ/) and a web browser. Each program has macOS and Windows install notes",
+  "Capabilities and Limitations": "It gets the complete comment tree with no API key, keeps replies to replies in their threads, and on a dashboard puts every comment in one table. But neither Claude's cloud workspace nor a linked computer's shell can reach YouTube, comment counts drift, YouTube changes can break older versions, the browser fallback is partial and needs Swami's OK, and the Windows YTX has never been run",
+  "Scheduled Tasks": "Each dashboard gets an on demand trigger that its Update now button fires, handing the request back to the chat that built it",
+  "Where It Runs": "It works in any Claude app session with code execution on. In a chat linked to the Mac, Claude can read the file but can't run the extraction, so that's partial. A linked Windows PC, Claude Code, and other AI assistants are not tested; Swami tests in Claude only",
+  "Gotchas": "Twenty one traps, the biggest being that a reply depth of one silently drops every reply, and that grouping replies by parent alone drops replies to replies. Three cover linked computers, folders without comments, and never switching to the browser on its own; four are for Windows, and one covers a missing [Deno](/dˈiːnoʊ/)",
+  "Other Requirements": "A Mac running macOS ten fifteen or newer, or a Windows ten or eleven PC, plus code execution, a way to [upload](/ʌplˈoʊd/) the file, and internet on the computer",
+  "Card and Freshness": "Which version of the skill this page describes and its fingerprint",
+  "Source Document (Verbatim)": "The skill's own instructions, word for word. It opens formatted, and a switch shows it as plain text"
+ },
+ "meta": {
+  "card_version": 7,
+  "fingerprint": "sha256:45e304fbf873af1e",
+  "files": [
+   "SKILL.md"
+  ],
+  "skill_updated": "Sat Dec 12, 2026",
+  "carded": "Sat Dec 12, 2026",
+  "status": "published",
+  "zip": "https://github.com/swami-claude-skills/claude-skills/raw/main/zips/youtube-comments.zip",
+  "draft_url": "https://claude.ai/artifact/D9nX5ELyD12Qvd52DAY89p",
+  "public_url": "https://swami-claude-skills.github.io/claude-skills/dashboards/youtube-comments/",
+  "vibe_fingerprint": "sha256:e7740bfe3e4018b0",
+  "vibe_updated": "Sat Dec 12, 2026"
+ },
+ "how_to_use_windows": [
+  {
+   "topic": "Ask",
+   "step": "Give Claude the YouTube link, say you're on Windows, and say what you want.",
+   "who": "You"
+  },
+  {
+   "topic": "Install once",
+   "step": "In PowerShell: `winget install yt-dlp.yt-dlp` (also installs Deno and FFmpeg). Then install ytx: save `ytx.ps1` to Downloads and run `powershell -NoProfile -ExecutionPolicy Bypass -File \"$HOME\\Downloads\\ytx.ps1\" -Install`. Reopen PowerShell and check `ytx -v` and `ytx -SelfTest`.",
+   "who": "You, one time"
+  },
+  {
+   "topic": "Extract",
+   "step": "Quickest: `ytx -c \"VIDEO_URL\"`, or copy the link, double-click **YouTube Transcript** on the Desktop, and answer y for comments. Without ytx, paste Claude's two PowerShell yt-dlp lines (folder `$HOME\\yt\\SHORTNAME`).",
+   "who": "You"
+  },
+  {
+   "topic": "Upload",
+   "step": "Upload the `TITLE [VIDEOID].info.json` from `C:\\Users\\<name>\\yt\\<video-id>` (ytx) or `C:\\Users\\<name>\\yt\\SHORTNAME` (yt-dlp commands).",
+   "who": "You"
+  },
+  {
+   "topic": "Process",
+   "step": "Claude loads the file, prints the stats, and writes `comments-threaded.txt`, the same as on the Mac.",
+   "who": "Claude"
+  },
+  {
+   "topic": "Hand off",
+   "step": "Dashboard, table, or export, the same as on the Mac.",
+   "who": "Claude"
+  }
+ ],
+ "flow": {
+  "heading": "YOUTUBE COMMENTS · VIDEO TO DASHBOARD",
+  "desc": "Workflow diagram of pulling a YouTube video's comments and building and updating its dashboard",
+  "tip": "Swami runs ytx on his Mac, Claude threads the comments and builds a dashboard with an Update Console, and each update repeats the ytx run.",
+  "alt": "Workflow diagram in seven steps. 1 Link: Swami shares a video link. 2 Run ytx: Swami runs ytx -c or yt-dlp on his Mac or PC. 3 Upload: the .info.json comes to the chat, or Claude reads his yt folder. 4 Threads: Claude counts and threads every comment and reply. 5 Hand off: a dashboard, table or export. 6 Dashboard: vibe-dashboard's comment sections, Links table, Search, names, audio, checks and the Update Console. 7 Update now, optional: Swami presses it, runs ytx again, and Claude merges and republishes. A side box below step 7 shows the scheduled trigger that relays the request to the build chat.",
+  "caption": "Read left to right along the top row, then right to left along the second. Swami runs every download on his own computer and decides on each update; Claude does the processing.",
+  "steps": [
+   {
+    "title": "Link",
+    "kind": "swami",
+    "lines": [
+     "Swami shares a video link",
+     "and asks for the comments"
+    ]
+   },
+   {
+    "title": "Run ytx",
+    "kind": "computer",
+    "lines": [
+     "ytx -c, or yt-dlp, on",
+     "the Mac or PC; no API key"
+    ]
+   },
+   {
+    "title": "Upload",
+    "kind": "swami",
+    "lines": [
+     "The .info.json, or Claude",
+     "reads ~/yt when linked"
+    ]
+   },
+   {
+    "title": "Threads",
+    "kind": "claude",
+    "lines": [
+     "Counts, stats, threaded",
+     "text; replies to replies",
+     "stay in their thread"
+    ]
+   },
+   {
+    "title": "Hand Off",
+    "kind": "claude",
+    "lines": [
+     "Dashboard, table and",
+     "sentiment view, or a raw",
+     "export"
+    ]
+   },
+   {
+    "title": "Dashboard",
+    "kind": "handoff",
+    "lines": [
+     "Comment sections, Links",
+     "table, checks, audio,",
+     "Update Console"
+    ]
+   },
+   {
+    "title": "Update Now",
+    "kind": "swami",
+    "optional": true,
+    "lines": [
+     "Swami presses it, runs",
+     "ytx again; Claude merges",
+     "and republishes"
+    ]
+   }
+  ],
+  "extras": [
+   {
+    "title": "Update trigger",
+    "kind": "repo",
+    "optional": true,
+    "lines": [
+     "Scheduled task relays the",
+     "request to the chat that",
+     "built the page"
+    ],
+    "step": 7,
+    "place": "below",
+    "to_step": false
+   }
+  ],
+  "kinds": {
+   "repo": [
+    "#38fa79",
+    "scheduled task"
+   ]
+  },
+  "dashed_label": "only when Swami asks"
+ }
 }

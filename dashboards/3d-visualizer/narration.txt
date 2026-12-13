@@ -1,0 +1,31 @@
+This page is the skill sheet for the 3D visualizer skill. It puts Swami's 3D viewer, first built for the image to relief generator, into any page with the same controls, hot keys and look
+
+Section one, Dashboard Summary. A short intro and a table of every section.
+
+Section two, Search. Type a few words to find anything on this page, in any order and with small typos forgiven. Narrow the results with filters, and click a result to jump to it.
+
+Section three, What It Is. A reusable viewer module plus the rules for using it. Its files live in a GitHub repo, and the live demo page keeps a copy.
+
+Section four, What It Does. Ten jobs: getting the files, placing the viewer section, inlining the code, creating the viewer, page hooks, zipped exports, the look, visible navigation, careful graphics, and browser tests. A workflow diagram, with a colour key, shows every step and who does it.
+
+Section five, How to Use It. Seven steps: ask, then Claude gets the files, picks the page, builds, tests and publishes, and Swami checks it in Safari. On Windows, check it in Edge or Chrome.
+
+Section six, Skills It Depends On. Vibe dashboard is required for the page shell.
+
+Section seven, Programs It Depends On. Three dot js in the page, git, Python and a headless browser in Claude's workspace, and Safari on the Mac.
+
+Section eight, Capabilities and Limitations. One shared module, both styles of three dot js, model files and working exports. But its files are in a repo, Safari is checked by hand, and 3D files download zipped.
+
+Section nine, Scheduled Tasks. None.
+
+Section ten, Where It Runs. Any Claude surface with code execution. Other AIs are untested.
+
+Section eleven, Gotchas. Washed out colours, tiny models, exports that do nothing, ES modules, headless WebGL, and hot keys that need focus.
+
+Section twelve, Other Requirements. Repo access, code execution, and a browser with WebGL.
+
+Section thirteen, Card and Freshness. The card's fingerprint shows when this page falls behind the skill.
+
+Section fourteen, Glossary. The terms used on this page, each linked to where it appears.
+
+Section fifteen, Source Document, Verbatim. The skill's own instructions, word for word. It opens formatted, and a switch shows it as plain text.

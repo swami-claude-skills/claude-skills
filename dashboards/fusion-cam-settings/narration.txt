@@ -6,7 +6,7 @@ Section two, Search. Type a few words to find anything on this page, in any orde
 
 Section three, What It Is. What the skill is: Claude works out every value for your cutter, and a builder lays out the page on the current dashboard template, so a toolpath is easy to check before cutting.
 
-Section four, What It Does. Ten jobs, from working out expressions and a setup at a glance, through tab sections and documentation lines, to changes, review notes, the full list, search, a mind map, a glossary, audio, and references.
+Section four, What It Does. Ten jobs, from working out expressions and a setup at a glance, through tab sections and documentation lines, to changes, review notes, the full list, search, a mind map, a glossary, audio, and references. A workflow diagram, with a colour key, shows every step and who does it.
 
 Section five, How to Use It. Eight steps, from exporting the settings as CSV or JSON and making the documentation file, through building and recording the audio, to checking and editing the page. On Windows the steps are the same.
 
@@ -26,8 +26,6 @@ Section twelve, Other Requirements. The settings file and ideally the documentat
 
 Section thirteen, Card and Freshness. Which version of the skill this page describes, and its fingerprint. There are no open questions.
 
-Section fourteen, Mind Map. The whole page as bubbles you can open, hover for a summary, and click to jump to that spot.
+Section fourteen, Glossary. The terms used on this page, each linked to where it appears.
 
-Section fifteen, Glossary. The terms used on this page, each linked to where it appears.
-
-Section sixteen, Source Document, Verbatim. The skill's own instructions, word for word.
+Section fifteen, Source Document, Verbatim. The skill's own instructions, word for word. It opens formatted, and a switch shows it as plain text.

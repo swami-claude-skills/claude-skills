@@ -6,7 +6,7 @@ Section two, Search. Type a few words to find anything on this page, in any orde
 
 Section three, What It Is. What the skill is, and why it exists: MakerWorld loads reviews ten at a time by script, so the data has to come from the site's own interface, called from a real browser tab.
 
-Section four, What It Does. Eight things it handles: the full pull in the background, a count check, translation, the threaded file, permalinks, a plain text version, and a dashboard that puts every rating, comment and reply in one table sorted by topic, with search, a mind map, and a glossary.
+Section four, What It Does. Nine things it handles: the full pull in the background, a count check, translation, the threaded file, permalinks, a plain text version, and a dashboard that puts every rating, comment and reply in one table sorted by topic, with search, a mind map, and a glossary. A workflow diagram, with a colour key, shows every step and who does it.
 
 Section five, How to Use It. What to ask for, then eight steps on the Mac, from opening the desktop app and pasting the model link, to picking yes on the dashboard button. A second table gives the Windows steps, which have not been tried yet.
 
@@ -16,18 +16,16 @@ Section seven, Programs It Depends On. The Claude desktop app, Google Chrome wit
 
 Section eight, Capabilities and Limitations. It gets every thread with no sign in, reads only, and translates any language. But it needs a real browser tab, does one model per run, can miss a few deleted replies, skips photos, and this version hasn't been run end to end yet.
 
-Section nine, Scheduled Tasks. None. The skill runs only when asked.
+Section nine, Scheduled Tasks. Each dashboard gets an on demand trigger that its Update now button fires, handing the request back to the chat that built it.
 
 Section ten, Where It Runs. It is meant for the desktop app linked to the Mac, but this version hasn't been run end to end there yet; an earlier version worked in the Comet browser, which is supported again. Plain web and mobile sessions can only build a dashboard from an existing file, and Windows, Claude Code, and other assistants are untested.
 
-Section eleven, Gotchas. Thirteen traps, from the empty page that web fetch sees and the forty five second script limit, to sign in errors, unsupported browsers, and personal details in reviews.
+Section eleven, Gotchas. Seventeen traps, from the empty page that web fetch sees and the forty five second script limit, to sign in errors, unsupported browsers, and personal details in reviews.
 
 Section twelve, Other Requirements. A Mac or a Windows ten or eleven PC with the desktop app or Chrome, code execution, access to the site, and the vibe dashboard skill for dashboards.
 
 Section thirteen, Card and Freshness. Which version of the skill this page describes, and its fingerprint.
 
-Section fourteen, Mind Map. The whole page as bubbles you can open, hover for a summary, and click to jump to that spot.
+Section fourteen, Glossary. The terms used on this page, each linked to where it appears.
 
-Section fifteen, Glossary. The terms used on this page, each linked to where it appears.
-
-Section sixteen, Source Document, Verbatim. The skill's own instructions, word for word.
+Section fifteen, Source Document, Verbatim. The skill's own instructions, word for word. It opens formatted, and a switch shows it as plain text.

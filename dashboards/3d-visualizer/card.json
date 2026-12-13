@@ -1,0 +1,554 @@
+{
+ "skill": "3d-visualizer",
+ "title": "3D Visualizer",
+ "summary": "Puts Swami's 3D visualizer, the three.js viewer first built for the Image to Relief Generator, into any page with the same controls, hot keys and look.",
+ "what_it_is": [
+  "A reusable viewer module plus the rules for using it. The viewer started in the Image to Relief Generator; this skill ships it as one module so the relief generator, the Room Layout 3D editor and future tools all share the same controls instead of hand-copied variants that drift apart.",
+  "The viewer's files live in the GitHub repo `swami-claude-skills/skill-3D-Visualizer-`, with each release in its `CHANGELOG.md`. The skill folder itself holds only the instructions; if the repo can't be reached, the live 3D Visualizer demo page keeps a copy under `skill/`."
+ ],
+ "why": "Every 3D page Swami builds should move, look and export the same way. One module, changed only through the repo with a version bump, keeps them in step.",
+ "what_it_does": [
+  {
+   "topic": "Gets the Files",
+   "text": "Clones the repo (`git clone --depth 1`) when the files aren't next to SKILL.md, or reads the copy under `skill/` on the 3D Visualizer demo page and checks its `VERSION` against the CHANGELOG."
+  },
+  {
+   "topic": "Places the Host",
+   "text": "Gives the viewer a host element in its own vibe-dashboard section (3D Model Viewer, a `viewer` category), with a controls and hot keys table filled by `VZ.controlsTable(modules)` before the search script runs, so search indexes it."
+  },
+  {
+   "topic": "Inlines the Code",
+   "text": "`scripts/inline.py` writes the CSS, three.js r128 and the viewer into the page at a `<!-- VZ:INLINE -->` marker, so the page stays one file. `--loaders stl,obj,gltf` adds model loaders; `--no-three` is for pages that bundle their own three as ES modules."
+  },
+  {
+   "topic": "Creates the Viewer",
+   "text": "`VZ.create('#mv', { up, units, modules })`, then `v.setObject(mesh)`. Z-up for CAD, CNC, relief and STL models; Y-up for three.js and glTF scenes."
+  },
+  {
+   "topic": "Page Hooks",
+   "text": "Page-specific controls go through hooks (`addButton`, `group`, `ui.*`, shading modes and legend, `pick`, `formatLength`, `onFrame`), never by editing `vz-viewer.js`, so the look and tooltips stay identical."
+  },
+  {
+   "topic": "Exports as Zip",
+   "text": "claude.ai downloads refuse `.stl`, `.step`, `.glb`, `.obj` and `.3mf`, so since v1.1.1 the viewer saves each model as `<name>.<ext>.zip` through the `downloads` capability, and hides Export when that isn't available. `VZ.zip` wraps any other 3D file."
+  },
+  {
+   "topic": "The Look",
+   "text": "View, Display, Light and Section cut bars in fixed group colours, a resizable side panel with collapsible groups, a flashing Maximize button, a view cube with an X/Y/Z triad, a probe readout, snapping Measure, house tooltips with keycaps, and hot keys that work only while the 3D frame has focus."
+  },
+  {
+   "topic": "Visible Navigation",
+   "text": "A drag orbit or pan switch, zoom buttons, a \"? how to move\" list of every mouse, trackpad, touch and key control, and a hint line, so nobody has to guess how to move."
+  },
+  {
+   "topic": "Careful Graphics",
+   "text": "Draws only when something changes, keeps the canvas under about 2.6 megapixels, starts only when visible, and rebuilds itself after a graphics reset, switching to safe graphics logged under 3D health."
+  },
+  {
+   "topic": "Browser Tests",
+   "text": "Tests each page headless with SwiftShader WebGL: views and hot keys, pan and zoom, the probe, Measure, a forced context loss, the section cut, the `.stl.zip` export, and one screenshot checked by eye. Swami then checks in Safari."
+  }
+ ],
+ "flow": {
+  "heading": "3D VISUALIZER · ADDING THE VIEWER TO A PAGE",
+  "desc": "Workflow diagram of adding the viewer to a page",
+  "tip": "From getting the viewer files to publishing a page with a working 3D viewer, with Swami's Safari check at the end.",
+  "alt": "Workflow diagram: 1 Swami asks for a 3D viewer on a page, 2 Claude gets the viewer files from the GitHub repo or the demo page, 3 picks the page, starting from vibe-dashboard for a new one, 4 places the viewer section and its hot keys table, 5 inlines the code with inline.py, 6 creates the viewer and loads the model, 7 adds page controls through hooks, 8 tests in a headless browser, 9 publishes with the downloads capability when export is on, 10 Swami checks it in Safari. Changes every viewer should get go to the repo through a pull request with a version bump.",
+  "caption": "Read left to right along the top row, right to left along the middle, then left to right along the bottom. Swami asks and does the Safari check; Claude does the rest. The dashed box is a change to the shared module, made in the repo.",
+  "kinds": {
+   "repo": [
+    "#38fa79",
+    "GitHub repo"
+   ]
+  },
+  "dashed_label": "only when every viewer needs it",
+  "steps": [
+   {
+    "title": "Ask",
+    "kind": "swami",
+    "lines": [
+     "A 3D viewer or model",
+     "preview on a page"
+    ]
+   },
+   {
+    "title": "Get files",
+    "kind": "repo",
+    "lines": [
+     "Clone the repo, or read",
+     "the demo page's copy"
+    ]
+   },
+   {
+    "title": "Pick page",
+    "kind": "handoff",
+    "lines": [
+     "New page: vibe-dashboard",
+     "shell; existing: read it"
+    ]
+   },
+   {
+    "title": "Host",
+    "kind": "claude",
+    "lines": [
+     "Viewer section and",
+     "hot keys table"
+    ]
+   },
+   {
+    "title": "Inline",
+    "kind": "claude",
+    "lines": [
+     "inline.py at the",
+     "VZ:INLINE marker"
+    ]
+   },
+   {
+    "title": "Create",
+    "kind": "claude",
+    "lines": [
+     "VZ.create, then",
+     "setObject(mesh)"
+    ]
+   },
+   {
+    "title": "Hooks",
+    "kind": "claude",
+    "lines": [
+     "Page controls through",
+     "hooks, never by editing",
+     "vz-viewer.js"
+    ]
+   },
+   {
+    "title": "Test",
+    "kind": "claude",
+    "lines": [
+     "Headless WebGL checks",
+     "and one screenshot"
+    ]
+   },
+   {
+    "title": "Publish",
+    "kind": "claude",
+    "lines": [
+     "downloads capability",
+     "when export is on"
+    ]
+   },
+   {
+    "title": "Safari",
+    "kind": "swami",
+    "lines": [
+     "Check trackpad pinch",
+     "and the look in Safari"
+    ]
+   }
+  ],
+  "extras": [
+   {
+    "title": "Module change",
+    "kind": "repo",
+    "lines": [
+     "Branch, pull request,",
+     "VERSION and CHANGELOG"
+    ],
+    "step": 2,
+    "place": "above",
+    "to_step": true,
+    "optional": true
+   }
+  ]
+ },
+ "triggers": [
+  "\"Add a 3D viewer to this page\"",
+  "\"Show the model in 3D\"",
+  "\"Use my 3D visualizer for the room editor\""
+ ],
+ "how_to_use": [
+  {
+   "topic": "Ask",
+   "step": "Ask for a 3D viewer or model preview on a new or existing page.",
+   "who": "Swami"
+  },
+  {
+   "topic": "Files",
+   "step": "Clones the viewer repo, or reads the demo page's copy and checks its version.",
+   "who": "Claude"
+  },
+  {
+   "topic": "Page",
+   "step": "Starts a new page from vibe-dashboard, or reads the existing page to see which three.js it uses.",
+   "who": "Claude"
+  },
+  {
+   "topic": "Build",
+   "step": "Adds the viewer section, inlines the code, creates the viewer, loads the model and adds page controls through hooks.",
+   "who": "Claude"
+  },
+  {
+   "topic": "Test",
+   "step": "Runs the headless browser checks and looks at a screenshot.",
+   "who": "Claude"
+  },
+  {
+   "topic": "Publish",
+   "step": "Publishes the page, declaring the downloads capability when export is on, and says what still needs a Safari check.",
+   "who": "Claude"
+  },
+  {
+   "topic": "Safari",
+   "step": "Opens the page in Safari and checks trackpad pinch and the look.",
+   "who": "Swami"
+  }
+ ],
+ "how_to_use_windows": [
+  {
+   "topic": "Ask",
+   "step": "The same request; nothing runs on the PC.",
+   "who": "You"
+  },
+  {
+   "topic": "Build and Test",
+   "step": "Claude builds and tests the page in its own workspace, the same as on the Mac.",
+   "who": "Claude"
+  },
+  {
+   "topic": "Check",
+   "step": "Open the page in Edge or Chrome and try the controls. On Windows, hot keys show Ctrl and Alt instead of the Mac symbols.",
+   "who": "You"
+  }
+ ],
+ "skills": [
+  {
+   "name": "vibe-dashboard",
+   "need": "Required",
+   "why": "Owns the page shell: a new dashboard or tool page starts from its template, and the viewer gets its own section and category colour."
+  },
+  {
+   "name": "Artifact capabilities",
+   "need": "Optional",
+   "why": "The skill points to it for the `downloads` capability details when export is on."
+  },
+  {
+   "name": "vector-bitmap-graphic-finder",
+   "need": "Related",
+   "why": "Another of Swami's tools for relief and heightmap work; it doesn't use this viewer."
+  }
+ ],
+ "programs": [
+  {
+   "name": "three.js",
+   "need": "Required",
+   "where": "In the page",
+   "why": "The 3D library. r128 is inlined for single-file pages; modern ES-module three (tested on r160 and r170) works too.",
+   "install": "Nothing to install: inlined by `inline.py`.",
+   "install_windows": "Nothing to install."
+  },
+  {
+   "name": "git",
+   "need": "Required",
+   "where": "Claude's workspace",
+   "why": "Clones the viewer repo.",
+   "install": "Already there.",
+   "install_windows": "Already there."
+  },
+  {
+   "name": "Python",
+   "need": "Required",
+   "where": "Claude's workspace",
+   "why": "Runs `inline.py`.",
+   "install": "Already there.",
+   "install_windows": "Already there."
+  },
+  {
+   "name": "Chromium and Playwright",
+   "need": "Required",
+   "where": "Claude's workspace",
+   "why": "Headless WebGL tests with SwiftShader.",
+   "install": "Preinstalled.",
+   "install_windows": "Preinstalled."
+  },
+  {
+   "name": "Safari",
+   "need": "Required (Mac)",
+   "where": "Swami's Mac",
+   "why": "Swami's check of every 3D page. Comet crashes WebGL on his Mac.",
+   "install": "Built into macOS.",
+   "install_windows": "Use Edge or Chrome instead."
+  }
+ ],
+ "capabilities": [
+  {
+   "topic": "One Module",
+   "text": "Every 3D page shares the same viewer, so a fix in the repo reaches all of them on re-inlining."
+  },
+  {
+   "topic": "Both three.js Styles",
+   "text": "Works with global three r128 and with ES-module three."
+  },
+  {
+   "topic": "Opens Model Files",
+   "text": "STL, OBJ and glTF loaders can be inlined for pages where people open their own models."
+  },
+  {
+   "topic": "Exports That Work",
+   "text": "Model downloads are zipped so claude.ai accepts them."
+  },
+  {
+   "topic": "Recovers",
+   "text": "Survives a graphics reset by rebuilding and switching to safe graphics."
+  }
+ ],
+ "limitations": [
+  {
+   "topic": "Files in a Repo",
+   "text": "The skill folder has only the instructions; without repo access it falls back to the demo page's copy, which may be behind."
+  },
+  {
+   "topic": "Safari Not Tested Here",
+   "text": "Headless tests can't check trackpad pinch or Safari's WebGL, so Swami checks those."
+  },
+  {
+   "topic": "No Raw 3D Downloads",
+   "text": "claude.ai won't download `.stl` or other 3D types directly; files arrive zipped."
+  },
+  {
+   "topic": "Custom Shaders",
+   "text": "A custom ShaderMaterial ignores the section cut unless it includes three's clipping chunks or handles the planes itself."
+  }
+ ],
+ "scheduled_tasks": {
+  "summary": "None.",
+  "tasks": []
+ },
+ "runs_in": [
+  {
+   "where": "Claude app, cloud session (web, desktop, mobile)",
+   "status": "Yes",
+   "notes": "Builds, tests and publishes in Claude's workspace. Needs code execution and access to the viewer repo (or the demo page)."
+  },
+  {
+   "where": "Claude desktop app linked to the Mac",
+   "status": "Yes",
+   "notes": "The same; the Mac isn't needed except for the Safari check."
+  },
+  {
+   "where": "Claude desktop app linked to a Windows PC",
+   "status": "Yes",
+   "notes": "The same; nothing runs on the PC."
+  },
+  {
+   "where": "Claude mobile app",
+   "status": "Partial",
+   "notes": "Building works; WebGL viewers can be heavy on a phone and touch controls haven't been confirmed."
+  },
+  {
+   "where": "Claude Code on the Mac",
+   "status": "Untested",
+   "notes": "Could clone and inline locally; publishing needs the artifact tools."
+  }
+ ],
+ "other_ais": [
+  {
+   "ai": "ChatGPT",
+   "status": "Untested",
+   "notes": "Skills need a Business, Enterprise, Edu or Healthcare plan. It would need the repo files and code execution; claude.ai artifact features like downloads don't apply. Swami tests in Claude only."
+  },
+  {
+   "ai": "Gemini",
+   "status": "Untested",
+   "notes": "Upload the unzipped skill folder plus the repo files. Swami tests in Claude only."
+  },
+  {
+   "ai": "Grok",
+   "status": "Untested",
+   "notes": "Import the .zip (or the SKILL.md if refused). Installing by chat tends to drift. Swami tests in Claude only."
+  }
+ ],
+ "gotchas": [
+  {
+   "topic": "Washed-Out Colours",
+   "text": "On r128, don't set `renderer.outputEncoding = sRGBEncoding` for ordinary materials."
+  },
+  {
+   "topic": "Tiny or Clipped",
+   "text": "Call `v.refresh({ refit: true })` after changing geometry."
+  },
+  {
+   "topic": "Export Does Nothing",
+   "text": "Declare `capabilities: { downloads: true }`, save 3D files as `.zip`, and re-inline pages built on v1.1.0 or older. Never set `zip: false` in an artifact."
+  },
+  {
+   "topic": "ES Modules",
+   "text": "ES-module pages need a local server for testing (`python3 -m http.server`), not `file://`."
+  },
+  {
+   "topic": "Headless WebGL",
+   "text": "Launch Chromium with `--use-angle=swiftshader` and `--enable-unsafe-swiftshader`, or WebGL won't start."
+  },
+  {
+   "topic": "Hot Keys",
+   "text": "Click inside the 3D frame first; the keys work only while it has focus."
+  }
+ ],
+ "requirements": [
+  {
+   "topic": "Repo Access",
+   "text": "The viewer repo attached to the session, or the 3D Visualizer demo page readable as a fallback."
+  },
+  {
+   "topic": "Code Execution",
+   "text": "Claude's code execution, to clone, inline and test."
+  },
+  {
+   "topic": "A Modern Browser",
+   "text": "WebGL in Safari, Edge or Chrome on macOS or Windows 10 or 11."
+  }
+ ],
+ "glossary": [
+  {
+   "term": "three.js",
+   "topic": "Library",
+   "match": "three\\.js|\\bthree r\\d+",
+   "code": "",
+   "def": "The JavaScript 3D library the viewer is built on."
+  },
+  {
+   "term": "r128",
+   "topic": "Library",
+   "match": "\\br128\\b",
+   "code": "r128",
+   "def": "The three.js release inlined into single-file pages, used as a global `THREE`."
+  },
+  {
+   "term": "ES modules",
+   "topic": "Library",
+   "match": "ES[- ]module",
+   "code": "",
+   "def": "Modern JavaScript imports; pages that bundle their own three this way pass it to `VZ.create`."
+  },
+  {
+   "term": "Host",
+   "topic": "Code",
+   "match": "\\b[Hh]ost\\b",
+   "code": "",
+   "def": "The page element the viewer is built in, given its own 3D Model Viewer section."
+  },
+  {
+   "term": "inline.py",
+   "topic": "Code",
+   "match": "inline\\.py",
+   "code": "inline.py",
+   "def": "The script that writes the viewer's CSS and code into a page at the `VZ:INLINE` marker."
+  },
+  {
+   "term": "Hooks",
+   "topic": "Code",
+   "match": "\\b[Hh]ooks\\b",
+   "code": "",
+   "def": "The viewer's extension points for page-specific buttons, groups and readouts."
+  },
+  {
+   "term": "Z-up",
+   "topic": "3D",
+   "match": "\\b[ZY]-up\\b",
+   "code": "",
+   "def": "Which axis points up: Z for CAD, CNC, relief and STL; Y for three.js and glTF scenes."
+  },
+  {
+   "term": "STL",
+   "topic": "3D",
+   "match": "\\bSTL\\b",
+   "code": "",
+   "def": "A common 3D mesh file for printing and CNC; the viewer exports it zipped."
+  },
+  {
+   "term": "glTF",
+   "topic": "3D",
+   "match": "\\bglTF\\b",
+   "code": "",
+   "def": "A 3D scene format used on the web, Y-up."
+  },
+  {
+   "term": "View cube",
+   "topic": "Viewer",
+   "match": "[Vv]iew cube",
+   "code": "",
+   "def": "The cube at the top right that swings the view to a face or corner."
+  },
+  {
+   "term": "Section cut",
+   "topic": "Viewer",
+   "match": "[Ss]ection cut",
+   "code": "",
+   "def": "A slider that slices the model to show inside, with a pink outline."
+  },
+  {
+   "term": "Measure",
+   "topic": "Viewer",
+   "match": "\\bMeasure\\b",
+   "code": "",
+   "def": "Two clicks give a distance, snapping to vertices, edge midpoints and edges."
+  },
+  {
+   "term": "Probe",
+   "topic": "Viewer",
+   "match": "\\b[Pp]robe\\b",
+   "code": "",
+   "def": "The readout of X, Y, Z and slope under the pointer."
+  },
+  {
+   "term": "Safe graphics",
+   "topic": "Viewer",
+   "match": "[Ss]afe graphics",
+   "code": "",
+   "def": "A lighter mode the viewer switches to after the browser resets the graphics."
+  },
+  {
+   "term": "SwiftShader",
+   "topic": "Testing",
+   "match": "SwiftShader",
+   "code": "",
+   "def": "A software WebGL used to test 3D pages in a headless browser."
+  },
+  {
+   "term": "downloads capability",
+   "topic": "Claude App",
+   "match": "\\bdownloads\\b",
+   "code": "",
+   "def": "The artifact permission that lets a page save files; needed for export."
+  }
+ ],
+ "confirm": [],
+ "spoken": {
+  "_intro": "This page is the skill sheet for the 3D visualizer skill. It puts Swami's 3D viewer, first built for the image to relief generator, into any page with the same controls, hot keys and look",
+  "What It Is": "A reusable viewer module plus the rules for using it. Its files live in a GitHub repo, and the live demo page keeps a copy",
+  "What It Does": "Ten jobs: getting the files, placing the viewer section, inlining the code, creating the viewer, page hooks, zipped exports, the look, visible navigation, careful graphics, and browser tests",
+  "How to Use It": "Seven steps: ask, then Claude gets the files, picks the page, builds, tests and publishes, and Swami checks it in Safari. On Windows, check it in Edge or Chrome",
+  "Skills It Depends On": "Vibe dashboard is required for the page shell",
+  "Programs It Depends On": "Three dot js in the page, git, Python and a headless browser in Claude's workspace, and Safari on the Mac",
+  "Capabilities and Limitations": "One shared module, both styles of three dot js, model files and working exports. But its files are in a repo, Safari is checked by hand, and 3D files download zipped",
+  "Scheduled Tasks": "None",
+  "Where It Runs": "Any Claude surface with code execution. Other AIs are untested",
+  "Gotchas": "Washed out colours, tiny models, exports that do nothing, ES modules, headless WebGL, and hot keys that need focus",
+  "Other Requirements": "Repo access, code execution, and a browser with WebGL",
+  "Card and Freshness": "The card's fingerprint shows when this page falls behind the skill",
+  "Source Document (Verbatim)": "The skill's own instructions, word for word. It opens formatted, and a switch shows it as plain text"
+ },
+ "meta": {
+  "card_version": 1,
+  "fingerprint": "sha256:f144ca6b2c47a87a",
+  "files": [
+   "SKILL.md"
+  ],
+  "status": "published",
+  "zip": "https://github.com/swami-claude-skills/claude-skills/raw/main/zips/3d-visualizer.zip",
+  "draft_url": "https://claude.ai/artifact/LM2pQR6i8CiP5RYFQVkJgo",
+  "public_url": "https://swami-claude-skills.github.io/claude-skills/dashboards/3d-visualizer/",
+  "skill_updated": "Tue Dec 1, 2026",
+  "carded": "Sat Dec 12, 2026",
+  "vibe_fingerprint": "sha256:e7740bfe3e4018b0",
+  "vibe_updated": "Sat Dec 12, 2026"
+ }
+}
