@@ -58,11 +58,11 @@
   },
   {
    "topic": "Helper scripts",
-   "text": "Every patch and helper is a script in the skill's `scripts/` folder, run in place and safe to re-run: Search, Mind Map, visuals, names, comment sections, audio, stress audit, browser-voice fallback, and the upgraders that bring old pages up to date. Since v2.0.0 (Nov 28) no patch code lives in SKILL.md, which is small enough to save as a skill card."
+   "text": "Every patch and helper is a script in the skill's `scripts/` folder, run in place and safe to re-run: Search, Mind Map, visuals, names, comment sections, audio, stress audit, browser-voice fallback, the Image Gallery, and the upgraders (link hover cards and the collapsible Source Document among them) that bring old pages up to date. Since v2.0.0 (Nov 28) no patch code lives in SKILL.md, which is small enough to save as a skill card."
   },
   {
    "topic": "Visuals",
-   "text": "Since Nov 24, every section gets the picture that explains it best: system, workflow, state, or decision diagrams drawn as SVG images, annotated schematics, illustrations, or screenshots, each with a colour key naming what every colour and line style means. Hovering a box or arrow in a diagram shows what its colour or line style means in that key. Since Dec 10 every page about a real subject also gets related photos and a YouTube Videos table with thumbnails, unasked, all embedded as base64; since Dec 11 the Image Gallery is a table whose thumbnails open a full-size viewer with arrows, keys and swipe."
+   "text": "Since Nov 24, every section gets the picture that explains it best: system, workflow, state, or decision diagrams drawn as SVG images, annotated schematics, illustrations, or screenshots, each with a colour key naming what every colour and line style means. Hovering a box or arrow in a diagram shows what its colour or line style means in that key. Since Dec 10 every page about a real subject also gets related photos and a YouTube Videos table with thumbnails, unasked, all embedded as base64; since Dec 11 the Image Gallery is a table whose thumbnails open a full-size viewer with arrows, keys and swipe. Since Dec 13 each gallery image is also shown, at its own proportions, in the section it illustrates, borrowing the gallery's copy so it isn't stored twice."
   },
   {
    "topic": "Hierarchy trees",
@@ -78,11 +78,11 @@
   },
   {
    "topic": "Source view",
-   "text": "The Source Document opens formatted as Markdown, with a switch to plain text; search results land on the same line in either view."
+   "text": "The Source Document opens formatted as Markdown, with a switch to plain text; search results land on the same line in either view. Since Dec 16 each source is its own collapsible part, folded by its headings with counts and a sticky open all / close all bar."
   },
   {
    "topic": "House tooltips",
-   "text": "Every hover hint uses the house tooltip card, never the browser's own tooltip."
+   "text": "Every hover hint uses the house tooltip card, never the browser's own tooltip. Since Dec 16 every link shows a hover card saying where it goes: a section's number, title and Focus, or an outside page's title, kind and domain."
   },
   {
    "topic": "Names",
@@ -90,7 +90,7 @@
   },
   {
    "topic": "Audio overview",
-   "text": "A spoken overview (one female voice) sits under the title. Its narration follows Swami's pronunciation rules and a noun/verb stress check; if recording fails, a browser-voice player takes its place. Swami's pronunciation list is kept in one table (for example NDA as one word, PLA spelled out, PETG as \"PET-gee\")."
+   "text": "A spoken overview (one female voice) sits under the title. Its narration follows Swami's pronunciation rules and a stress check that also lists every heteronym (read, live, tear, does and the like) with both sounds; if recording fails, a browser-voice player takes its place. Swami's pronunciation list is kept in one table (for example NDA as one word, PLA spelled out, PETG as \"PET-gee\", 8A with a long A)."
   },
   {
    "topic": "Privacy check",
@@ -98,7 +98,7 @@
   },
   {
    "topic": "House style",
-   "text": "Days, dates, and times bold and bright; cyan ● bullets; topic IDs on list items; the Oxford comma; the Glossary, References, and Source Document badges in bright silver `#f2f2f2`; the footer \"Vibe Coding: Swami · AI: Claude\" with a mail link built at runtime; no © anywhere."
+   "text": "Days, dates, and times bold and orange; cyan ● bullets; topic IDs on list items; the Oxford comma; the Glossary, References, and Source Document badges in bright silver `#f2f2f2`; the footer \"Vibe Coding: Swami · AI: Claude\" with a mail link built at runtime; no © anywhere."
   },
   {
    "topic": "Editing rule",
@@ -122,7 +122,7 @@
   },
   {
    "topic": "Versions",
-   "text": "SKILL.md carries a version number (v2.9.2, Dec 12, 2026) and a changelog at its end, and each release's sources are committed to the private vibe-dashboards repo."
+   "text": "SKILL.md carries a version number (v2.13.0, Dec 16, 2026) and a changelog at its end, and each release's sources are committed to the private vibe-dashboards repo."
   }
  ],
  "triggers": [
@@ -699,7 +699,7 @@
  },
  "meta": {
   "card_version": 4,
-  "fingerprint": "sha256:e7740bfe3e4018b0",
+  "fingerprint": "sha256:58145dd0a1e8149d",
   "files": [
    "SKILL.md",
    "assets/audio-player.html",
@@ -723,25 +723,27 @@
    "scripts/comments_sections.py",
    "scripts/fit_patch.py",
    "scripts/gallery_patch.py",
+   "scripts/link_tooltip_patch.py",
    "scripts/mindmap_patch.py",
    "scripts/names_patch.py",
    "scripts/search_patch.py",
    "scripts/source_colour_patch.py",
    "scripts/source_view_patch.py",
+   "scripts/srcfold_patch.py",
    "scripts/stress_audio.py",
    "scripts/toolbar_patch.py",
    "scripts/tooltip_patch.py",
    "scripts/visuals_patch.py",
    "scripts/xsearch_db_ops.py"
   ],
-  "skill_updated": "Sat Dec 12, 2026",
-  "carded": "Sat Dec 12, 2026",
+  "skill_updated": "Wed Dec 16, 2026",
+  "carded": "Thu Dec 17, 2026",
   "status": "published",
   "zip": "https://github.com/swami-claude-skills/claude-skills/raw/main/zips/vibe-dashboard.zip",
   "draft_url": "https://claude.ai/artifact/XC324D6b5qkE8qUE4veTNx",
   "public_url": "https://swami-claude-skills.github.io/claude-skills/dashboards/vibe-dashboard/",
-  "vibe_fingerprint": "sha256:e7740bfe3e4018b0",
-  "vibe_updated": "Sat Dec 12, 2026"
+  "vibe_fingerprint": "sha256:58145dd0a1e8149d",
+  "vibe_updated": "Wed Dec 16, 2026"
  },
  "flow": {
   "heading": "VIBE DASHBOARD · FROM CONTENT TO A PUBLISHED PAGE",

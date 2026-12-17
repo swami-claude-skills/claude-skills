@@ -560,20 +560,20 @@
  },
  "meta": {
   "card_version": 3,
-  "fingerprint": "sha256:c8e89a57c3c5c189",
+  "fingerprint": "sha256:5abc6c4a006e90f9",
   "files": [
    "SKILL.md",
    "scripts/ytx",
    "scripts/ytx.ps1"
   ],
-  "skill_updated": "Sat Nov 28, 2026",
-  "carded": "Sat Dec 12, 2026",
+  "skill_updated": "Thu Dec 17, 2026",
+  "carded": "Thu Dec 17, 2026",
   "status": "published",
   "zip": "https://github.com/swami-claude-skills/claude-skills/raw/main/zips/youtube-transcript.zip",
   "draft_url": "https://claude.ai/artifact/T9Bmgn8JhtQPyTc8Z24Rg2",
   "public_url": "https://swami-claude-skills.github.io/claude-skills/dashboards/youtube-transcript/",
-  "vibe_fingerprint": "sha256:e7740bfe3e4018b0",
-  "vibe_updated": "Sat Dec 12, 2026"
+  "vibe_fingerprint": "sha256:58145dd0a1e8149d",
+  "vibe_updated": "Wed Dec 16, 2026"
  },
  "flow": {
   "heading": "YOUTUBE TRANSCRIPT · LINK TO CHAPTERS",

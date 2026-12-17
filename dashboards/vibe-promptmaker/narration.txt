@@ -6,13 +6,13 @@ Section two, Search. Type a few words to find anything on this page, in any orde
 
 Section three, What It Is. What the skill is and why it exists: a fill in form keeps every case in the same shape, and plain text pastes cleanly into any AI.
 
-Section four, What It Does. Nine features, from the input form and the lyve output, through editing, reordering, and switching fields between one value and a list, to copy, download, and [reset](/ɹˈiːsɛt/) with undo.
+Section four, What It Does. Nine features, from the input form and the lyve output, through editing, reordering, and switching fields between one value and a list, to copy, download, and [reset](/ɹˈiːsɛt/) with undo. A workflow diagram, with a colour key, shows every step and who does it.
 
 Section five, How to Use It. Six steps, from asking for a prompt maker to copying the text into your AI chat. On Windows the steps are the same, with notes on where downloads land.
 
 Section six, Skills It Depends On. The artifact capabilities skill for the download permission, plus the vibe dashboard skill, which shares its design.
 
-Section seven, Programs It Depends On. Just a web browser, and a text editor if you download the text. No Python is needed.
+Section seven, Programs It Depends On. Just a web browser, and a text editor if you [download](/daʊnlˈoʊd/) the text. No Python is needed.
 
 Section eight, Capabilities and Limitations. It works for any kind of case and turns it into clean text. But it keeps nothing between visits, has no [import](/ˈɪmpɔːɹt/), and outputs text only.
 
@@ -26,8 +26,6 @@ Section twelve, Other Requirements. Artifacts with the download permission, and 
 
 Section thirteen, Card and Freshness. Which version of the skill this page describes, and its fingerprint.
 
-Section fourteen, Mind Map. The whole page as bubbles you can open, hover for a summary, and click to jump to that spot.
+Section fourteen, Glossary. The terms used on this page, each linked to where it appears.
 
-Section fifteen, Glossary. The terms used on this page, each linked to where it appears.
-
-Section sixteen, Source Document, Verbatim. The skill's own instructions, word for word.
+Section fifteen, Source Document, Verbatim. The skill's own instructions, word for word.

@@ -6,7 +6,7 @@ Section two, Search. Type a few words to find anything on this page, in any orde
 
 Section three, What It Is. What the skill is: tested templates that follow four rules, for user interface tools and for geometry tools, and why Fusion's quiet failures make that worth it.
 
-Section four, What It Does. Nine jobs, from choosing a script or an add-in, through six templates, user interface recipes, geometry, dialogs, and error handling, to document types, icons, and installers.
+Section four, What It Does. Nine jobs, from choosing a script or an add-in, through six templates, user interface recipes, geometry, dialogs, and error handling, to document types, icons, and installers. A workflow diagram, with a colour key, shows every step and who does it.
 
 Section five, How to Use It. Seven steps on the Mac, from describing the tool to pasting back an error, then six on Windows, where you [extract](/ɪkstɹˈækt/) the zip first.
 
@@ -20,14 +20,12 @@ Section nine, Scheduled Tasks. None. The nightly skill library refresh only pack
 
 Section ten, Where It Runs. Swami runs it in the Claude desktop app linked to his Mac. The other surfaces should work too, but are untested.
 
-Section eleven, Gotchas. Eleven traps, from lost handlers and missing teardown to Part documents, centimeters, and icons that look alike.
+Section eleven, Gotchas. Eleven traps, from lost handlers and missing [teardown](/tˈɛɹdaʊn/) to Part documents, centimeters, and icons that look alike.
 
 Section twelve, Other Requirements. Fusion on a Mac or on Windows ten or eleven. Code execution in Claude helps but isn't required, and no admin rights are needed.
 
 Section thirteen, Card and Freshness. Which version of the skill this page describes, and its fingerprint.
 
-Section fourteen, Mind Map. The whole page as bubbles you can open, hover for a summary, and click to jump to that spot.
+Section fourteen, Glossary. The terms used on this page, each linked to where it appears.
 
-Section fifteen, Glossary. The terms used on this page, each linked to where it appears.
-
-Section sixteen, Source Document, Verbatim. The skill's own instructions, word for word.
+Section fifteen, Source Document, Verbatim. The skill's own instructions, word for word.

@@ -761,6 +761,9 @@
   strong.dt{color:#fa9938!important;font-weight:700}   /* dates and times: orange */
   /* ---- house-style tooltips (replace every system title tooltip) ---- */
   .vtip{max-width:300px;font-size:12.5px;line-height:1.45;color:var(--text);padding:7px 10px;z-index:95}
+  /* GREF:SIZE (vibe-dashboard v2.12.1, Swami Dec 13, 2026): section images keep their own proportions and are never
+     upscaled; overrides the diagram rule .viz img{width:100%;min-width:720px} and any inline width or height. */
+  img.gref{display:block;width:auto!important;min-width:0!important;height:auto!important;max-width:100%!important;max-height:560px;margin:0 auto;object-fit:contain}
   .cat-search .cat-badge{color:var(--cat-search);background:rgba(56,121,250,.10)}
   .cat-search{border-left:3px solid var(--cat-search)}
   .toc-chip.tc-search{border-left-color:var(--cat-search)}
@@ -948,6 +951,31 @@
   .names-key .tid{margin:2px 3px 2px 0}
   /* NAMES:CSS:END */
 </style>
+<style>/* LINKTIP:CSS:BEGIN (link_tooltip_patch.py, v2.13.0) */
+  .gj-tip.ltip-card{max-width:380px;z-index:62}
+  .gj-tip.ltip-card .gj-url{font-family:var(--mono);font-size:11px;color:var(--text-mute);word-break:break-all;margin:0 0 6px}
+  .gj-tip.ltip-card .gj-def{color:var(--text-dim)}
+  .gj-tip.ltip-card .gj-snip b{color:var(--text)}
+/* LINKTIP:CSS:END */</style>
+<style>/* SRCFOLD:CSS:BEGIN (srcfold_patch.py, v2.13.0) */
+  .md-ftools{position:sticky;top:calc(var(--stack-h,0px) + var(--sechead-h,0px));z-index:5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 0;margin:0 0 6px;background:var(--panel);border-bottom:1px solid var(--border)}
+  .md-ftools button{font-family:var(--mono);font-size:11.5px;color:var(--text-dim);background:var(--panel-2);border:1px solid var(--border);border-radius:6px;padding:4px 10px;cursor:pointer}
+  .md-ftools button:hover{color:var(--cyan);border-color:var(--cyan)}
+  .md-ftools .md-fnote{font-family:var(--mono);font-size:10.5px;color:var(--text-mute);margin-left:auto}
+  details.md-fold{--fc:var(--cyan);border-left:2px solid color-mix(in srgb,var(--fc) 55%,transparent);margin:6px 0;padding:0 0 0 12px}
+  details.md-fold[data-level="2"]{--fc:#38fa79} details.md-fold[data-level="3"]{--fc:#dafa38}
+  details.md-fold[data-level="4"]{--fc:#ea38fa} details.md-fold[data-level="5"],details.md-fold[data-level="6"]{--fc:#a98bff}
+  summary.md-fsum{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:8px;padding:4px 0;color:var(--text);font-weight:600;line-height:1.35}
+  summary.md-fsum::-webkit-details-marker{display:none}
+  summary.md-fsum::before{content:"▸";color:var(--fc);font-size:12px;flex:0 0 auto;transition:transform .12s}
+  details.md-fold[open]>summary.md-fsum::before{transform:rotate(90deg)}
+  summary.md-fsum:hover .md-ftitle{color:var(--fc)}
+  summary.md-fh1{font-size:15.5px} summary.md-fh2{font-size:14.5px} summary.md-fh3{font-size:13.5px} summary.md-fh4,summary.md-fh5,summary.md-fh6{font-size:13px}
+  .md-fcount{font-family:var(--mono);font-size:11px;font-weight:400;color:var(--fc);opacity:.85}
+  .md-fbody{padding:2px 0 6px}
+  .md-view.has-folds{max-height:none;overflow:visible}
+  .md-view.has-folds .md-tbl{overflow-x:auto;max-width:100%}
+/* SRCFOLD:CSS:END */</style>
 </head>
 <body>
 
@@ -957,7 +985,7 @@
   <h1>Fusion Add-in GitHub Tracker <br><span class="sub">Builds a tracker dashboard for taking one Autodesk Fusion add-in to a public GitHub repo, from just its name: moving an existing add-in, or starting a new one in its repo.</span></h1>
   <div class="byline">
     <span>Claude skill · <code>fusion-addin-github-tracker</code></span>
-    <span>Skill updated <strong class="dt">Sat Nov 28, 2026</strong></span><span>Card <strong class="dt">Sat Dec 12, 2026</strong></span>
+    <span>Skill updated <strong class="dt">Thu Dec 17, 2026</strong></span><span>Card <strong class="dt">Thu Dec 17, 2026</strong></span>
     <!-- add/remove byline spans as needed; links use target="_blank" rel="noopener".
          NO copyright mark here — never "© Swami" or any ©; attribution lives in the footer. -->
   </div>
@@ -1373,7 +1401,7 @@
   <div class="section cat-reference" data-title="Card and Freshness" data-cat="reference">
     <div class="sec-head"><span class="sec-num">13</span><span class="sec-title">Card and Freshness</span><span class="cat-badge">REFERENCE</span><span class="chevron">▶</span></div>
     <div class="sec-body">
-      <p>This page is built from a skill card. The fingerprint changes whenever any file in the skill changes, so a nightly check can flag this page as out of date.</p><div class="table-wrap no-sort" data-desc="Card and freshness"><table><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody><tr><td><strong>Skill</strong></td><td><code>fusion-addin-github-tracker</code></td></tr><tr><td><strong>Skill last updated</strong></td><td><strong class="dt">Sat Nov 28, 2026</strong></td></tr><tr><td><strong>Fingerprint</strong></td><td><code>sha256:a212fa82cee8e36c</code></td></tr><tr><td><strong>Files covered</strong></td><td><code>SKILL.md</code></td></tr><tr><td><strong>Card written</strong></td><td><strong class="dt">Sat Dec 12, 2026</strong></td></tr><tr><td><strong>Status</strong></td><td><span class="tid" style="--tc:#38fa79">Published</span></td></tr><tr><td><strong>Download</strong></td><td><a href="https://github.com/swami-claude-skills/claude-skills/raw/main/zips/fusion-addin-github-tracker.zip" target="_blank" rel="noopener">fusion-addin-github-tracker.zip ↗</a></td></tr></tbody></table></div>
+      <p>This page is built from a skill card. The fingerprint changes whenever any file in the skill changes, so a nightly check can flag this page as out of date.</p><div class="table-wrap no-sort" data-desc="Card and freshness"><table><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody><tr><td><strong>Skill</strong></td><td><code>fusion-addin-github-tracker</code></td></tr><tr><td><strong>Skill last updated</strong></td><td><strong class="dt">Thu Dec 17, 2026</strong></td></tr><tr><td><strong>Fingerprint</strong></td><td><code>sha256:685135fd2957532d</code></td></tr><tr><td><strong>Files covered</strong></td><td><code>SKILL.md</code></td></tr><tr><td><strong>Card written</strong></td><td><strong class="dt">Thu Dec 17, 2026</strong></td></tr><tr><td><strong>Status</strong></td><td><span class="tid" style="--tc:#38fa79">Published</span></td></tr><tr><td><strong>Download</strong></td><td><a href="https://github.com/swami-claude-skills/claude-skills/raw/main/zips/fusion-addin-github-tracker.zip" target="_blank" rel="noopener">fusion-addin-github-tracker.zip ↗</a></td></tr></tbody></table></div>
     </div>
   </div>
 
@@ -1455,6 +1483,8 @@ description: "Build Swami's tracker dashboard for taking a Fusion add-in to GitH
 
 # Fusion add-in GitHub tracker
 
+*Skill version 1.0.0 (Dec 17, 2026). What changed is listed under Changelog at the end.*
+
 Builds a fresh **tracker dashboard** (a vibe-dashboard page with its own owner-only database) for one Autodesk Fusion add-in on its way to a public GitHub repo. It follows the shape of the Selection Inspector move tracker (Nov 24, 2026) and has two paths:
 
 | Path | When | Steps |
@@ -1528,7 +1558,11 @@ To change the page's text, edit \`cfg.json\` (or \`build_tracker.py\`), rerun th
 
 ## Changing the kit
 
-\`build_tracker.py\` holds all the page text: step prompts (\`S1\`, \`S2\`, \`MID\` per path, \`S6\`, \`S7\`), \`TESTS\`, \`LINKS\`, \`DECISIONS\`, \`TROUBLE\`, \`GLOSS\`, \`REFS\`, the diagram (\`diagram()\`, \`LEGEND\`) and the narration draft. When a move or build teaches a new lesson, change it there, rebuild both samples (\`samples/*.json\`) and check them as in Build step 4, run the privacy scan, and commit to \`vibe-dashboards\` with a short message (no client names). Keep this skill's "Lessons" list in step.`;
+\`build_tracker.py\` holds all the page text: step prompts (\`S1\`, \`S2\`, \`MID\` per path, \`S6\`, \`S7\`), \`TESTS\`, \`LINKS\`, \`DECISIONS\`, \`TROUBLE\`, \`GLOSS\`, \`REFS\`, the diagram (\`diagram()\`, \`LEGEND\`) and the narration draft. When a move or build teaches a new lesson, change it there, rebuild both samples (\`samples/*.json\`) and check them as in Build step 4, run the privacy scan, and commit to \`vibe-dashboards\` with a short message (no client names). Keep this skill's "Lessons" list in step.
+
+## Changelog
+
+- **1.0.0 (Dec 17, 2026):** First numbered version: adds this version line and changelog. No change to how the skill works.`;
 if(document.getElementById('verbatim')){
   document.getElementById('verbatim').textContent = VERBATIM;
 }
@@ -2900,6 +2934,199 @@ document.getElementById('mailLink').addEventListener('click', ()=>{
   addEventListener('scroll', () => { if(cur) hide(); }, {passive:true});
 })();
 /* TOOLTIP:JS:END */</script>
+<script>/* SRCFOLD:JS:BEGIN (srcfold_patch.py, v2.13.0; Swami, Dec 16, 2026) */
+(function(){
+  const body = document.querySelector('.section .verbatim-body'); if(!body) return;
+  const md = body.querySelector('.md-view'); if(!md || md.querySelector('.md-folds')) return;
+  const kids = [...md.children];
+  if(!kids.some(k => /^H[1-6]$/.test(k.tagName))) return;
+  const root = document.createElement('div'); root.className = 'md-folds';
+  const stack = [{lvl: 0, box: root}];
+  kids.forEach(k => {
+    const m = /^H([1-6])$/.exec(k.tagName);
+    if(!m){ if(stack.length > 1) stack[stack.length - 1].box.appendChild(k); return; }
+    const L = +m[1];
+    while(stack.length > 1 && stack[stack.length - 1].lvl >= L) stack.pop();
+    const d = document.createElement('details'); d.className = 'md-fold'; d.dataset.level = L;
+    const s = document.createElement('summary'); s.className = 'md-fsum md-fh' + L;
+    if(k.dataset.line) s.dataset.line = k.dataset.line;
+    const t = document.createElement('span'); t.className = 'md-ftitle'; while(k.firstChild) t.appendChild(k.firstChild);
+    const c = document.createElement('span'); c.className = 'md-fcount';
+    s.append(t, c); k.remove();
+    const b = document.createElement('div'); b.className = 'md-fbody';
+    d.append(s, b); stack[stack.length - 1].box.appendChild(d);
+    stack.push({lvl: L, box: b});
+  });
+  /* text before the first heading stays above the folds */
+  md.appendChild(root); md.classList.add('has-folds');
+  root.querySelectorAll('details.md-fold').forEach(d => {
+    const n = d.querySelector(':scope > .md-fbody').querySelectorAll(':scope > details.md-fold').length;
+    const c = d.querySelector(':scope > summary > .md-fcount');
+    if(n){ c.textContent = '{' + n + '}'; c.title = n + (n === 1 ? ' subsection' : ' subsections'); }
+  });
+  const folds = [...root.querySelectorAll('details.md-fold')];
+  const bar = document.createElement('div'); bar.className = 'md-ftools';
+  bar.innerHTML = '<button type="button" data-a="top" title="Go to the start of the source document">top</button>'
+    + '<button type="button" data-a="open" title="Open every section and subsection of the source">open all parts</button>'
+    + '<button type="button" data-a="close" title="Close every section and subsection of the source">close all parts</button>'
+    + '<span class="md-fnote">' + root.querySelectorAll(':scope > details.md-fold').length + ' parts · ' + folds.length + ' sections in all</span>';
+  md.insertBefore(bar, md.firstChild);
+  const off = () => { const cs = getComputedStyle(document.documentElement);
+    return (parseFloat(cs.getPropertyValue('--stack-h')) || 0) + (parseFloat(cs.getPropertyValue('--sechead-h')) || 0) + 6; };
+  bar.addEventListener('click', e => {
+    const b = e.target.closest('button[data-a]'); if(!b) return; e.stopPropagation();
+    if(b.dataset.a === 'open') folds.forEach(d => d.open = true);
+    if(b.dataset.a === 'close') folds.forEach(d => d.open = false);
+    if(b.dataset.a !== 'open'){ const y = md.getBoundingClientRect().top + scrollY - off(); if(scrollY > y) window.scrollTo({top: Math.max(0, y), behavior: 'smooth'}); }
+  });
+  /* jumps into the source (Search results, glossary) open the folds around the target first */
+  const openAround = el => { for(let p = el && el.parentElement; p; p = p.parentElement) if(p.tagName === 'DETAILS' && !p.open) p.open = true; };
+  if(typeof jumpToEl === 'function'){
+    const prev = jumpToEl;
+    jumpToEl = function(el){
+      if(el && md.contains(el)) openAround(el);
+      const r = prev.apply(this, arguments);
+      document.querySelectorAll('.md-view .xs-flash, .md-view .gflash, .md-view [data-line].hit').forEach(openAround);
+      return r;
+    };
+  }
+  /* the toolbar search's current hit (mark.active) */
+  if(typeof focusMatch === 'function'){
+    const pf = focusMatch;
+    focusMatch = function(){ try { const m = matches[current]; if(m && md.contains(m)) openAround(m); } catch(e){} return pf.apply(this, arguments); };
+  }
+  const HOT = /\b(active|gflash|xs-flash)\b/;
+  new MutationObserver(ms => ms.forEach(m => { if(m.type === 'attributes' && HOT.test(m.target.className || '')) openAround(m.target); }))
+    .observe(md, {subtree: true, attributes: true, attributeFilter: ['class']});
+})();
+/* SRCFOLD:JS:END */</script>
+<script>
+/* GREF:CORE (vibe-dashboard v2.11.0, Swami Dec 13, 2026): images placed in body sections share their
+   Image Gallery data URI. <img class="gref" data-gtitle="TITLE"> (no src) gets the src of the gallery
+   thumbnail whose aria-label is "Enlarge: TITLE"; a click or Enter opens the same full view.
+   Inert on a page without a gallery. Guarded, so a second copy never binds twice. */
+(function(){
+  const btns=[...document.querySelectorAll('button.gthumb')];
+  const find=t=>btns.find(b=>(b.getAttribute('aria-label')||'')==='Enlarge: '+t);
+  document.querySelectorAll('img.gref').forEach(img=>{
+    if(img.dataset.grefDone) return; img.dataset.grefDone='1';
+    const b=find(img.dataset.gtitle||'');
+    if(!b){ console.warn('gref: no gallery image titled', img.dataset.gtitle); return; }
+    const src=b.querySelector('img'); if(src) img.src=src.src;
+    img.style.cursor='zoom-in'; img.tabIndex=0;
+    img.addEventListener('click',()=>b.click());
+    img.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); b.click(); } });
+  });
+})();
+</script>
+<script>/* LINKTIP:JS:BEGIN (link_tooltip_patch.py, v2.13.0; Swami, Dec 16, 2026) */
+(function(){
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const clip = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : s; };
+  const SKIP = '.gterm,.gloss-jump,.cite,.ctip,.toc-bar,.toc-tip,.toc-chip,.gj-tip,.vtip,[class*="mm-"],.ao-player,#audioOverview,.audio-overview,.lb-wrap,.glb';
+  const LINKS = 'a[href],.secref,#mailLink,[data-ltip]';
+  const tip = document.createElement('div'); tip.className = 'gj-tip ltip-card'; tip.setAttribute('role', 'tooltip'); document.body.appendChild(tip);
+  const secs = [...document.querySelectorAll('#content .section')];
+  /* Dashboard Summary: section title -> Focus text */
+  const FOCUS = {};
+  const sum = secs[0] && secs[0].querySelector('.table-wrap table');
+  if(sum && sum.tHead){
+    const hs = [...sum.tHead.rows[0].cells].map(th => (th.childNodes[0] && th.childNodes[0].nodeValue || th.textContent).trim().toUpperCase());
+    const si = hs.indexOf('SECTION'), fi = hs.indexOf('FOCUS');
+    if(si >= 0 && fi >= 0) [...sum.tBodies[0].rows].forEach(r => { const t = r.cells[si] && r.cells[si].textContent.replace(/\s*\[\d+\]\s*$/, '').trim(); if(t) FOCUS[t] = r.cells[fi].textContent.trim(); });
+  }
+  /* References: URL -> {source, covers, topic colour} */
+  const REFS = {};
+  const norm = u => String(u || '').replace(/^https?:\/\/(www\.)?/, '').replace(/[#?].*$/, '').replace(/\/+$/, '').toLowerCase();
+  document.querySelectorAll('tr[data-ref]').forEach(r => { const a = r.querySelector('a[href^="http"]'); if(!a) return;
+    const topic = r.querySelector('.tid'); REFS[norm(a.href)] = {src: r.cells[0].textContent.trim(), covers: (r.cells[2] || r.cells[1]).textContent.trim(),
+      col: topic ? getComputedStyle(topic).getPropertyValue('--tc').trim() : ''}; });
+  const KINDS = [
+    [/claude\.ai\/(artifact|public\/artifacts)/, 'Claude page', '#dafa38'], [/(^|\.)github\.com|githubusercontent/, 'GitHub', '#a98bff'],
+    [/youtube\.com|youtu\.be/, 'YouTube', '#fa3899'], [/fathom\.video|zoom\.us/, 'Recording', '#fa9938'],
+    [/docs\.|help\.|support\.|\/docs?\//, 'Docs', '#38fa79'], [/arxiv\.org/, 'Paper', '#5b8dff'], [/huggingface\.co/, 'Hugging Face', '#ea38fa'],
+    [/drive\.google|docs\.google/, 'Google Drive', '#14c8b0'], [/facebook\.com|fb\.com/, 'Facebook', '#3879fa']];
+  const GENERIC = /^(open|link|here|watch|view|go|more|source|page|website|↗|\s)+$/i;
+  function context(el){
+    const tr = el.closest('tr');
+    if(tr){ const parts = [...tr.cells].filter(c => !c.contains(el)).map(c => c.textContent.replace(/\s+/g, ' ').trim()).filter(t => t && t !== '—');
+      const st = [...tr.querySelectorAll('td strong, td b')].find(x => !x.contains(el) && !el.contains(x) && x.textContent.trim().length > 2);
+      return {first: st ? st.textContent.trim() : (tr.cells[0] && !tr.cells[0].contains(el) ? tr.cells[0].textContent.trim() : ''), text: parts.join(' · ')}; }
+    const blk = el.closest('li, p, .callout, .resource, figcaption, dd, .subsec') || el.parentElement;
+    const full = (blk ? blk.textContent : '').replace(/\s+/g, ' ').trim(), term = el.textContent.replace(/\s+/g, ' ').trim(), at = full.indexOf(term);
+    if(at < 0) return {first: '', text: full};
+    const a = Math.max(0, at - 80), z = Math.min(full.length, at + term.length + 80);
+    return {first: '', snip: (a ? '…' : '') + esc(full.slice(a, at)) + '<b>' + esc(term) + '</b>' + esc(full.slice(at + term.length, z)) + (z < full.length ? '…' : '')};
+  }
+  function secCard(el){
+    const sec = secs[+el.dataset.target]; if(!sec) return null;
+    const title = sec.dataset.title || '', num = (sec.querySelector('.sec-num') || {}).textContent || '';
+    const badge = ((sec.querySelector('.sec-head .cat-badge') || {}).textContent || '').trim();
+    const p1 = sec.querySelector('.sec-body > p');
+    const desc = el.dataset.ltip || FOCUS[title] || (p1 ? clip(p1.textContent, 170) : '');
+    const parts = sec.querySelectorAll('.sec-body .citem').length;
+    return {col: 'var(--cat-' + sec.dataset.cat + ')', html:
+      '<div class="gj-head"><span class="gj-num">' + esc(num.trim()) + '</span><span class="gj-title">' + esc(title) + '</span><span class="gj-cat">' + esc(badge) + '</span></div>'
+      + (desc ? '<div class="gj-def">' + esc(desc) + '</div>' : '')
+      + '<div class="gj-foot">' + (parts ? parts + (parts === 1 ? ' part' : ' parts') + ' · ' : '') + '(click to go to \'' + esc(title) + '\')</div>'};
+  }
+  function urlCard(el){
+    const href = el.getAttribute('href') || '';
+    if(/^mailto:/i.test(href) || el.id === 'mailLink') return {col: 'var(--cyan)', html:
+      '<div class="gj-head"><span class="gj-num">✉</span><span class="gj-title">' + esc(el.textContent.trim() || 'Email') + '</span><span class="gj-cat">Email</span></div>'
+      + '<div class="gj-def">' + esc(el.dataset.ltip || 'Write an email in your mail app.') + '</div><div class="gj-foot">(click to write an email)</div>'};
+    let u; try { u = new URL(href, location.href); } catch(e){ return null; }
+    if(!/^https?:$/.test(u.protocol)) return null;
+    const host = u.hostname.replace(/^www\./, ''), path = (u.pathname + u.search).replace(/\/$/, '');
+    const ctx = context(el), ref = REFS[norm(u.href)];
+    if(el.classList.contains('tsl')){
+      return {col: '#fa9938', html: '<div class="gj-head"><span class="gj-num">▶</span><span class="gj-title">Recording at ' + esc(el.textContent.trim()) + '</span><span class="gj-cat">Recording</span></div>'
+        + (el.dataset.ltip ? '<div class="gj-def">' + esc(el.dataset.ltip) + '</div>' : ctx.snip ? '<div class="gj-snip">' + ctx.snip + '</div>' : ctx.text ? '<div class="gj-def">' + esc(clip(ctx.text, 200)) + '</div>' : '')
+        + '<div class="gj-url">' + esc(host) + '</div><div class="gj-foot">(click to open the recording at this moment, in a new tab)</div>'};
+    }
+    const k = KINDS.find(x => x[0].test(host + u.pathname)) || [null, 'Web', '#38dafa'];
+    const txt = el.textContent.replace(/[↗\s]+$/, '').replace(/\s+/g, ' ').trim();
+    const title = el.dataset.ltipTitle || (!GENERIC.test(txt) && txt) || (ref && ref.src) || ctx.first || host;
+    const desc = el.dataset.ltip || (ref && ref.covers) || '';
+    const body = desc ? '<div class="gj-def">' + esc(desc) + '</div>'
+      : ctx.snip ? '<div class="gj-snip">' + ctx.snip + '</div>'
+      : ctx.text && ctx.text !== title ? '<div class="gj-def">' + esc(clip(ctx.text, 200)) + '</div>' : '';
+    const nt = el.target === '_blank' || el.closest('#content');
+    return {col: (ref && ref.col) || k[2], html:
+      '<div class="gj-head"><span class="gj-num">↗</span><span class="gj-title">' + esc(clip(title, 90)) + '</span><span class="gj-cat">' + esc(k[1]) + '</span></div>'
+      + body + '<div class="gj-url">' + esc(host + clip(path, 70)) + '</div>'
+      + '<div class="gj-foot">(click to open' + (nt ? ' in a new tab' : '') + ')</div>'};
+  }
+  function cardFor(el){
+    if(el.classList.contains('secref') && el.dataset.target != null) return secCard(el);
+    if(el.matches('a[href],#mailLink')) return urlCard(el);
+    if(el.dataset.ltip) return {col: 'var(--cyan)', html: '<div class="gj-def">' + esc(el.dataset.ltip) + '</div>'};
+    return null;
+  }
+  function target(e){ const el = e.target.closest && e.target.closest(LINKS); return el && !el.closest(SKIP) && !el.matches(SKIP) ? el : null; }
+  function place(el){
+    const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+    const x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8); let y = r.bottom + 8;
+    if(y + h > innerHeight - 8) y = Math.max(8, r.top - h - 8);
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+  }
+  function show(el){
+    el.removeAttribute('title'); if(el.dataset.vtip){ el.dataset.ltipHint = el.dataset.vtip; delete el.dataset.vtip; }
+    const c = cardFor(el); if(!c){ hide(); return; }
+    tip.innerHTML = c.html; tip.style.setProperty('--gj', c.col); tip.classList.add('show'); place(el);
+  }
+  function hide(){ tip.classList.remove('show'); }
+  /* capture phase: runs before the house tooltip, which then finds no title/data-vtip to show */
+  addEventListener('mouseover', e => { const el = target(e); if(el){ show(el); const v = document.querySelector('.vtip.show,.vtip.on'); if(v) v.classList.remove('show', 'on'); } }, true);
+  addEventListener('mouseout', e => { const el = target(e); if(el && !(e.relatedTarget && el.contains(e.relatedTarget))) hide(); }, true);
+  addEventListener('focusin', e => { const el = target(e); if(el) show(el); else hide(); }, true);
+  addEventListener('scroll', hide, {capture: true, passive: true});
+  addEventListener('click', hide, true);
+  /* take over existing hints now, so no browser tooltip is left on a link */
+  document.querySelectorAll(LINKS).forEach(el => { if(el.closest(SKIP)) return; el.removeAttribute('title'); if(el.dataset.vtip){ el.dataset.ltipHint = el.dataset.vtip; delete el.dataset.vtip; } });
+  window.__linkTip = {cardFor};
+})();
+/* LINKTIP:JS:END */</script>
 <!-- SEARCH-JS:BEGIN -->
 <script>
 /* ===== Search section (vibe-dashboard search_patch.py): finds anything on this page.
@@ -3545,7 +3772,7 @@ if(typeof jumpToEl === 'function'){ const _j = jumpToEl; jumpToEl = function(el)
 /* SRCVIEW:JS:END */</script>
 <script>/* NAMES:JS:BEGIN (names_patch.py) */
 (function(){
-  const CFG = {"col": {"Swami": "#38dafa", "Claude": "#ea38fa", "ChatGPT": "#c0c4cc", "Gemini": "#c0c4cc", "Grok": "#c0c4cc"}, "map": {"SWAMI": "Swami", "Swami": "Swami", "Claude": "Claude", "CLAUDE": "Claude", "ChatGPT": "ChatGPT", "Gemini": "Gemini", "Grok": "Grok"}};
+  const CFG = {"col": {"Swami": "#38dafa", "Claude": "#ea38fa", "ChatGPT": "#c0c4cc", "Gemini": "#c0c4cc", "Grok": "#c0c4cc"}, "map": {"Swami": "Swami", "SWAMI": "Swami", "CLAUDE": "Claude", "Claude": "Claude", "ChatGPT": "ChatGPT", "Gemini": "Gemini", "Grok": "Grok"}};
   const esc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const alts = Object.keys(CFG.map).sort((a, b) => b.length - a.length).map(esc);
   if(!alts.length) return;

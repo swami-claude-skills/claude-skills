@@ -10,7 +10,7 @@
  "what_it_does": [
   {
    "topic": "Gets the Files",
-   "text": "Clones the repo (`git clone --depth 1`) when the files aren't next to SKILL.md, or reads the copy under `skill/` on the 3D Visualizer demo page and checks its `VERSION` against the CHANGELOG."
+   "text": "Clones the repo (`git clone --depth 1`) when the files aren't next to SKILL.md, or reads the copy under `skill/` on the 3D Visualizer demo page and checks its `VERSION` against the CHANGELOG. It builds from `main` only when the CHANGELOG's top version matches what SKILL.md describes; if a newer viewer waits on an open pull request, it asks Swami to merge it first."
   },
   {
    "topic": "Places the Host",
@@ -34,7 +34,7 @@
   },
   {
    "topic": "The Look",
-   "text": "View, Display, Light and Section cut bars in fixed group colours, a resizable side panel with collapsible groups, a flashing Maximize button, a view cube with an X/Y/Z triad, a probe readout, snapping Measure, house tooltips with keycaps, and hot keys that work only while the 3D frame has focus."
+   "text": "View, Display, Light and Section cut bars in fixed group colours, a resizable side panel with one coloured tab per top-level group (sub-sections start collapsed), a hide panel / show panel button, a green Maximize button that flashes and turns red while maximized, a view cube with an X/Y/Z triad, a probe readout, snapping Measure, house tooltips with keycaps, and hot keys that work only while the 3D frame has focus."
   },
   {
    "topic": "Visible Navigation",
@@ -538,7 +538,7 @@
  },
  "meta": {
   "card_version": 1,
-  "fingerprint": "sha256:f144ca6b2c47a87a",
+  "fingerprint": "sha256:eb15af77b3f0dd9c",
   "files": [
    "SKILL.md"
   ],
@@ -546,9 +546,9 @@
   "zip": "https://github.com/swami-claude-skills/claude-skills/raw/main/zips/3d-visualizer.zip",
   "draft_url": "https://claude.ai/artifact/LM2pQR6i8CiP5RYFQVkJgo",
   "public_url": "https://swami-claude-skills.github.io/claude-skills/dashboards/3d-visualizer/",
-  "skill_updated": "Tue Dec 1, 2026",
-  "carded": "Sat Dec 12, 2026",
-  "vibe_fingerprint": "sha256:e7740bfe3e4018b0",
-  "vibe_updated": "Sat Dec 12, 2026"
+  "skill_updated": "Thu Dec 17, 2026",
+  "carded": "Thu Dec 17, 2026",
+  "vibe_fingerprint": "sha256:58145dd0a1e8149d",
+  "vibe_updated": "Wed Dec 16, 2026"
  }
 }

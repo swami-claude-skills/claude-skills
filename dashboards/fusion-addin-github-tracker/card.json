@@ -408,18 +408,18 @@
  },
  "meta": {
   "card_version": 2,
-  "fingerprint": "sha256:a212fa82cee8e36c",
+  "fingerprint": "sha256:685135fd2957532d",
   "files": [
    "SKILL.md"
   ],
-  "skill_updated": "Sat Nov 28, 2026",
-  "carded": "Sat Dec 12, 2026",
+  "skill_updated": "Thu Dec 17, 2026",
+  "carded": "Thu Dec 17, 2026",
   "status": "published",
   "zip": "https://github.com/swami-claude-skills/claude-skills/raw/main/zips/fusion-addin-github-tracker.zip",
   "draft_url": "https://claude.ai/artifact/RhR9Uy1sWHXyduhCY7wzmN",
   "public_url": "https://swami-claude-skills.github.io/claude-skills/dashboards/fusion-addin-github-tracker/",
-  "vibe_fingerprint": "sha256:e7740bfe3e4018b0",
-  "vibe_updated": "Sat Dec 12, 2026"
+  "vibe_fingerprint": "sha256:58145dd0a1e8149d",
+  "vibe_updated": "Wed Dec 16, 2026"
  },
  "flow": {
   "heading": "FUSION ADD-IN GITHUB TRACKER · FROM NAME TO TESTED RELEASE",

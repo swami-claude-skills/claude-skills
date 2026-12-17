@@ -445,15 +445,17 @@
  },
  "meta": {
   "card_version": 1,
-  "fingerprint": "sha256:c7283ab75cfd36b6",
+  "fingerprint": "sha256:43593365dc89a50b",
   "files": [
    "SKILL.md"
   ],
-  "skill_updated": "Sun Nov 22, 2026",
-  "carded": "Tue Nov 24, 2026",
+  "skill_updated": "Thu Dec 17, 2026",
+  "carded": "Thu Dec 17, 2026",
   "status": "published",
   "zip": "https://github.com/swami-claude-skills/claude-skills/raw/main/zips/ai-rule-review.zip",
   "draft_url": "https://claude.ai/artifact/HFEt245Bj8KHfoCCKiVxqu",
-  "public_url": "https://swami-claude-skills.github.io/claude-skills/dashboards/ai-rule-review/"
+  "public_url": "https://swami-claude-skills.github.io/claude-skills/dashboards/ai-rule-review/",
+  "vibe_fingerprint": "sha256:58145dd0a1e8149d",
+  "vibe_updated": "Wed Dec 16, 2026"
  }
 }

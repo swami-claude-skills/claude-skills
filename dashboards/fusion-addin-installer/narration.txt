@@ -6,7 +6,7 @@ Section two, Search. Type a few words to find anything on this page, in any orde
 
 Section three, What It Is. What the skill is, and why a double click installer that wipes the old copy and pauses to show the result beats hand copying into a hidden folder.
 
-Section four, What It Does. Eight jobs: the Mac installer, the Windows launcher and installer, a read me for whoever gets the zip, one shared add-in name, a zip that keeps the Mac installer runnable, the closing message, and a packaging checklist.
+Section four, What It Does. Eight jobs: the Mac installer, the Windows launcher and installer, a read me for whoever gets the zip, one shared add-in name, a zip that keeps the Mac installer runnable, the closing message, and a packaging checklist. A workflow diagram, with a colour key, shows every step and who does it.
 
 Section five, How to Use It. Eight steps on the Mac, from asking for installers to reinstalling a new version, then seven on Windows, where you [extract](/ɪkstɹˈækt/) the zip first and run the launcher. The read me in the zip has the same steps.
 
@@ -26,8 +26,6 @@ Section twelve, Other Requirements. Fusion set up for the current user, an add-i
 
 Section thirteen, Card and Freshness. Which version of the skill this page describes, and its fingerprint.
 
-Section fourteen, Mind Map. The whole page as bubbles you can open, hover for a summary, and click to jump to that spot.
+Section fourteen, Glossary. The terms used on this page, each linked to where it appears.
 
-Section fifteen, Glossary. The terms used on this page, each linked to where it appears.
-
-Section sixteen, Source Document, Verbatim. The skill's own instructions, word for word.
+Section fifteen, Source Document, Verbatim. The skill's own instructions, word for word.
