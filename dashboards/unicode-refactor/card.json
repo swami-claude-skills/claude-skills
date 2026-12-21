@@ -1,0 +1,537 @@
+{
+ "skill": "unicode-refactor",
+ "title": "Unicode Refactor",
+ "summary": "Turns dictated, typed or pasted text into a Unicode-styled post or message, at light, medium or heavy detail, with bold, italic, underline, emojis and symbols, ready to paste into Facebook, Messenger or another social site.",
+ "what_it_is": [
+  "Unicode Refactor is a writing skill. You give it rough text, from Quick Write dictation, typing or a paste, and it gives back a tidied, styled version that keeps its look wherever you paste it.",
+  "Facebook and Messenger don't show Markdown, and Messenger's own `*bold*` and `_italic_` often shows up as visible symbols. So the skill builds the styling from Unicode styled letters: separate characters that look bold, italic or bold italic, so the look survives copy and paste on phone and desktop."
+ ],
+ "why": "Swami had asked for this kind of refactor by hand several times (a Facebook post on Dec 6, Messenger messages on Dec 9 and Dec 16), each time with the same wishes: styling with no visible symbols, emojis and icons, and Claude judging bold versus italic. The skill keeps those choices so every refactor comes out the same way. Its rules were picked on a decision page on Dec 20, 2026.",
+ "what_it_does": [
+  {
+   "topic": "Tidies Words",
+   "text": "Expands shorthand (u, ppl, w/), drops dictation fillers (uh, um, false starts), fixes grammar and flow, and keeps your meaning, opinions and casual voice. It never adds facts, prices or dates you didn't give."
+  },
+  {
+   "topic": "Three Levels",
+   "text": "**Light** (bold hook and key terms, lead emojis), **medium** (the default: adds italic asides, a bold-italic sign-off, added if the text has none, one underlined warning, bullets or ①②③) and **heavy** (adds a bold heading, dividers, ✅ checks, 👉 arrows and a styled phrase in about every sentence). Say \"refactor light\", \"refactor heavy\" or \"refactor all\". Claude decides bold versus italic itself."
+  },
+  {
+   "topic": "Adds Icons",
+   "text": "Emojis carry feeling (a lead emoji on the hook and on each point, a few inline where they add meaning). Plain Unicode symbols carry structure: bullets, checks, arrows, dividers and step markers."
+  },
+  {
+   "topic": "Keeps Links Working",
+   "text": "Links, @mentions, #hashtags, email addresses, code and file paths always stay plain, so they still work after pasting."
+  },
+  {
+   "topic": "Fits the Platform",
+   "text": "Facebook posts get a hook in the first line (before See more), short paragraphs and 3 to 5 relevant hashtags. Messenger messages are shorter, with no hashtags. Any other platform you name gets the same rules, adapted."
+  },
+  {
+   "topic": "In a Chat",
+   "text": "\"refactor\" gives all three levels, each in its own code block, then one line on the accessibility trade-off. Heavy and \"refactor all\" work only here."
+  },
+  {
+   "topic": "In Quick Write",
+   "text": "Light and medium only. Select the text, then say \"refactor\" (medium) or \"refactor light\"; the styled text replaces your draft. Heavy and \"refactor all\" timed out in Quick Write, so there it just points you to a chat. Quick Write can't load skills, so it works from the skill's **Quick Write block** pasted into your account instructions."
+  },
+  {
+   "topic": "Makes Characters",
+   "text": "When a code tool is available it runs a small Python converter from the skill (markers like `**bold**` become Unicode letters). Without one, it writes the characters from mapping tables in the skill."
+  }
+ ],
+ "flow": {
+  "heading": "UNICODE REFACTOR: TEXT TO STYLED POST",
+  "desc": "Workflow diagram of a refactor, from your text to the styled post",
+  "tip": "Your text is tidied, styled, converted to Unicode letters and handed back as variations in chat or one version in edit mode.",
+  "alt": "Workflow diagram in two rows. Top row, left to right: 1 Your Text (Swami dictates, types or pastes), 2 Tidy Words (Claude fixes shorthand, fillers and grammar), 3 Style and Icons (light, medium or heavy: bold, italic, underline, emojis), 4 Make Characters (a Python converter, or the skill's mapping tables). Second row, right to left: 5 Hand Back (all three levels in chat, light or medium in Quick Write), 6 Paste and Post (Swami pastes into Facebook, Messenger or another site). An optional box above step 1, Quick Write, reads the skill's Quick Write block from your account instructions, because Quick Write can't load skills.",
+  "caption": "Read left to right along the top row, then right to left along the second. Swami supplies the text and decides which version to post; Claude does the tidying, styling and converting.",
+  "steps": [
+   {
+    "title": "Your Text",
+    "kind": "swami",
+    "lines": [
+     "Dictated, typed or pasted",
+     "Any platform named, or none"
+    ]
+   },
+   {
+    "title": "Tidy Words",
+    "kind": "claude",
+    "lines": [
+     "Shorthand expanded",
+     "Fillers dropped",
+     "Grammar fixed, voice kept"
+    ]
+   },
+   {
+    "title": "Style and Icons",
+    "kind": "claude",
+    "lines": [
+     "Light, medium or heavy",
+     "Bold, italic, underline",
+     "Emojis and symbols"
+    ]
+   },
+   {
+    "title": "Make Characters",
+    "kind": "claude",
+    "lines": [
+     "Python converter if a",
+     "code tool exists, else the",
+     "skill's mapping tables"
+    ]
+   },
+   {
+    "title": "Hand Back",
+    "kind": "claude",
+    "lines": [
+     "Chat: all three levels",
+     "Quick Write: light or medium",
+     "Links and tags kept plain"
+    ]
+   },
+   {
+    "title": "Paste and Post",
+    "kind": "web",
+    "lines": [
+     "Facebook, Messenger or",
+     "another site you named"
+    ]
+   }
+  ],
+  "extras": [
+   {
+    "title": "Optional · Quick Write",
+    "kind": "web",
+    "lines": [
+     "Reads the Quick Write block",
+     "in your instructions"
+    ],
+    "step": 1,
+    "place": "above",
+    "to_step": true,
+    "optional": true
+   }
+  ],
+  "kinds": {
+   "web": [
+    "#fa3899",
+    "Claude app or social site"
+   ]
+  },
+  "dashed_label": "optional"
+ },
+ "triggers": [
+  "\"Refactor\" (chat: all three levels; Quick Write: medium)",
+  "\"Refactor light\" or \"refactor medium\" (chat or Quick Write)",
+  "\"Refactor heavy\" or \"refactor all\" (chat only)",
+  "\"Refactor the following for Facebook Messenger\""
+ ],
+ "how_to_use": [
+  {
+   "topic": "Set Up Once",
+   "step": "Paste the skill's Quick Write block into Settings › Your Claude › Instructions, so Quick Write follows the same rules. Re-paste it whenever the skill changes.",
+   "who": "Swami"
+  },
+  {
+   "topic": "Select",
+   "step": "In Quick Write: dictate, type or paste your text, then select it (Command + A in the field).",
+   "who": "Swami"
+  },
+  {
+   "topic": "Ask",
+   "step": "Hold Right Command + Right Option and say \"refactor\" or \"refactor light\". In a chat, just paste the text and type \"refactor\".",
+   "who": "Swami"
+  },
+  {
+   "topic": "Refactor",
+   "step": "Claude tidies the words, styles them, adds icons and converts the styling into Unicode letters.",
+   "who": "Claude"
+  },
+  {
+   "topic": "Choose",
+   "step": "Quick Write: check the card says Selection, then press Replace. Chat: copy the level you like from its code block.",
+   "who": "Swami"
+  },
+  {
+   "topic": "Heavy or All",
+   "step": "Open a new Claude chat (claude.ai or the desktop app), paste the text, type \"refactor heavy\" or \"refactor all\", copy the version you want and paste it back over the original.",
+   "who": "Swami"
+  },
+  {
+   "topic": "Post",
+   "step": "Check the look and post in Facebook, Messenger or the other site.",
+   "who": "Swami"
+  }
+ ],
+ "how_to_use_windows": [
+  {
+   "topic": "Set Up Once",
+   "step": "Paste the skill's Quick Write block into Settings › Your Claude › Instructions in the Claude desktop app or on the web.",
+   "who": "Swami"
+  },
+  {
+   "topic": "Write",
+   "step": "Dictate, type, or paste your text into a Claude chat in Edge, Chrome or the Claude desktop app.",
+   "who": "Swami"
+  },
+  {
+   "topic": "Quick Write",
+   "step": "Select the text first, then use Quick Write's Speak key (Right Ctrl + Right Shift on Windows) and say \"refactor\". Heavy and all: use a chat.",
+   "who": "Swami"
+  },
+  {
+   "topic": "Ask",
+   "step": "Ask Claude to refactor it for Facebook, Messenger or another site.",
+   "who": "Swami"
+  },
+  {
+   "topic": "Refactor",
+   "step": "Claude tidies, styles and converts the text, exactly as on a Mac.",
+   "who": "Claude"
+  },
+  {
+   "topic": "Post",
+   "step": "Copy your chosen version and paste it into the site. Older Windows fonts may show a few styled letters as boxes; check before posting.",
+   "who": "Swami"
+  }
+ ],
+ "skills": [
+  {
+   "name": "vibe-refactor",
+   "need": "Related",
+   "why": "Not this one: vibe-refactor turns old content into dashboards and skills, while Unicode Refactor styles text for posting."
+  },
+  {
+   "name": "decision-dashboard",
+   "need": "Related",
+   "why": "Made the decision page where this skill's rules were picked on Dec 20, 2026."
+  }
+ ],
+ "programs": [
+  {
+   "name": "Python 3",
+   "need": "Optional",
+   "where": "Claude's workspace",
+   "why": "Runs the skill's converter when a code tool is available, for exact characters.",
+   "install": "Nothing to install: it's already in Claude's workspace.",
+   "install_windows": "Nothing to install: it's already in Claude's workspace."
+  },
+  {
+   "name": "Facebook or Messenger",
+   "need": "Optional",
+   "where": "Swami's browser or phone",
+   "why": "Where the styled text is pasted. Any other site that takes plain Unicode text works too.",
+   "install": "Safari, or the Facebook and Messenger apps.",
+   "install_windows": "Edge or Chrome, or the Messenger app from the Microsoft Store."
+  },
+  {
+   "name": "Claude Quick Write",
+   "need": "Optional",
+   "where": "Claude app",
+   "why": "Dictation and the edit feature, if you want to talk instead of type.",
+   "install": "Part of the Claude app.",
+   "install_windows": "Part of the Claude app."
+  },
+  {
+   "name": "Terminal",
+   "need": "Not needed",
+   "where": "—",
+   "why": "Nothing runs on your computer.",
+   "install": "—",
+   "install_windows": "PowerShell isn't needed either."
+  }
+ ],
+ "capabilities": [
+  {
+   "topic": "Any Input",
+   "text": "Dictation, typed text or pasted text, including shorthand and run-on sentences."
+  },
+  {
+   "topic": "Exact Styling",
+   "text": "Sans-serif bold (letters and digits), italic, bold italic, underline and strikethrough, made from Unicode characters that survive copy and paste."
+  },
+  {
+   "topic": "Three Levels",
+   "text": "Light, medium or heavy on request, or all three at once to choose from."
+  },
+  {
+   "topic": "Safe Links",
+   "text": "Links, mentions, hashtags, emails and code are never converted, even inside a styled phrase."
+  },
+  {
+   "topic": "No Tools Needed",
+   "text": "Mapping tables in the skill let it work where no code tool is available."
+  },
+  {
+   "topic": "Works Anywhere",
+   "text": "Through Quick Write and the account-instructions block, a bare \"refactor\" works in any text field on your computer."
+  }
+ ],
+ "limitations": [
+  {
+   "topic": "Accessibility",
+   "text": "Screen readers may read styled letters oddly or skip them."
+  },
+  {
+   "topic": "Search",
+   "text": "Facebook and Messenger search won't match styled words."
+  },
+  {
+   "topic": "Uneven Marks",
+   "text": "Underline and strikethrough are combining marks and can look broken on some devices and older fonts."
+  },
+  {
+   "topic": "No Digits",
+   "text": "Italic and bold italic have no Unicode digits, so numbers inside them stay plain."
+  },
+  {
+   "topic": "Accents",
+   "text": "Accented letters (é, ü) have no styled form and stay plain inside a styled word."
+  },
+  {
+   "topic": "Hand Typing",
+   "text": "Without a code tool the characters are typed from the tables, so a long text can carry an occasional plain letter; the skill re-reads once to catch it."
+  },
+  {
+   "topic": "Quick Write Limits",
+   "text": "Quick Write can't load skills, so it follows the shorter Quick Write block, re-pasted after each skill change. Heavy and \"refactor all\" timed out there in testing, so they're chat only, and even medium can fail now and then (a retry usually works)."
+  }
+ ],
+ "scheduled_tasks": {
+  "summary": "None. The skill runs only when you ask for a refactor.",
+  "tasks": []
+ },
+ "runs_in": [
+  {
+   "where": "Claude app, cloud session (web, desktop, mobile)",
+   "status": "Yes",
+   "notes": "Tested on Dec 20, 2026: styled versions, links and hashtags kept plain."
+  },
+  {
+   "where": "Claude desktop app linked to the Mac",
+   "status": "Untested",
+   "notes": "Needs nothing beyond text, so it should work the same."
+  },
+  {
+   "where": "Claude desktop app linked to a Windows PC",
+   "status": "Untested",
+   "notes": "Needs nothing beyond text, so it should work the same."
+  },
+  {
+   "where": "Claude mobile app",
+   "status": "Untested",
+   "notes": "Copying from a code block on a phone is the part to check."
+  },
+  {
+   "where": "Claude Code on the Mac",
+   "status": "Untested",
+   "notes": "Would run the converter in Terminal."
+  },
+  {
+   "where": "Claude Quick Write (any text field)",
+   "status": "Partial",
+   "notes": "Skills can't load there (tested Dec 20, 2026). Light and medium work through the Quick Write block in your account instructions, with the text selected; heavy and all timed out, so they're chat only."
+  }
+ ],
+ "other_ais": [
+  {
+   "ai": "ChatGPT",
+   "status": "Untested",
+   "notes": "Skills need a Business, Enterprise, Edu or Healthcare plan. Works without code execution by using the tables."
+  },
+  {
+   "ai": "Gemini",
+   "status": "Untested",
+   "notes": "Takes the unzipped skill folder."
+  },
+  {
+   "ai": "Grok",
+   "status": "Untested",
+   "notes": "Imports the .zip, or the SKILL.md if refused."
+  }
+ ],
+ "gotchas": [
+  {
+   "topic": "Re-paste the Block",
+   "text": "After any change to the skill, paste its new Quick Write block into Settings › Your Claude › Instructions, or Quick Write keeps the old rules."
+  },
+  {
+   "topic": "Select First",
+   "text": "Select the text before asking. With nothing selected, Quick Write writes something new at your cursor and asks to read the page."
+  },
+  {
+   "topic": "Check the Label",
+   "text": "The Quick Write card should say Selection. \"Your dictation\" means it only tidied what you said."
+  },
+  {
+   "topic": "Request Failed",
+   "text": "\"The request failed\" can be a one-off: retry once before changing anything."
+  },
+  {
+   "topic": "Page Access",
+   "text": "If Quick Write asks to read the page, choose \"Just this time\" or \"No, write without it\", not \"Always\": refactoring needs only the selection."
+  },
+  {
+   "topic": "Copy Cleanly",
+   "text": "Copy from inside the code block, not the whole reply, so the label and notes don't come along."
+  },
+  {
+   "topic": "Not for Search",
+   "text": "Keep anything people need to search for (a product name, a part number) partly plain."
+  },
+  {
+   "topic": "Hashtags",
+   "text": "Hashtags are added only to public posts. Say \"no hashtags\" if you don't want them."
+  },
+  {
+   "topic": "Windows Fonts",
+   "text": "On older Windows fonts a few styled letters can show as boxes; Windows 10 and 11 with current updates show them fine."
+  }
+ ],
+ "requirements": [
+  {
+   "topic": "Claude",
+   "text": "The unicode-refactor skill added to Claude (Customize › Skills)."
+  },
+  {
+   "topic": "Systems",
+   "text": "macOS, Windows 10 or 11, iOS or Android: anything that shows Unicode text."
+  },
+  {
+   "topic": "Instructions",
+   "text": "For Quick Write: the skill's Quick Write block saved in Settings › Your Claude › Instructions."
+  }
+ ],
+ "glossary": [
+  {
+   "term": "Unicode styled letters",
+   "topic": "Unicode",
+   "match": "Unicode styled letters?",
+   "def": "Characters from Unicode's Mathematical Alphanumeric Symbols block that look bold, italic or bold italic; they are separate characters, so the look survives copy and paste."
+  },
+  {
+   "term": "Sans-serif",
+   "topic": "Unicode",
+   "match": "[Ss]ans-serif",
+   "def": "Letters without the small end strokes (serifs); the only style set the skill uses."
+  },
+  {
+   "term": "Combining mark",
+   "topic": "Unicode",
+   "match": "combining marks?",
+   "def": "A character drawn on top of the one before it, such as the underline (U+0332) or strikethrough (U+0336)."
+  },
+  {
+   "term": "Bold italic",
+   "topic": "Unicode",
+   "match": "[Bb]old italic",
+   "def": "The Unicode set used for a closing line or sign-off."
+  },
+  {
+   "term": "Mapping table",
+   "topic": "Unicode",
+   "match": "mapping tables?",
+   "def": "The skill's table of plain letters and their styled forms, used when no code tool is available."
+  },
+  {
+   "term": "Converter",
+   "topic": "Unicode",
+   "match": "converter",
+   "def": "The small Python script inside the skill that turns markers like **bold** into Unicode letters."
+  },
+  {
+   "term": "Quick Write",
+   "topic": "Claude",
+   "match": "Quick Write",
+   "def": "Claude's dictation and writing feature, whose edit feature can rewrite a draft in place."
+  },
+  {
+   "term": "Code block",
+   "topic": "Claude",
+   "match": "code blocks?",
+   "def": "A boxed block in a Claude reply with a copy button; each variation sits in one."
+  },
+  {
+   "term": "Dictation filler",
+   "topic": "Writing",
+   "match": "fillers?",
+   "def": "Words like uh and um and false starts that dictation picks up; the skill drops them."
+  },
+  {
+   "term": "Shorthand",
+   "topic": "Writing",
+   "match": "[Ss]horthand",
+   "def": "Short forms such as u, ppl and w/, which the skill writes out in full."
+  },
+  {
+   "term": "See more",
+   "topic": "Platform",
+   "match": "See more",
+   "def": "Where Facebook folds a long post, so only the first lines show in the feed."
+  },
+  {
+   "term": "Hashtag",
+   "topic": "Platform",
+   "match": "hashtags?",
+   "def": "A word after # that groups posts by topic; it must stay plain to work."
+  },
+  {
+   "term": "Screen reader",
+   "topic": "Platform",
+   "match": "[Ss]creen readers?",
+   "def": "Software that reads the screen aloud; it may spell out or skip styled letters."
+  },
+  {
+   "term": "Quick Write block",
+   "topic": "Claude",
+   "match": "Quick Write block",
+   "def": "A compact copy of the skill's rules, kept at the end of the skill, that you paste into your account instructions so Quick Write follows them."
+  },
+  {
+   "term": "Account instructions",
+   "topic": "Claude",
+   "match": "account instructions|Instructions",
+   "code": "",
+   "def": "Your saved Instructions for Claude (Settings › Your Claude); Quick Write reads these, but not skills."
+  },
+  {
+   "term": "Level",
+   "topic": "Writing",
+   "match": "levels?",
+   "def": "How much styling a refactor adds: light, medium (default) or heavy."
+  }
+ ],
+ "confirm": [],
+ "mind_map": false,
+ "spoken": {
+  "_intro": "This is the skill sheet for Unicode Refactor, a skill that turns rough text into a styled post or message for Facebook, Messenger and other social sites. You can dictate it with Quick Write, type it, or paste it in, and the styling survives copy and paste on your phone and your desktop",
+  "Dashboard Summary": "A short intro and a table of every section on this page, with a link to each one",
+  "What It Is": "Facebook and Messenger don't show real bold or italic, so the skill builds the look from Unicode styled letters, which are separate characters that look bold, italic or bold italic. It exists because the same kind of refactor had been asked for by hand several times, and its rules were picked on a decision page on December twentieth",
+  "What It Does": "First it tidies the words: shorthand is written out in full, dictation fillers like uh and um are dropped, and the grammar is fixed while your voice stays the same. Then it styles the text at one of three levels. Light keeps to a bold hook, key terms and lead emojis. Medium, the [default](/dˈiːfɔlt/), adds italic asides, a bold italic sign-off, one underlined warning and bullets. Heavy adds a bold heading, dividers, checks and arrows. Links, mentions, hashtags and emails always stay plain so they keep working. A workflow diagram, with a colour key, shows every step and who does it",
+  "How to Use It": "Set it up once by pasting the skill's Quick Write block into your account instructions. In Quick Write, select your text, hold Command and Option, and say refactor for medium, or refactor light. For heavy, or all three levels, open a Claude chat, paste the text and ask there, then paste the result back. The steps are the same on macOS and Windows",
+  "Skills It Depends On": "None are required. Two related skills are listed, so you can tell this one apart from vibe refactor",
+  "Programs It Depends On": "Nothing runs on your computer. Python in Claude's workspace runs the converter when a code tool is there, and Facebook, Messenger or Quick Write are only where the text comes from or goes",
+  "Capabilities and Limitations": "It handles any input and makes exact styling that survives copy and paste, even without a code tool. The trade-offs: screen readers may read styled letters oddly, platform search won't match them, underlines can look uneven on some devices, and italic has no styled digits or accented letters",
+  "Where It Runs": "Tested in a Claude cloud chat on December twentieth. Quick Write can't load skills, so it's rated partial: light and medium work through the Quick Write block, while heavy and all timed out and stay in chat. The desktop apps, the mobile app and other AIs such as ChatGPT, Gemini and Grok are untested for now",
+  "Gotchas": "Select the text first, and check that the Quick Write card says selection. If a request fails, retry once. And after any change to the skill, paste its new Quick Write block into your instructions again",
+  "Card and Freshness": "Which version of the skill this page describes, so a later check can tell when the page is out of date"
+ },
+ "meta": {
+  "card_version": 1,
+  "fingerprint": "sha256:8ee6a445ca6e61b5",
+  "files": [
+   "SKILL.md"
+  ],
+  "skill_updated": "Sun Dec 20, 2026",
+  "carded": "Sun Dec 20, 2026",
+  "status": "published",
+  "zip": "https://github.com/swami-claude-skills/claude-skills/raw/main/zips/unicode-refactor.zip",
+  "draft_url": "https://claude.ai/artifact/GCLdSwHESnprEzSLjneAbF",
+  "public_url": "https://swami-claude-skills.github.io/claude-skills/dashboards/unicode-refactor/",
+  "vibe_fingerprint": "sha256:f10fdfb6ddabd858",
+  "vibe_updated": "Fri Dec 18, 2026"
+ }
+}

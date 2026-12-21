@@ -103,6 +103,14 @@
   "published": "2026-12-13",
   "draft_url": "https://claude.ai/artifact/9LNk16PkZsiD4XaVxvEyrU"
  },
+ "unicode-refactor": {
+  "title": "Unicode Refactor",
+  "page": "dashboards/unicode-refactor/",
+  "fingerprint": "sha256:8ee6a445ca6e61b5",
+  "skill_updated": "Sun Dec 20, 2026",
+  "published": "2026-12-20",
+  "draft_url": "https://claude.ai/artifact/GCLdSwHESnprEzSLjneAbF"
+ },
  "vector-bitmap-graphic-finder": {
   "title": "Vector & Bitmap Graphic Finder",
   "page": "dashboards/vector-bitmap-graphic-finder/",
